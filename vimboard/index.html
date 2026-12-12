@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VimBoard — Real Vim Editing in Every Android App</title>
-  <meta name="description" content="Stop going to your laptop just to edit text. VimBoard is an Android keyboard with real Vim motions, multi-step undo/redo, and live search—100% offline, zero tracking, $9.99 once.">
-  <meta property="og:title" content="VimBoard — Stop going to your laptop just to edit text.">
-  <meta property="og:description" content="Real Vim motions, undo/redo, and search & replace inside every Android app. Zero internet permission. No subscription. $9.99 once.">
+  <title>VimBoard — Stop going to your computer just to edit text.</title>
+  <meta name="description" content="Stop going to your computer just to edit text. VimBoard is an Android keyboard with real Vim motions, find &amp; replace, multi-step undo/redo, and registers—100% offline, zero tracking, $9.99 once.">
+  <meta property="og:title" content="VimBoard — Stop going to your computer just to edit text.">
+  <meta property="og:description" content="Real Vim motions, find &amp; replace, and multi-step undo/redo inside every Android app. Starts as a familiar keyboard—no Vim experience needed. Zero internet permission. $9.99 once.">
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-retro-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -53,7 +53,7 @@
       color: var(--muted);
     }
     .demo-frame {
-      margin: 1.75rem 0 2.5rem;
+      margin: 1.5rem 0 2.5rem;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -68,7 +68,7 @@
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--muted);
-      padding: 0.6rem 0.9rem;
+      padding: 0.65rem 0.95rem;
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
@@ -76,7 +76,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1rem;
-      margin: 2rem 0;
+      margin: 1.5rem 0 2rem;
     }
     .proof-item {
       background: var(--surface);
@@ -93,6 +93,65 @@
       font-size: 0.9rem;
       color: var(--muted);
       margin: 0;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin: 1.25rem 0 2.5rem;
+    }
+    @media (min-width: 640px) {
+      .shot-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .shot-grid img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #07090c;
+    }
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 2rem;
+      font-size: 0.9rem;
+    }
+    .cheat-table th,
+    .cheat-table td {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .cheat-table th {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .cheat-table td:first-child {
+      font-family: var(--mono);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    pre.receipt {
+      background: #090d12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #c9d1d9;
+      margin: 1rem 0 1.75rem;
+    }
+    pre.receipt .ok {
+      color: var(--accent);
     }
     .rules {
       padding-left: 1.25rem;
@@ -118,11 +177,12 @@
     </header>
 
     <main>
-      <span class="eyebrow">ANDROID KEYBOARD · EVERY APP · 100% OFFLINE</span>
-      <h1>Stop going to your laptop just to edit text.</h1>
+      <span class="eyebrow">ANDROID KEYBOARD &middot; EVERY APP &middot; 100% OFFLINE</span>
+      <h1>Stop going to your computer just to edit text.</h1>
       <p class="lead">
-        VimBoard is an Android keyboard that brings real Vim motions, multi-step undo/redo, and
-        inline search &amp; replace to every app you already use—with zero internet permission and no subscription.
+        VimBoard is an Android keyboard&mdash;not another editor app. It starts as a familiar keyboard;
+        tap once into Editing mode to delete whole words, move paragraphs, find &amp; replace, and undo
+        inside every app you already use. <strong>No Vim experience needed.</strong>
       </p>
 
       <div class="cta-row">
@@ -136,64 +196,126 @@
           <img src="/vimboard/assets/vimboard-promo-16x9.gif" alt="VimBoard moving an email paragraph in 7 taps">
         </video>
         <figcaption class="demo-caption">
-          Moving an email paragraph in 7 taps (<code>vap</code> &rarr; <code>d</code> &rarr; <code>gg</code> &rarr; <code>P</code>) — zero selection handles.
+          Moving a middle email paragraph to the top in 7 taps (<code>vap</code> &rarr; <code>d</code> &rarr; <code>gg</code> &rarr; <code>P</code>) &mdash; zero selection handles.
         </figcaption>
       </figure>
 
-      <h2>Why we built a keyboard that can't phone home—and refuses to charge rent.</h2>
+      <h2>What is Vim? (And why you don't need to know it)</h2>
       <p>
-        Modern mobile keyboards have two problems.
+        Inspired by <strong>Vim</strong>&mdash;the 30-year-old keyboard editing system programmers swear
+        by&mdash;VimBoard gives your phone keyboard two modes: <strong>Typing</strong> (normal autocorrect,
+        word suggestions, and voice dictation) and <strong>Editing</strong>, where your keys turn into
+        instant one-tap commands.
       </p>
       <p>
-        First, <strong>editing text on a phone is still awful.</strong> We carry supercomputers in our
-        pockets, yet fixing a paragraph in Gmail, Slack, or an AI chat still means pinching microscopic
-        blue handles, hammering Backspace thirty times, or giving up and walking to a laptop.
-      </p>
-      <p>
-        Second, <strong>almost every third-party keyboard wants your keystrokes and your credit card every month.</strong>
-        A keyboard sees everything you type—your passwords, your private messages, your half-baked thoughts.
-        It has no business talking to the internet. And a basic tool you use a thousand times a day shouldn't
-        be a $4.99/month subscription.
+        You don't need to know a single Vim command to start. Every app opens ready to type, and VimBoard
+        teaches you one high-leverage shortcut at a time.
       </p>
 
-      <p>So we built <strong>VimBoard</strong> around three simple rules:</p>
+      <section class="proof-grid" aria-label="Built for newcomers">
+        <div class="proof-item">
+          <h3>Starts familiar</h3>
+          <p>Every app opens in Typing mode with autocorrect, suggestions, and 1-tap voice dictation. One tap switches to Editing mode and back.</p>
+        </div>
+        <div class="proof-item">
+          <h3>A keyboard that teaches you</h3>
+          <p>Self-explanatory key hints and a live <code>?</code> command sheet show every valid next action right above the keyboard.</p>
+        </div>
+        <div class="proof-item">
+          <h3>Learn one move at a time</h3>
+          <p>A 30-second Quickstart, interactive Guides, and non-nagging Coach cards introduce shortcuts at your pace.</p>
+        </div>
+      </section>
+
+      <h2>Find &amp; replace in any app</h2>
+      <p>
+        Most Android apps never built Find &amp; Replace. With VimBoard, tap <code>/</code> to search live
+        inside Gmail, Slack, Notes, Obsidian, or AI chats&mdash;then swap the first match with <code>cgn</code>
+        and tap <code>.</code> to repeat across every remaining match in one tap each.
+      </p>
+
+      <figure class="demo-frame">
+        <video autoplay loop muted playsinline poster="/vimboard/assets/play-03-live-search.png">
+          <source src="/vimboard/assets/vimboard-search-replace-16x9.mp4" type="video/mp4">
+          <img src="/vimboard/assets/vimboard-search-replace-16x9.gif" alt="VimBoard finding and replacing all 3 matches in Launch Notes">
+        </video>
+        <figcaption class="demo-caption">
+          Live search &amp; selective replace (<code>/staging</code> &rarr; <code>cgn</code> &rarr; <code>prod</code> &rarr; <code>.</code> <code>.</code>) &mdash; 1 tap per match.
+        </figcaption>
+      </figure>
+
+      <h2>Inside VimBoard</h2>
+      <div class="shot-grid">
+        <img src="/vimboard/assets/play-01-normal-hints.png" alt="VimBoard Normal editing mode in Gmail Compose" loading="lazy">
+        <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live ruler in chat" loading="lazy">
+        <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard inline live search in Launch Notes" loading="lazy">
+        <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live Which-Key command sheet" loading="lazy">
+      </div>
+
+      <h2>Works in every app &mdash; and real depth for Vim &amp; Neovim users</h2>
+      <p>
+        Edit in <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong>&mdash;on
+        your phone, foldable, or tablet. And if you already live in Vim or Neovim, nothing is watered down:
+      </p>
+
+      <table class="cheat-table">
+        <thead>
+          <tr>
+            <th>Keys / Gesture</th>
+            <th>What Actually Works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&uarr;Space</code> / <code>jk</code></td>
+            <td>Instant mode switching to <code>NORMAL</code> (plus 1-tap mode pill and <code>&larr; &rarr;</code> spacebar cursor scrub)</td>
+          </tr>
+          <tr>
+            <td><code>ciw</code> <code>di"</code> <code>dap</code></td>
+            <td>Real operators + counted text objects (<code>2diw</code>, <code>v2i(</code>) with an auto-surfacing <code>" ' ` ( [ { &lt;</code> delimiter strip</td>
+          </tr>
+          <tr>
+            <td><code>/</code> <code>cgn</code> <code>.</code></td>
+            <td>Live smart-case search (<code>/</code> &amp; <code>?</code>), <code>n</code>/<code>N</code> match stepping, selective replace, and counted dot repeat</td>
+          </tr>
+          <tr>
+            <td><code>u</code> / <code>&uarr;u</code> / <code>Ctrl-r</code></td>
+            <td>True multi-step undo &amp; redo across rich-text and WebView editors (Gmail, ProseMirror, CodeMirror)</td>
+          </tr>
+          <tr>
+            <td><code>"</code> Registers</td>
+            <td>Multi-slot clipboard picker with pinned snippets, last yank (<code>"0</code>), delete ring (<code>"1</code>&ndash;<code>"9</code>), and system clipboard</td>
+          </tr>
+          <tr>
+            <td><code>v</code> <code>V</code> <code>J</code> <code>r</code></td>
+            <td>Visual char &amp; line selection with a live spacebar selection ruler, Visual join (<code>J</code>), and Visual replace (<code>r</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Why we built a keyboard that can't phone home&mdash;and refuses to charge rent.</h2>
+      <p>
+        Editing text on a phone shouldn't feel like surgery, and a keyboard that sees everything you type&mdash;your
+        passwords, private messages, and half-baked thoughts&mdash;has no business talking to the internet or
+        charging $4.99/month forever.
+      </p>
       <ol class="rules">
         <li>
-          <strong>Works in every app you already use.</strong>
-          Not another notes app. Not a sandboxed editor. Install it once and get real editing in Gmail,
-          Slack, WhatsApp, Obsidian, Notion, browsers, and AI chats—on your phone, foldable, or tablet.
+          <strong>Zero internet permission.</strong> We don't just promise not to track you&mdash;we strip
+          <code>android.permission.INTERNET</code> at build time. Your keystrokes physically cannot leave your device.
         </li>
         <li>
-          <strong>No Vim experience required (and nothing watered down if you have it).</strong>
-          Inspired by Vim—the 30-year-old editing system programmers swear by—VimBoard starts as a familiar
-          keyboard with autocorrect and voice dictation. Tap once into Editing mode and keys turn into instant
-          commands (<code>dw</code> to delete a word, <code>vap</code> to select a paragraph, <code>/</code> to search,
-          <code>u</code> to undo). Self-explanatory labels, a live <code>?</code> command sheet, and bite-sized
-          Coach cards teach you one move at a time.
-        </li>
-        <li>
-          <strong>Zero internet permission. Pay once, own it forever.</strong>
-          VimBoard doesn't just promise not to track you—we strip <code>android.permission.INTERNET</code> at build
-          time. It is physically incapable of sending your keystrokes anywhere. Try modal editing free for
-          <strong>14 active days</strong> (only days you actually use it count), then unlock it forever for
-          <strong>$9.99 once</strong>. Standard typing stays free forever.
+          <strong>Pay once, own it forever.</strong> Try modal editing free for <strong>14 active days</strong>
+          (only days you actually use it count), then unlock unlimited editing for <strong>$9.99 once</strong>.
+          Standard typing stays free forever.
         </li>
       </ol>
 
-      <section class="proof-grid" aria-label="Key capabilities">
-        <div class="proof-item">
-          <h3>Zero grab handles</h3>
-          <p>Select words, sentences, and paragraphs with <code>viw</code>, <code>vap</code>, and a 1-tap text-object delimiter strip.</p>
-        </div>
-        <div class="proof-item">
-          <h3>Ctrl+F everywhere</h3>
-          <p>Live <code>/</code> search with match stepping (<code>n</code>/<code>N</code>) and <code>.</code> dot-repeat inside apps that never built search.</p>
-        </div>
-        <div class="proof-item">
-          <h3>Real undo &amp; registers</h3>
-          <p>Multi-step <code>u</code> / <code>Ctrl-r</code> plus a <code>"</code> register picker so your last yank and last delete are one tap away.</p>
-        </div>
-      </section>
+      <pre class="receipt"><code># Merged release AndroidManifest.xml (verify it in the APK yourself):
+&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;
+&lt;uses-permission android:name="com.android.vending.BILLING" /&gt;
+<span class="ok"># android.permission.INTERNET              — ABSENT
+# android.permission.ACCESS_NETWORK_STATE  — ABSENT</span></code></pre>
 
       <section class="card footer-cta">
         <div class="card-header">
