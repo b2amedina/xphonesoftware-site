@@ -245,9 +245,9 @@
       <span class="eyebrow">ANDROID KEYBOARD &middot; EVERY APP &middot; 100% OFFLINE</span>
       <h1>Stop going to your computer just to edit text.</h1>
       <p class="lead">
-        Every time you need to do real editing on your phone, you're stuck with two bad choices: give up
-        and walk to your computer, or stay where you are and fight tiny selection handles and Backspace.
-        VimBoard is an Android keyboard that fixes that in every app you already use.
+        Every time you need to do real editing on your phone, you either give up and walk to your
+        computer, or stay put and suffer. VimBoard is an Android keyboard that puts real editing
+        inside every app you already use.
       </p>
 
       <div class="cta-row">
@@ -281,9 +281,8 @@
         shouldn't be a $4.99/month rental.
       </p>
       <p>
-        So we stripped <code>android.permission.INTERNET</code> at build time. Your keystrokes physically
-        cannot leave your device. Try modal editing free for <strong>14 active days</strong> (only days you
-        use it count), then unlock it forever for <strong>$9.99 once</strong>. Standard typing stays free forever.
+        So we stripped <code>android.permission.INTERNET</code> at build time, kept standard typing free
+        forever, and priced modal editing as a single one-time unlock&mdash;no account, no subscription.
       </p>
 
       <pre class="receipt"><code># Merged release AndroidManifest.xml (verify it in the APK yourself):
@@ -311,17 +310,17 @@
 
       <h2>Inside VimBoard</h2>
       <div class="shot-grid">
-        <button class="shot-btn" type="button" data-shot="0" aria-label="Enlarge Normal mode screenshot">
-          <img src="/vimboard/assets/play-01-normal-hints.png" alt="VimBoard Normal editing mode in Gmail Compose" loading="lazy">
+        <button class="shot-btn" type="button" data-shot="0" aria-label="Enlarge Visual selection screenshot">
+          <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live ruler in #engineering" loading="lazy">
         </button>
-        <button class="shot-btn" type="button" data-shot="1" aria-label="Enlarge Visual selection screenshot">
-          <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live ruler in chat" loading="lazy">
-        </button>
-        <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Live Search screenshot">
-          <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard inline live search in Launch Notes" loading="lazy">
-        </button>
-        <button class="shot-btn" type="button" data-shot="3" aria-label="Enlarge Which-Key command sheet screenshot">
+        <button class="shot-btn" type="button" data-shot="1" aria-label="Enlarge Which-Key command sheet screenshot">
           <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live Which-Key command sheet" loading="lazy">
+        </button>
+        <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Registers picker screenshot">
+          <img src="/vimboard/assets/play-05-registers.png" alt="VimBoard multi-slot Registers picker in AI Agent" loading="lazy">
+        </button>
+        <button class="shot-btn" type="button" data-shot="3" aria-label="Enlarge Insert mode screenshot">
+          <img src="/vimboard/assets/play-06-insert-offline.png" alt="VimBoard familiar Insert typing mode and offline badge" loading="lazy">
         </button>
       </div>
       <p class="shot-hint">Click any screenshot to inspect full size.</p>
@@ -422,10 +421,10 @@
   <script>
     (() => {
       const shots = [
-        { src: "/vimboard/assets/play-01-normal-hints.png", alt: "Normal mode in Gmail Compose" },
         { src: "/vimboard/assets/play-02-visual-select.png", alt: "Visual selection with live ruler in #engineering" },
-        { src: "/vimboard/assets/play-03-live-search.png", alt: "Inline live search in Launch Notes" },
-        { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live Which-Key command sheet" }
+        { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live Which-Key command sheet" },
+        { src: "/vimboard/assets/play-05-registers.png", alt: "Multi-slot Registers picker in AI Agent" },
+        { src: "/vimboard/assets/play-06-insert-offline.png", alt: "Familiar Insert typing mode & offline license" }
       ];
       const dlg = document.getElementById("lightbox");
       const img = document.getElementById("lb-img");
