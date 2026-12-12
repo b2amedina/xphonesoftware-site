@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VimBoard — Stop going to your computer just to edit text.</title>
-  <meta name="description" content="Stop going to your computer just to edit text. VimBoard is an Android keyboard with real Vim motions, find &amp; replace, multi-step undo/redo, and registers—100% offline, zero tracking, $9.99 once.">
+  <meta name="description" content="Every time you need to do real editing on your phone, you either walk to your computer or fight tiny selection handles. VimBoard is an offline Android keyboard with real Vim motions, find &amp; replace, and undo in every app—$9.99 once.">
   <meta property="og:title" content="VimBoard — Stop going to your computer just to edit text.">
   <meta property="og:description" content="Real Vim motions, find &amp; replace, and multi-step undo/redo inside every Android app. Zero internet permission. $9.99 once.">
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-retro-1024x500.png">
@@ -76,7 +76,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1rem;
-      margin: 1.5rem 0 2.25rem;
+      margin: 1.5rem 0 2rem;
     }
     .proof-item {
       background: var(--surface);
@@ -219,7 +219,7 @@
       font-size: 0.8rem;
       line-height: 1.55;
       color: #c9d1d9;
-      margin: 1rem 0 2rem;
+      margin: 1rem 0 2.25rem;
     }
     pre.receipt .ok {
       color: var(--accent);
@@ -245,8 +245,9 @@
       <span class="eyebrow">ANDROID KEYBOARD &middot; EVERY APP &middot; 100% OFFLINE</span>
       <h1>Stop going to your computer just to edit text.</h1>
       <p class="lead">
-        VimBoard is an Android keyboard&mdash;not another editor app. Type normally, then tap once to
-        delete whole words, move paragraphs, find &amp; replace, and undo inside every app you already use.
+        Every time you need to do real editing on your phone, you're stuck with two bad choices: give up
+        and walk to your computer, or stay where you are and fight tiny selection handles and Backspace.
+        VimBoard is an Android keyboard that fixes that in every app you already use.
       </p>
 
       <div class="cta-row">
@@ -264,27 +265,32 @@
         </figcaption>
       </figure>
 
-      <h2>Type like normal. Edit at 10&times; speed.</h2>
+      <h2>Why we built a keyboard that can't phone home&mdash;and refuses to charge rent.</h2>
       <p>
-        <strong>Vim</strong> is the 30-year-old keyboard grammar programmers swear by: one mode for typing,
-        one mode where every key becomes an editing shortcut. VimBoard brings that superpower to Android&mdash;with
-        plain-English key hints and a live <code>?</code> guide so you pick up your first moves in 30 seconds.
+        Modern mobile keyboards have two problems.
+      </p>
+      <p>
+        First, <strong>editing text on a phone is still awful.</strong> We carry supercomputers in our
+        pockets, yet rewriting an email, cleaning up voice dictation, or steering an AI agent from the couch
+        still means pinching microscopic blue handles and hammering Backspace thirty times.
+      </p>
+      <p>
+        Second, <strong>almost every third-party keyboard wants your keystrokes and a monthly subscription.</strong>
+        A keyboard sees everything you type&mdash;your passwords, your private messages, your half-baked
+        thoughts. It has no business talking to the internet, and a tool you use a thousand times a day
+        shouldn't be a $4.99/month rental.
+      </p>
+      <p>
+        So we stripped <code>android.permission.INTERNET</code> at build time. Your keystrokes physically
+        cannot leave your device. Try modal editing free for <strong>14 active days</strong> (only days you
+        use it count), then unlock it forever for <strong>$9.99 once</strong>. Standard typing stays free forever.
       </p>
 
-      <section class="proof-grid" aria-label="How VimBoard works">
-        <div class="proof-item">
-          <h3>Starts familiar</h3>
-          <p>Every app opens in Typing mode with autocorrect, word suggestions, and 1-tap voice dictation. One tap switches to Editing mode and back.</p>
-        </div>
-        <div class="proof-item">
-          <h3>A keyboard that teaches you</h3>
-          <p>Self-explanatory key labels and a live <code>?</code> command sheet show every valid next action right above the keyboard.</p>
-        </div>
-        <div class="proof-item">
-          <h3>Learn one move at a time</h3>
-          <p>A 30-second Quickstart, interactive Guides, and non-nagging Coach cards introduce shortcuts at your pace.</p>
-        </div>
-      </section>
+      <pre class="receipt"><code># Merged release AndroidManifest.xml (verify it in the APK yourself):
+&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;
+&lt;uses-permission android:name="com.android.vending.BILLING" /&gt;
+<span class="ok"># android.permission.INTERNET              — ABSENT
+# android.permission.ACCESS_NETWORK_STATE  — ABSENT</span></code></pre>
 
       <h2>Find &amp; replace in any app</h2>
       <p>
@@ -320,11 +326,28 @@
       </div>
       <p class="shot-hint">Click any screenshot to inspect full size.</p>
 
-      <h2>Real depth for Vim &amp; Neovim users</h2>
+      <h2>Easy to start. Deep enough for Vim pros.</h2>
       <p>
-        Works in <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong>&mdash;on
-        your phone, foldable, or tablet. Nothing is watered down:
+        <strong>Vim</strong> is the 30-year-old keyboard grammar programmers swear by: one mode for typing,
+        one mode where every key becomes an editing shortcut. VimBoard brings that superpower to Android&mdash;working
+        across <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong>
+        on your phone, foldable, or tablet.
       </p>
+
+      <section class="proof-grid" aria-label="How VimBoard works">
+        <div class="proof-item">
+          <h3>Starts familiar</h3>
+          <p>Every app opens in Typing mode with autocorrect, word suggestions, and 1-tap voice dictation. One tap switches to Editing mode and back.</p>
+        </div>
+        <div class="proof-item">
+          <h3>A keyboard that teaches you</h3>
+          <p>Self-explanatory key hints and a live <code>?</code> command sheet show every valid next action right above the keyboard.</p>
+        </div>
+        <div class="proof-item">
+          <h3>Learn one move at a time</h3>
+          <p>A 30-second Quickstart, interactive Guides, and non-nagging Coach cards introduce shortcuts at your pace.</p>
+        </div>
+      </section>
 
       <table class="cheat-table">
         <thead>
@@ -361,32 +384,13 @@
         </tbody>
       </table>
 
-      <h2>Why we built a keyboard that can't phone home&mdash;and refuses to charge rent.</h2>
-      <p>
-        A keyboard sees everything you type&mdash;your passwords, private messages, and half-baked thoughts.
-        It has no business talking to the internet, and a tool you use a thousand times a day shouldn't be
-        a $4.99/month subscription.
-      </p>
-      <p>
-        We strip <code>android.permission.INTERNET</code> at build time so your keystrokes physically cannot
-        leave your device. Try modal editing free for <strong>14 active days</strong> (only days you use it
-        count), then unlock it forever for <strong>$9.99 once</strong>. Standard typing stays free forever.
-      </p>
-
-      <pre class="receipt"><code># Merged release AndroidManifest.xml (verify it in the APK yourself):
-&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;
-&lt;uses-permission android:name="com.android.vending.BILLING" /&gt;
-<span class="ok"># android.permission.INTERNET              — ABSENT
-# android.permission.ACCESS_NETWORK_STATE  — ABSENT</span></code></pre>
-
       <section class="card footer-cta">
         <div class="card-header">
-          <h2 class="card-title">Take back text editing on Android.</h2>
+          <h2 class="card-title">Want in on the Android Closed Beta?</h2>
           <span class="badge">Closed Beta Open</span>
         </div>
         <p>
-          Currently in Android Closed Beta ahead of full Google Play launch. Email your Google Play address
-          for instant opt-in access.
+          Email me your Google Play address and I'll add you personally ahead of the full Play Store launch.
         </p>
         <div class="cta-row" style="margin-bottom: 0.5rem;">
           <a class="cta-btn" href="mailto:support@xphonesoftware.com?subject=VimBoard%20Android%20Beta%20Access&amp;body=Hi!%20Please%20add%20my%20Google%20Play%20email%20to%20the%20VimBoard%20closed%20beta:">Join the Android Closed Beta &rarr;</a>
