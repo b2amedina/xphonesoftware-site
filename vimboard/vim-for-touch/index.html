@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How VimBoard Adapts Vim for Touch — xphonesoftware</title>
+  <meta name="description" content="How VimBoard translates real Vim and Neovim modal editing to Android touchscreens without awkward modifier chording.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">xphonesoftware</a>
+      <nav>
+        <a href="/vimboard/">VimBoard</a>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
+        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
+      <h1>How VimBoard adapts Vim for touch</h1>
+      <p class="lead">
+        Desktop Vim assumes a physical Escape key, Shift, and Ctrl chords. VimBoard keeps the exact
+        modal grammar you already know&mdash;and replaces every awkward chord with a thumb-native gesture.
+      </p>
+
+      <h2>1. Effortless Escape</h2>
+      <p>
+        No hunting for a tiny corner <code>ESC</code> key. Switch to <code>NORMAL</code> (or cancel any
+        pending command) three ways:
+      </p>
+      <ul>
+        <li><strong>Swipe up on Space (<code>&uarr;Space</code>):</strong> A short upward flick from the spacebar.</li>
+        <li><strong><code>jk</code> chord:</strong> Enabled by default (configurable in Settings).</li>
+        <li><strong>1-tap mode pill:</strong> Tap the top-left <code>INS</code> / <code>VIS</code> / <code>REP</code> badge.</li>
+      </ul>
+
+      <h2>2. Zero Shift or Ctrl Juggling</h2>
+      <ul>
+        <li><strong>Swipe up on any letter:</strong> Triggers uppercase commands like <code>D</code>, <code>C</code>, <code>I</code>, <code>A</code>, <code>O</code>, <code>G</code>, <code>P</code>, <code>V</code>, and <code>R</code> without tapping Shift.</li>
+        <li><strong>Redo with <code>&uarr;u</code> (or <code>Ctrl-r</code>):</strong> Flick up on <code>u</code> to redo, or swipe up on <code>SYM</code> for one-shot <code>CTRL</code>.</li>
+        <li><strong>Spacebar cursor scrub:</strong> Slide <code>&larr; &rarr;</code> on Space in any mode to move the cursor (or adjust a <code>VISUAL</code> selection) smoothly.</li>
+      </ul>
+
+      <h2>3. Top Strip Built for Modal Editing</h2>
+      <ul>
+        <li><strong>1-tap modal symbols:</strong> In <code>NORMAL</code> and <code>VISUAL</code> modes, the top strip surfaces <code>0</code>, <code>^</code>, <code>$</code>, <code>"</code>, <code>;</code>, <code>/</code> (flick up for <code>?</code>), and <code>~</code> without switching to <code>SYM</code>.</li>
+        <li><strong>Auto-surfacing text-object delimiters:</strong> The moment you tap <code>di</code>, <code>ci</code>, <code>yi</code>, or <code>vi</code> (or <code>da</code>/<code>ca</code>/<code>ya</code>/<code>va</code>), the top strip automatically swaps to <code>"</code>, <code>'</code>, <code>`</code>, <code>(</code>, <code>[</code>, <code>{</code>, <code>&lt;</code>.</li>
+        <li><strong>Live selection ruler:</strong> In <code>VISUAL</code> mode, the spacebar displays a live <code>chars &middot; words</code> or <code>lines &middot; ch</code> count.</li>
+      </ul>
+
+      <h2>4. Real Rich-Text Undo &amp; Android App Compatibility</h2>
+      <p>
+        Android's <code>InputConnection</code> wasn't designed for modal editors. VimBoard tracks full
+        multi-step edit history cleanly across native Android views, Gmail, Outlook, Slack, Obsidian,
+        ProseMirror, and CodeMirror&mdash;preserving formatting, blank lines, and UTF-16 emoji surrogate pairs.
+      </p>
+
+      <h2>5. Live Which-Key &amp; Registers Sheet</h2>
+      <ul>
+        <li><strong><code>?</code> Which-Key:</strong> Tap anytime (even mid-operator like <code>d</code> or <code>g</code>) to see every valid next key, with invalid keys dimmed on the board.</li>
+        <li><strong><code>"</code> Registers picker:</strong> Visual sheet for system clipboard (<code>"+</code>), pinned snippets (<code>&starf;</code>), last yank (<code>"0</code>), and delete history (<code>"1</code>&ndash;<code>"9</code>) with <code>P Before</code> / <code>p After</code> toggle.</li>
+      </ul>
+
+      <div class="card">
+        <div class="card-links" style="margin-top: 0;">
+          <a href="/vimboard/cheatsheet/">View the full Command Cheatsheet &rarr;</a>
+          <a href="/vimboard/">Back to VimBoard &rarr;</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; xphonesoftware</span>
+      <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>
+    </footer>
+  </div>
+</body>
+</html>

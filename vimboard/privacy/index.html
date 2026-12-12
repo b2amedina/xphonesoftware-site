@@ -12,7 +12,8 @@
     <header>
       <a class="brand" href="/">xphonesoftware</a>
       <nav>
-        <a href="/">Home</a>
+        <a href="/vimboard/">VimBoard</a>
+        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
         <a href="mailto:support@xphonesoftware.com">Support</a>
       </nav>
     </header>
@@ -33,6 +34,15 @@
         <li>No analytics, crash-reporting SDKs, advertising IDs, or third-party trackers.</li>
         <li>No account creation or sign-in required.</li>
       </ul>
+
+      <p>
+        VimBoard strips <code>android.permission.INTERNET</code> and <code>android.permission.ACCESS_NETWORK_STATE</code>
+        at build time. The merged release manifest requests only haptic feedback and Google Play Billing:
+      </p>
+      <pre style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; line-height: 1.5;"><code>&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;
+&lt;uses-permission android:name="com.android.vending.BILLING" /&gt;
+&lt;!-- android.permission.INTERNET: ABSENT --&gt;
+&lt;!-- android.permission.ACCESS_NETWORK_STATE: ABSENT --&gt;</code></pre>
 
       <h2>2. Local On-Device Storage</h2>
       <p>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VimBoard Cheatsheet — xphonesoftware</title>
+  <meta name="description" content="Complete VimBoard command cheatsheet: modes, touch gestures, motions, operators, text objects, live search &amp; replace, registers, and Visual mode.">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 2rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    td:first-child {
+      font-family: var(--mono);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">xphonesoftware</a>
+      <nav>
+        <a href="/vimboard/">VimBoard</a>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
+        <a href="/vimboard/vim-for-touch/">Vim for Touch</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
+      <h1>VimBoard Cheatsheet</h1>
+      <p class="lead">
+        Quick reference for every mode, touch gesture, motion, operator, text object, and register currently shipped in VimBoard.
+      </p>
+
+      <h2>Modes &amp; Switching</h2>
+      <table>
+        <thead><tr><th>Key / Gesture</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>&uarr;Space</code> / <code>jk</code> / Badge</td><td>Switch to <code>NORMAL</code> (edit mode) or cancel pending command</td></tr>
+          <tr><td><code>i</code> / <code>a</code></td><td>Insert before / Append after cursor (<code>INSERT</code>)</td></tr>
+          <tr><td><code>I</code> / <code>A</code></td><td>Insert at first non-blank char / Append at end of line</td></tr>
+          <tr><td><code>o</code> / <code>O</code></td><td>Open new line below / above and start typing</td></tr>
+          <tr><td><code>v</code> / <code>V</code></td><td>Visual select by character (<code>VISUAL</code>) or whole line (<code>V-LINE</code>)</td></tr>
+          <tr><td><code>R</code></td><td>Replace mode (overwrites characters; Backspace restores original)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Touch Gestures</h2>
+      <table>
+        <thead><tr><th>Gesture</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>&uarr;</code> letter</td><td>Uppercase letter (<code>INSERT</code>) or uppercase command (<code>NORMAL</code> / <code>VISUAL</code>)</td></tr>
+          <tr><td>Slide <code>&larr; &rarr;</code> on Space</td><td>Scrub cursor smoothly (<code>INSERT</code> / <code>NORMAL</code>) or adjust <code>VISUAL</code> selection</td></tr>
+          <tr><td><code>&larr;</code> swipe (Insert)</td><td>Delete previous word</td></tr>
+          <tr><td><code>&rarr;</code> / <code>&darr;</code> swipe (Insert)</td><td>Keep exact typed word and insert space</td></tr>
+          <tr><td>Double-tap Space</td><td>Insert <code>. </code> and capitalize next sentence</td></tr>
+          <tr><td>Hold <code>.</code> (Insert)</td><td>Quick punctuation popup (or TLDs in URL/email fields)</td></tr>
+          <tr><td><code>&uarr;SYM</code></td><td>One-shot <code>CTRL</code> on QWERTY (<code>Ctrl-r</code>, <code>Ctrl-a</code>, <code>Ctrl-v</code>, etc.)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Motions (<code>NORMAL</code> &amp; <code>VISUAL</code>)</h2>
+      <p>Prefix any motion with a count (<code>3w</code>, <code>5j</code>, <code>2f.</code>).</p>
+      <table>
+        <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>Left, down, up, right</td></tr>
+          <tr><td><code>w</code> <code>b</code> <code>e</code> / <code>W</code> <code>B</code> <code>E</code></td><td>Next word, back word, end of word (uppercase ignores punctuation)</td></tr>
+          <tr><td><code>0</code> <code>^</code> <code>$</code></td><td>Line start, first non-blank character, line end</td></tr>
+          <tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + char</td><td>Find onto / till before character on current line (<code>;</code> / <code>,</code> repeats)</td></tr>
+          <tr><td><code>/</code> <code>?</code> &nbsp; <code>n</code> <code>N</code></td><td>Live inline search forward / backward; next / previous match</td></tr>
+          <tr><td><code>{</code> <code>}</code></td><td>Previous / next blank line (paragraph jump)</td></tr>
+          <tr><td><code>gg</code> <code>G</code></td><td>Top / bottom of document (<code>5gg</code> jumps to line 5)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Operators, Text Objects &amp; Repeating</h2>
+      <p>Combine any operator (<code>d</code>, <code>c</code>, <code>y</code>) with any motion or text object (<code>dw</code>, <code>ciw</code>, <code>2di(</code>, <code>dap</code>).</p>
+      <table>
+        <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>d</code> / <code>c</code> / <code>y</code></td><td>Delete / Change (into <code>INSERT</code>) / Yank (copy)</td></tr>
+          <tr><td><code>D</code> / <code>C</code> / <code>Y</code></td><td>Delete / Change / Yank to end of line</td></tr>
+          <tr><td><code>dd</code> / <code>cc</code> / <code>yy</code></td><td>Delete / Change / Yank whole line (<code>S</code> = <code>cc</code>, <code>s</code> = <code>cl</code>)</td></tr>
+          <tr><td><code>iw</code> / <code>aw</code> &nbsp; <code>iW</code> / <code>aW</code></td><td>Inner / around word (or big word)</td></tr>
+          <tr><td><code>is</code> / <code>as</code> &nbsp; <code>ip</code> / <code>ap</code></td><td>Inner / around sentence or paragraph</td></tr>
+          <tr><td><code>i"</code> <code>i'</code> <code>i`</code> <code>i(</code> <code>i[</code> <code>i{</code> <code>i&lt;</code></td><td>Inner / around quotes and brackets (auto-surfaces on top strip)</td></tr>
+          <tr><td><code>gn</code> / <code>gN</code></td><td>Next / previous search match (<code>cgn</code> + <code>.</code> for selective replace; <code>dgn</code> + <code>.</code> to delete)</td></tr>
+          <tr><td><code>J</code> / <code>~</code> / <code>r</code></td><td>Join lines / Toggle case / Replace single character</td></tr>
+          <tr><td><code>p</code> / <code>P</code></td><td>Put (paste) after / before cursor</td></tr>
+          <tr><td><code>"</code></td><td>Open <strong>Registers</strong> picker (<code>"+</code> clipboard, <code>&starf;</code> pinned, <code>"0</code> yank, <code>"1</code>&ndash;<code>"9</code> deletes)</td></tr>
+          <tr><td><code>.</code></td><td>Repeat last edit (<code>2.</code> repeats twice)</td></tr>
+          <tr><td><code>u</code> / <code>&uarr;u</code> (<code>Ctrl-r</code>)</td><td>Multi-step undo / redo (<code>3u</code> undoes 3 steps)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Visual Mode (<code>v</code> / <code>V</code>)</h2>
+      <table>
+        <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>o</code> / <code>O</code></td><td>Jump to other end of selection to adjust the start</td></tr>
+          <tr><td><code>d</code> / <code>c</code> / <code>y</code> / <code>p</code></td><td>Delete / Change / Yank / Paste over selection</td></tr>
+          <tr><td><code>u</code> / <code>U</code> / <code>~</code></td><td>Lowercase / Uppercase / Toggle case</td></tr>
+          <tr><td><code>r</code> + char / <code>J</code></td><td>Replace every character in selection / Join selected lines</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer>
+      <span>&copy; xphonesoftware</span>
+      <a href="/vimboard/">Back to VimBoard</a>
+    </footer>
+  </div>
+</body>
+</html>

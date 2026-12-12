@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is Vim? — VimBoard by xphonesoftware</title>
+  <meta name="description" content="A 60-second plain-English guide to Vim, modal editing, and why it makes editing text on a phone effortless.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">xphonesoftware</a>
+      <nav>
+        <a href="/vimboard/">VimBoard</a>
+        <a href="/vimboard/vim-for-touch/">Vim for Touch</a>
+        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
+      <h1>What is Vim?</h1>
+      <p class="lead">
+        A 60-second plain-English guide to the 30-year-old editing system behind VimBoard&mdash;and why it works even better on a phone than on a desk.
+      </p>
+
+      <h2>The core idea: two modes</h2>
+      <p>
+        On a normal keyboard, every letter key only ever does one thing: type that letter. When you want
+        to edit, you have to reach for tiny blue selection handles, tap-and-hold, or hammer Backspace
+        thirty times.
+      </p>
+      <p>
+        <strong>Vim</strong> splits your keyboard into two modes:
+      </p>
+      <ul>
+        <li><strong>Typing mode (<code>INS</code>):</strong> Works exactly like the keyboard you already know&mdash;autocorrect, word suggestions, and voice dictation.</li>
+        <li><strong>Editing mode (<code>NOR</code>):</strong> Those same letter keys become instant one-tap editing commands.</li>
+      </ul>
+
+      <h2>A tiny language for editing</h2>
+      <p>
+        Instead of memorizing dozens of weird keyboard shortcuts, Vim gives you a tiny verb + noun grammar
+        that reads like English:
+      </p>
+      <ul>
+        <li><code>d</code> (delete) + <code>w</code> (word) = <strong>delete word</strong></li>
+        <li><code>c</code> (change) + <code>i</code> (inside) + <code>w</code> (word) = <strong>swap this word</strong></li>
+        <li><code>v</code> (select) + <code>a</code> (around) + <code>p</code> (paragraph) = <strong>select this whole paragraph</strong></li>
+        <li><code>u</code> = <strong>undo</strong> &nbsp;&middot;&nbsp; <code>.</code> = <strong>repeat my last edit</strong> &nbsp;&middot;&nbsp; <code>/</code> = <strong>search</strong></li>
+      </ul>
+      <p>
+        Once you know three verbs (<code>d</code> delete, <code>c</code> change, <code>y</code> copy) and
+        three targets (<code>w</code> word, <code>s</code> sentence, <code>p</code> paragraph), you already
+        know dozens of combinations&mdash;without ever dragging a microscopic selection handle.
+      </p>
+
+      <h2>Why it shines on a phone</h2>
+      <p>
+        On a computer, you have a mouse, arrow keys, <code>Ctrl+Z</code>, and <code>Ctrl+F</code>. On a
+        phone, you have none of those&mdash;just two thumbs on glass. Turning the keys already under your
+        thumbs into precision editing commands gives your phone the editing power it was always missing.
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Ready to try it?</h2>
+          <span class="badge">30-second Quickstart</span>
+        </div>
+        <p>
+          VimBoard starts in normal typing mode, labels keys in Editing mode, and includes a live
+          <code>?</code> command sheet so you can learn one move at a time.
+        </p>
+        <div class="card-links">
+          <a href="/vimboard/vim-for-touch/">How VimBoard adapts Vim for touch &rarr;</a>
+          <a href="/vimboard/cheatsheet/">Full Cheatsheet &rarr;</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; xphonesoftware</span>
+      <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>
+    </footer>
+  </div>
+</body>
+</html>

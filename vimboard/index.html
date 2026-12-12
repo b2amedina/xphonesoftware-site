@@ -96,9 +96,14 @@
     }
     .shot-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
       margin: 1.25rem 0 0.75rem;
+    }
+    @media (max-width: 540px) {
+      .shot-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .shot-btn {
       display: block;
@@ -184,45 +189,39 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .cheat-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0 2rem;
-      font-size: 0.9rem;
+    .deeper-links {
+      display: grid;
+      gap: 0.65rem;
+      margin: 1.25rem 0 2.25rem;
     }
-    .cheat-table th,
-    .cheat-table td {
-      text-align: left;
-      padding: 0.6rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .cheat-table th {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .cheat-table td:first-child {
-      font-family: var(--mono);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    pre.receipt {
-      background: #090d12;
+    .deeper-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.05rem;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem 1.15rem;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: #c9d1d9;
-      margin: 1rem 0 2.25rem;
+      color: var(--text);
+      text-decoration: none;
     }
-    pre.receipt .ok {
+    .deeper-link:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .deeper-link strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .deeper-link span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .deeper-arrow {
+      font-family: var(--mono);
       color: var(--accent);
+      flex-shrink: 0;
     }
     .footer-cta {
       text-align: left;
@@ -236,6 +235,7 @@
       <a class="brand" href="/">xphonesoftware</a>
       <nav>
         <a href="/vimboard/">VimBoard</a>
+        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
         <a href="/vimboard/privacy/">Privacy</a>
         <a href="mailto:support@xphonesoftware.com">Support</a>
       </nav>
@@ -283,13 +283,8 @@
       <p>
         So we stripped <code>android.permission.INTERNET</code> at build time, kept standard typing free
         forever, and priced modal editing as a single one-time unlock&mdash;no account, no subscription.
+        (<a href="/vimboard/privacy/">Verify the permissions &rarr;</a>)
       </p>
-
-      <pre class="receipt"><code># Merged release AndroidManifest.xml (verify it in the APK yourself):
-&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;
-&lt;uses-permission android:name="com.android.vending.BILLING" /&gt;
-<span class="ok"># android.permission.INTERNET              — ABSENT
-# android.permission.ACCESS_NETWORK_STATE  — ABSENT</span></code></pre>
 
       <h2>Find &amp; replace in any app</h2>
       <p>
@@ -319,16 +314,13 @@
         <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Registers picker screenshot">
           <img src="/vimboard/assets/play-05-registers.png" alt="VimBoard multi-slot Registers picker in AI Agent" loading="lazy">
         </button>
-        <button class="shot-btn" type="button" data-shot="3" aria-label="Enlarge Insert mode screenshot">
-          <img src="/vimboard/assets/play-06-insert-offline.png" alt="VimBoard familiar Insert typing mode and offline badge" loading="lazy">
-        </button>
       </div>
       <p class="shot-hint">Click any screenshot to inspect full size.</p>
 
       <h2>Easy to start. Deep enough for Vim pros.</h2>
       <p>
         <strong>Vim</strong> is the 30-year-old keyboard grammar programmers swear by: one mode for typing,
-        one mode where every key becomes an editing shortcut. VimBoard brings that superpower to Android&mdash;working
+        one mode where every key becomes an editing shortcut. VimBoard brings that to Android&mdash;working
         across <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong>
         on your phone, foldable, or tablet.
       </p>
@@ -348,40 +340,29 @@
         </div>
       </section>
 
-      <table class="cheat-table">
-        <thead>
-          <tr>
-            <th>Keys / Gesture</th>
-            <th>What Actually Works</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>&uarr;Space</code> / <code>jk</code></td>
-            <td>Instant mode switching to <code>NORMAL</code> (plus 1-tap mode pill and <code>&larr; &rarr;</code> spacebar cursor scrub)</td>
-          </tr>
-          <tr>
-            <td><code>ciw</code> <code>di"</code> <code>dap</code></td>
-            <td>Real operators + counted text objects (<code>2diw</code>, <code>v2i(</code>) with an auto-surfacing <code>" ' ` ( [ { &lt;</code> delimiter strip</td>
-          </tr>
-          <tr>
-            <td><code>/</code> <code>cgn</code> <code>.</code></td>
-            <td>Live smart-case search (<code>/</code> &amp; <code>?</code>), <code>n</code>/<code>N</code> match stepping, selective replace, and counted dot repeat</td>
-          </tr>
-          <tr>
-            <td><code>u</code> / <code>&uarr;u</code> / <code>Ctrl-r</code></td>
-            <td>True multi-step undo &amp; redo across rich-text and WebView editors (Gmail, ProseMirror, CodeMirror)</td>
-          </tr>
-          <tr>
-            <td><code>"</code> Registers</td>
-            <td>Multi-slot clipboard picker with pinned snippets, last yank (<code>"0</code>), delete ring (<code>"1</code>&ndash;<code>"9</code>), and system clipboard</td>
-          </tr>
-          <tr>
-            <td><code>v</code> <code>V</code> <code>J</code> <code>r</code></td>
-            <td>Visual char &amp; line selection with a live spacebar selection ruler, Visual join (<code>J</code>), and Visual replace (<code>r</code>)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="deeper-links" aria-label="Go deeper">
+        <a class="deeper-link" href="/vimboard/what-is-vim/">
+          <div>
+            <strong>What is Vim?</strong><br>
+            <span>A 60-second plain-English guide to modal editing and why it shines on a phone.</span>
+          </div>
+          <span class="deeper-arrow">&rarr;</span>
+        </a>
+        <a class="deeper-link" href="/vimboard/vim-for-touch/">
+          <div>
+            <strong>How VimBoard adapts Vim for touch</strong><br>
+            <span>Already use Vim or Neovim? See how Escape, Shift, redo, and text objects work on glass.</span>
+          </div>
+          <span class="deeper-arrow">&rarr;</span>
+        </a>
+        <a class="deeper-link" href="/vimboard/cheatsheet/">
+          <div>
+            <strong>Full Command Cheatsheet</strong><br>
+            <span>Every shipped motion, operator, text object, search command, register, and touch gesture.</span>
+          </div>
+          <span class="deeper-arrow">&rarr;</span>
+        </a>
+      </div>
 
       <section class="card footer-cta">
         <div class="card-header">
@@ -423,8 +404,7 @@
       const shots = [
         { src: "/vimboard/assets/play-02-visual-select.png", alt: "Visual selection with live ruler in #engineering" },
         { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live Which-Key command sheet" },
-        { src: "/vimboard/assets/play-05-registers.png", alt: "Multi-slot Registers picker in AI Agent" },
-        { src: "/vimboard/assets/play-06-insert-offline.png", alt: "Familiar Insert typing mode & offline license" }
+        { src: "/vimboard/assets/play-05-registers.png", alt: "Multi-slot Registers picker in AI Agent" }
       ];
       const dlg = document.getElementById("lightbox");
       const img = document.getElementById("lb-img");
