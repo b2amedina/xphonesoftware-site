@@ -60,7 +60,7 @@
           <tr><td><code>I</code> / <code>A</code></td><td>Insert at first non-blank char / Append at end of line</td></tr>
           <tr><td><code>o</code> / <code>O</code></td><td>Open new line below / above and start typing</td></tr>
           <tr><td><code>v</code> / <code>V</code></td><td>Visual select by character (<code>VISUAL</code>) or whole line (<code>V-LINE</code>)</td></tr>
-          <tr><td><code>R</code></td><td>Replace mode (overwrites characters; Backspace restores original)</td></tr>
+          <tr><td><code>R</code></td><td><code>REPLACE</code> mode (overwrites characters; Backspace restores original)</td></tr>
         </tbody>
       </table>
 
@@ -68,12 +68,14 @@
       <table>
         <thead><tr><th>Gesture</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><code>&uarr;</code> letter</td><td>Uppercase letter (<code>INSERT</code>) or uppercase command (<code>NORMAL</code> / <code>VISUAL</code>)</td></tr>
+          <tr><td><code>&uarr;</code> letter / <code>1</code>&ndash;<code>0</code></td><td>Uppercase letter (<code>INSERT</code>) or command (<code>NORMAL</code> / <code>VISUAL</code>); flick up or hold <code>1</code>&ndash;<code>0</code> for <code>!@#$%^&amp;*()</code>, <code>,</code> &rarr; <code>&lt;</code>, <code>.</code> &rarr; <code>&gt;</code></td></tr>
           <tr><td>Slide <code>&larr; &rarr;</code> on Space</td><td>Scrub cursor smoothly (<code>INSERT</code> / <code>NORMAL</code>) or adjust <code>VISUAL</code> selection</td></tr>
-          <tr><td><code>&larr;</code> swipe (Insert)</td><td>Delete previous word</td></tr>
-          <tr><td><code>&rarr;</code> / <code>&darr;</code> swipe (Insert)</td><td>Keep exact typed word and insert space</td></tr>
+          <tr><td><code>&larr;</code> swipe (<code>INSERT</code>)</td><td>Delete previous word</td></tr>
+          <tr><td><code>&rarr;</code> / <code>&darr;</code> swipe (<code>INSERT</code>)</td><td>Keep exact typed word and insert space</td></tr>
           <tr><td>Double-tap Space</td><td>Insert <code>. </code> and capitalize next sentence</td></tr>
-          <tr><td>Hold <code>.</code> (Insert)</td><td>Quick punctuation popup (or TLDs in URL/email fields)</td></tr>
+          <tr><td>Hold <code>Backspace</code></td><td>Accelerating repeat delete (<code>INSERT</code> / <code>REPLACE</code>) or wrap-left (<code>NORMAL</code> / <code>VISUAL</code>)</td></tr>
+          <tr><td>Hold <code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>Accelerating repeat cursor movement (<code>NORMAL</code> / <code>VISUAL</code>)</td></tr>
+          <tr><td>Hold <code>.</code> (<code>INSERT</code>)</td><td>Quick punctuation popup (or TLDs in URL/email fields)</td></tr>
           <tr><td><code>&uarr;SYM</code></td><td>One-shot <code>CTRL</code> on QWERTY (<code>Ctrl-d</code>/<code>u</code>/<code>f</code>/<code>b</code>, <code>Ctrl-r</code>, <code>Ctrl-a</code>, <code>Ctrl-v</code>, etc.)</td></tr>
         </tbody>
       </table>
@@ -87,7 +89,7 @@
           <tr><td><code>w</code> <code>b</code> <code>e</code> / <code>W</code> <code>B</code> <code>E</code></td><td>Next word, back word, end of word (uppercase ignores punctuation)</td></tr>
           <tr><td><code>0</code> <code>^</code> <code>$</code></td><td>Line start, first non-blank character, line end</td></tr>
           <tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + char</td><td>Smart-case find onto / till before character, crossing lines (<code>;</code> / <code>,</code> repeats)</td></tr>
-          <tr><td><code>/</code> <code>?</code> &nbsp; <code>n</code> <code>N</code></td><td>Live inline search forward / backward; next / previous match</td></tr>
+          <tr><td><code>/</code> <code>?</code> &nbsp; <code>n</code> <code>N</code></td><td>Live inline search forward / backward (<code>&lsaquo;</code>/<code>&rsaquo;</code> steppers); next / previous match</td></tr>
           <tr><td><code>{</code> <code>}</code></td><td>Previous / next blank line (paragraph jump)</td></tr>
           <tr><td><code>Pg&uarr;</code> <code>Pg&darr;</code> / <code>Ctrl-u</code> <code>d</code> <code>b</code> <code>f</code></td><td>Half-page up / down (1-tap double-chevron buttons on top strip or <code>Ctrl-u</code>/<code>d</code>, 10 lines; count overrides) and full-page (<code>Ctrl-b</code>/<code>f</code>, 20 lines)</td></tr>
           <tr><td><code>gg</code> <code>G</code></td><td>Top / bottom of document (<code>5gg</code> jumps to line 5)</td></tr>
@@ -105,10 +107,10 @@
           <tr><td><code>iw</code> / <code>aw</code> &nbsp; <code>iW</code> / <code>aW</code></td><td>Inner / around word (or big word)</td></tr>
           <tr><td><code>is</code> / <code>as</code> &nbsp; <code>ip</code> / <code>ap</code></td><td>Inner / around sentence or paragraph</td></tr>
           <tr><td><code>i"</code> <code>i'</code> <code>i`</code> <code>i(</code> <code>i[</code> <code>i{</code> <code>i&lt;</code></td><td>Inner / around quotes and brackets (auto-surfaces on top strip)</td></tr>
-          <tr><td><code>gn</code> / <code>gN</code></td><td>Next / previous search match (<code>cgn</code> + <code>.</code> for selective replace; <code>dgn</code> + <code>.</code> to delete)</td></tr>
+          <tr><td><code>gn</code> / <code>gN</code></td><td>Next / previous search match (<code>cgn</code> + <code>.</code> for selective replace; <code>dgn</code> / <code>ygn</code> + <code>.</code> to delete or yank)</td></tr>
           <tr><td><code>J</code> / <code>~</code> / <code>r</code></td><td>Join lines / Toggle case / Replace single character</td></tr>
           <tr><td><code>p</code> / <code>P</code></td><td>Put (paste) after / before cursor</td></tr>
-          <tr><td><code>"</code></td><td>Open <strong>Registers</strong> picker (<code>"+</code> clipboard, <code>&starf;</code> pinned, <code>"0</code> yank, <code>"1</code>&ndash;<code>"9</code> deletes)</td></tr>
+          <tr><td><code>"</code></td><td>Open <strong>Registers</strong> picker (<code>"+</code> clipboard, <code>&starf;</code> pinned, <code>"0</code> yank, <code>"1</code>&ndash;<code>"9</code> deletes; <code>Clear</code> keeps pins)</td></tr>
           <tr><td><code>.</code></td><td>Repeat last edit (<code>2.</code> repeats twice)</td></tr>
           <tr><td><code>u</code> / <code>&uarr;u</code> (<code>Ctrl-r</code>)</td><td>Multi-step undo / redo (<code>3u</code> undoes 3 steps)</td></tr>
         </tbody>
