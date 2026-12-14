@@ -180,6 +180,31 @@ code {
   padding: 0.1rem 0.35rem;
 }
 
+.demo-frame {
+  margin: 1.5rem 0 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #07090c;
+}
+
+.demo-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #07090c;
+}
+
+.demo-caption {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0.65rem 0.95rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
 footer {
   margin-top: 4rem;
   padding-top: 1.5rem;

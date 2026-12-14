@@ -52,26 +52,6 @@
       font-size: 0.84rem;
       color: var(--muted);
     }
-    .demo-frame {
-      margin: 1.5rem 0 2.5rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #07090c;
-    }
-    .demo-frame video {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .demo-caption {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 0.65rem 0.95rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
     .proof-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -96,8 +76,8 @@
     }
     .shot-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
       margin: 1.25rem 0 0.75rem;
     }
     @media (max-width: 540px) {
@@ -106,7 +86,8 @@
       }
     }
     .shot-btn {
-      display: block;
+      display: flex;
+      flex-direction: column;
       padding: 0;
       margin: 0;
       border: 1px solid var(--border);
@@ -114,6 +95,7 @@
       overflow: hidden;
       background: #07090c;
       cursor: zoom-in;
+      text-align: left;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .shot-btn:hover,
@@ -126,6 +108,15 @@
       display: block;
       width: 100%;
       height: auto;
+    }
+    .shot-cap {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.55rem 0.8rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      width: 100%;
     }
     .shot-hint {
       font-family: var(--mono);
@@ -256,12 +247,11 @@
       </div>
 
       <figure class="demo-frame">
-        <video autoplay loop muted playsinline poster="/vimboard/assets/feature-graphic-retro-1024x500.png">
-          <source src="/vimboard/assets/vimboard-promo-16x9.mp4" type="video/mp4">
-          <img src="/vimboard/assets/vimboard-promo-16x9.gif" alt="VimBoard moving a middle email paragraph to the top in 7 taps">
+        <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-explainer.png">
+          <source src="/vimboard/assets/vimboard-explainer-720p.mp4" type="video/mp4">
         </video>
         <figcaption class="demo-caption">
-          Select a paragraph, cut, jump to top, paste &mdash; 7 taps (<code>vap</code> <code>d</code> <code>gg</code> <code>P</code>), zero selection handles.
+          Watch: What is modal editing on mobile? (1:47) &mdash; Why fighting tiny selection handles isn't your fault, and how VimBoard fixes it.
         </figcaption>
       </figure>
 
@@ -293,37 +283,43 @@
         then tap <code>.</code> to repeat across every remaining match in one tap each.
       </p>
 
-      <figure class="demo-frame">
-        <video autoplay loop muted playsinline poster="/vimboard/assets/play-03-live-search.png">
-          <source src="/vimboard/assets/vimboard-search-replace-16x9.mp4" type="video/mp4">
-          <img src="/vimboard/assets/vimboard-search-replace-16x9.gif" alt="VimBoard finding and replacing all 3 matches in Launch Notes">
-        </video>
-        <figcaption class="demo-caption">
-          Search live, swap the first match, then tap <code>.</code> to repeat across the rest &mdash; 1 tap per match.
-        </figcaption>
-      </figure>
-
       <h2>Inside VimBoard</h2>
       <div class="shot-grid">
-        <button class="shot-btn" type="button" data-shot="0" aria-label="Enlarge Visual selection screenshot">
+        <button class="shot-btn" type="button" data-shot="0" aria-label="Enlarge Live Search and Replace screenshot">
+          <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard live search and replace across matches" loading="lazy">
+          <span class="shot-cap">Live Search &amp; Replace (<code>/</code>, <code>cgn</code>, <code>.</code>)</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot="1" aria-label="Enlarge Visual selection screenshot">
           <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live ruler in #engineering" loading="lazy">
+          <span class="shot-cap">Visual Line Selection &amp; Live Ruler</span>
         </button>
-        <button class="shot-btn" type="button" data-shot="1" aria-label="Enlarge Which-Key command sheet screenshot">
-          <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live Which-Key command sheet" loading="lazy">
+        <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Which-Key overlay screenshot">
+          <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live Which-Key overlay" loading="lazy">
+          <span class="shot-cap">Live Which-Key Overlay (<code>?</code>)</span>
         </button>
-        <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Registers picker screenshot">
+        <button class="shot-btn" type="button" data-shot="3" aria-label="Enlarge Registers picker screenshot">
           <img src="/vimboard/assets/play-05-registers.png" alt="VimBoard multi-slot Registers picker in AI Agent" loading="lazy">
+          <span class="shot-cap">Multi-Slot Registers Picker (<code>"</code>)</span>
         </button>
       </div>
       <p class="shot-hint">Click any screenshot to inspect full size.</p>
 
       <h2>Easy to start. Deep enough for Vim pros.</h2>
       <p>
-        <strong>Vim</strong> is the 30-year-old keyboard grammar programmers swear by: one mode for typing,
+        <strong>Vim</strong> is the time-tested keyboard grammar programmers swear by: one mode for typing,
         one mode where every key becomes an editing shortcut. VimBoard brings that to Android&mdash;working
         across <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong>
         on your phone, foldable, or tablet.
       </p>
+
+      <figure class="demo-frame">
+        <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
+          <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
+        </video>
+        <figcaption class="demo-caption">
+          Watch: Learn Vim without memorizing anything (0:46) &mdash; Start typing right away, then pick up shortcuts live with Which-Key and Coach Cards.
+        </figcaption>
+      </figure>
 
       <section class="proof-grid" aria-label="How VimBoard works">
         <div class="proof-item">
@@ -332,11 +328,11 @@
         </div>
         <div class="proof-item">
           <h3>A keyboard that teaches you</h3>
-          <p>Self-explanatory key hints and a live <code>?</code> command sheet show every valid next action right above the keyboard.</p>
+          <p>Invalid keys dim automatically and a live <code>?</code> Which-Key overlay shows every valid next action right over the keyboard.</p>
         </div>
         <div class="proof-item">
           <h3>Learn one move at a time</h3>
-          <p>A 30-second Quickstart, interactive Guides, and non-nagging Coach cards introduce shortcuts at your pace.</p>
+          <p>A 30-second Quickstart, interactive Guides, and Coach Cards introduce shortcuts at your pace.</p>
         </div>
       </section>
 
@@ -351,7 +347,7 @@
         <a class="deeper-link" href="/vimboard/vim-for-touch/">
           <div>
             <strong>How VimBoard adapts Vim for touch</strong><br>
-            <span>Already use Vim or Neovim? See how Escape, Shift, redo, and text objects work on glass.</span>
+            <span>Watch the 48-second tour or read how Escape, Shift, redo, and text objects work on glass.</span>
           </div>
           <span class="deeper-arrow">&rarr;</span>
         </a>
@@ -402,8 +398,9 @@
   <script>
     (() => {
       const shots = [
+        { src: "/vimboard/assets/play-03-live-search.png", alt: "Live Search & Replace across matches" },
         { src: "/vimboard/assets/play-02-visual-select.png", alt: "Visual selection with live ruler in #engineering" },
-        { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live Which-Key command sheet" },
+        { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live Which-Key overlay" },
         { src: "/vimboard/assets/play-05-registers.png", alt: "Multi-slot Registers picker in AI Agent" }
       ];
       const dlg = document.getElementById("lightbox");
