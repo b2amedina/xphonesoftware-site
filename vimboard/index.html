@@ -247,9 +247,14 @@
       </div>
 
       <figure class="demo-frame">
-        <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-explainer.png">
-          <source src="/vimboard/assets/vimboard-explainer-720p.mp4" type="video/mp4">
-        </video>
+        <div class="video-shell">
+          <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-explainer.png">
+            <source src="/vimboard/assets/vimboard-explainer-720p.mp4" type="video/mp4">
+          </video>
+          <button class="video-play" type="button" aria-label="Play What is modal editing on mobile video">
+            <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 1:47</span>
+          </button>
+        </div>
         <figcaption class="demo-caption">
           Watch: What is modal editing on mobile? (1:47) &mdash; Why fighting tiny selection handles isn't your fault, and how VimBoard fixes it.
         </figcaption>
@@ -276,14 +281,12 @@
         (<a href="/vimboard/privacy/">Verify the permissions &rarr;</a>)
       </p>
 
-      <h2>Find &amp; replace in any app</h2>
-      <p>
-        Most Android apps never built Find &amp; Replace. With VimBoard, tap <code>/</code> to search live
-        inside Gmail, Slack, Notes, Obsidian, or AI chats&mdash;swap the first match with <code>cgn</code>,
-        then tap <code>.</code> to repeat across every remaining match in one tap each.
-      </p>
-
       <h2>Inside VimBoard</h2>
+      <p>
+        Real modal editing in every app&mdash;including live Find &amp; Replace (<code>/</code>, <code>cgn</code>, <code>.</code>)
+        in apps that never built it, Visual selections with a live ruler, a live <code>?</code> Which-Key overlay,
+        and multi-slot Registers.
+      </p>
       <div class="shot-grid">
         <button class="shot-btn" type="button" data-shot="0" aria-label="Enlarge Live Search and Replace screenshot">
           <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard live search and replace across matches" loading="lazy">
@@ -306,20 +309,39 @@
 
       <h2>Easy to start. Deep enough for Vim pros.</h2>
       <p>
-        <strong>Vim</strong> is the time-tested keyboard grammar programmers swear by: one mode for typing,
-        one mode where every key becomes an editing shortcut. VimBoard brings that to Android&mdash;working
-        across <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong>
-        on your phone, foldable, or tablet.
+        <strong>Once you learn Vim, you want it in every app.</strong> By building it straight into your
+        keyboard, that's exactly what you get&mdash;across <strong>Gmail, Outlook, Messages, WhatsApp,
+        Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong> on your phone, foldable, or tablet.
       </p>
 
-      <figure class="demo-frame">
-        <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
-          <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
-        </video>
-        <figcaption class="demo-caption">
-          Watch: Learn Vim without memorizing anything (0:46) &mdash; Start typing right away, then pick up shortcuts live with Which-Key and Coach Cards.
-        </figcaption>
-      </figure>
+      <div class="video-grid">
+        <figure class="demo-frame">
+          <div class="video-shell">
+            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
+              <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
+            </video>
+            <button class="video-play" type="button" aria-label="Play Learn Vim without memorizing anything video">
+              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:46</span>
+            </button>
+          </div>
+          <figcaption class="demo-caption">
+            <strong>New to Vim?</strong> Start typing right away, then learn live with Which-Key and Coach Cards.
+          </figcaption>
+        </figure>
+        <figure class="demo-frame">
+          <div class="video-shell">
+            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-touch.png">
+              <source src="/vimboard/assets/vimboard-touch-720p.mp4" type="video/mp4">
+            </video>
+            <button class="video-play" type="button" aria-label="Play Vim reimagined for touch video">
+              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:48</span>
+            </button>
+          </div>
+          <figcaption class="demo-caption">
+            <strong>Already use Vim?</strong> See swipe-up Escape, Shift-free uppercase, and adaptive delimiter chips.
+          </figcaption>
+        </figure>
+      </div>
 
       <section class="proof-grid" aria-label="How VimBoard works">
         <div class="proof-item">
@@ -347,7 +369,7 @@
         <a class="deeper-link" href="/vimboard/vim-for-touch/">
           <div>
             <strong>How VimBoard adapts Vim for touch</strong><br>
-            <span>Watch the 48-second tour or read how Escape, Shift, redo, and text objects work on glass.</span>
+            <span>Already use Vim or Neovim? Read how Escape, Shift, redo, and text objects work on glass.</span>
           </div>
           <span class="deeper-arrow">&rarr;</span>
         </a>
@@ -372,6 +394,9 @@
           <a class="cta-btn" href="mailto:support@xphonesoftware.com?subject=VimBoard%20Android%20Beta%20Access&amp;body=Hi!%20Please%20add%20my%20Google%20Play%20email%20to%20the%20VimBoard%20closed%20beta:">Join the Android Closed Beta &rarr;</a>
           <a href="/vimboard/privacy/">Privacy Policy</a>
         </div>
+        <p class="cta-meta" style="margin: 0.65rem 0 0;">
+          Or email <code>support@xphonesoftware.com</code> directly with your Google Play address.
+        </p>
       </section>
     </main>
 
@@ -429,6 +454,18 @@
         if (!dlg.open) return;
         if (e.key === "ArrowLeft") show(idx - 1);
         if (e.key === "ArrowRight") show(idx + 1);
+      });
+
+      document.querySelectorAll(".video-shell").forEach((shell) => {
+        const video = shell.querySelector("video");
+        const btn = shell.querySelector(".video-play");
+        if (!video || !btn) return;
+        btn.addEventListener("click", () => {
+          shell.classList.add("is-playing");
+          video.play();
+        });
+        video.addEventListener("play", () => shell.classList.add("is-playing"));
+        video.addEventListener("ended", () => shell.classList.remove("is-playing"));
       });
     })();
   </script>

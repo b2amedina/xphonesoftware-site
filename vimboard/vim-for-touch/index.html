@@ -26,15 +26,6 @@
         modal grammar you already know&mdash;and replaces every awkward chord with a touch-native gesture.
       </p>
 
-      <figure class="demo-frame">
-        <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-touch.png">
-          <source src="/vimboard/assets/vimboard-touch-720p.mp4" type="video/mp4">
-        </video>
-        <figcaption class="demo-caption">
-          Watch: Vim reimagined for touch (0:48) &mdash; Swipe-up Escape, Shift-free uppercase, and adaptive delimiter chips.
-        </figcaption>
-      </figure>
-
       <h2>1. Effortless Escape</h2>
       <p>
         No hunting for a tiny corner <code>ESC</code> key. Switch to <code>NORMAL</code> (or cancel any
@@ -86,5 +77,15 @@
       <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>
     </footer>
   </div>
+  <script>
+    document.querySelectorAll(".video-shell").forEach((shell) => {
+      const video = shell.querySelector("video");
+      const btn = shell.querySelector(".video-play");
+      if (!video || !btn) return;
+      btn.addEventListener("click", () => { shell.classList.add("is-playing"); video.play(); });
+      video.addEventListener("play", () => shell.classList.add("is-playing"));
+      video.addEventListener("ended", () => shell.classList.remove("is-playing"));
+    });
+  </script>
 </body>
 </html>
