@@ -77,15 +77,5 @@
       <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>
     </footer>
   </div>
-  <script>
-    document.querySelectorAll(".video-shell").forEach((shell) => {
-      const video = shell.querySelector("video");
-      const btn = shell.querySelector(".video-play");
-      if (!video || !btn) return;
-      btn.addEventListener("click", () => { shell.classList.add("is-playing"); video.play(); });
-      video.addEventListener("play", () => shell.classList.add("is-playing"));
-      video.addEventListener("ended", () => shell.classList.remove("is-playing"));
-    });
-  </script>
 </body>
 </html>
