@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VimBoard Cheatsheet — xphonesoftware</title>
-  <meta name="description" content="Complete VimBoard command cheatsheet: modes, touch gestures, motions, operators, text objects, live search &amp; replace, registers, and Visual mode.">
+  <meta name="description" content="Complete VimBoard command cheatsheet: 5-second start, all four modes, touch gestures, motions, operators, text objects, live search &amp; replace, registers, Visual mode, and settings.">
   <link rel="stylesheet" href="/styles.css">
   <style>
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 0.75rem 0 2rem;
+      margin: 0.75rem 0 1.5rem;
       font-size: 0.9rem;
     }
     th, td {
@@ -31,6 +31,35 @@
       color: var(--accent);
       white-space: nowrap;
     }
+    td.mode-col {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      td:first-child,
+      td.mode-col {
+        white-space: normal;
+      }
+      th, td {
+        padding: 0.45rem 0.45rem;
+        font-size: 0.85rem;
+      }
+    }
+    .tip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0 0 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tip strong {
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -48,84 +77,130 @@
       <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
       <h1>VimBoard Cheatsheet</h1>
       <p class="lead">
-        Quick reference for every mode, touch gesture, motion, operator, text object, and register currently shipped in VimBoard.
+        Quick reference for everything currently shipped in VimBoard.
       </p>
+
+      <h2>5-Second Start</h2>
+      <ul>
+        <li><strong>Four Modes (Type, Edit, Select, Replace):</strong> Type in <code>INSERT</code>, move and edit in <code>NORMAL</code>, highlight text in <code>VISUAL</code> (<code>v</code> / <code>V</code>), and overwrite in place in <code>REPLACE</code> (<code>R</code>).</li>
+        <li><strong>Switch to <code>NORMAL</code>:</strong> Swipe up <code>&uarr;</code> on <code>Space</code> (short upward drag), type <code>jk</code> quickly (if enabled in Settings; on by default), or tap the top-left mode badge (<code>INS</code> / <code>VIS</code> / <code>REP</code>). Also cancels a half-typed command.</li>
+        <li><strong>Back to Typing (<code>INSERT</code>):</strong> Tap the <code>NOR</code> badge, or tap <code>i</code> (<em>insert</em> before cursor), <code>a</code> (<em>append</em> after cursor), or <code>o</code> (<em>open</em> a new line below).</li>
+        <li><strong>No <code>Shift</code> Juggling:</strong> Swipe up <code>&uarr;</code> on any letter for uppercase (<code>INSERT</code>) or uppercase commands (<code>NORMAL</code> / <code>VISUAL</code>).</li>
+        <li><strong>Move Cursor Anywhere:</strong> Slide <code>&larr; &rarr;</code> on <code>Space</code> (moves faster as you drag; extends <code>VISUAL</code> selection), or in <code>NORMAL</code> tap <code>w</code> / <code>b</code> (words) or <code>f</code> + a letter (<em>find</em> forward, crossing lines).</li>
+        <li><strong>Repeat &amp; Undo:</strong> Tap <code>.</code> to repeat your last edit (<code>2.</code> repeats twice), <code>u</code> to <em>undo</em>, and swipe up <code>&uarr;</code> on <code>u</code> (<code>U</code>) or <code>Ctrl-r</code> to redo.</li>
+      </ul>
 
       <h2>Modes &amp; Switching</h2>
       <table>
         <thead><tr><th>Key / Gesture</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><code>&uarr;Space</code> / <code>jk</code> / Badge</td><td>Switch to <code>NORMAL</code> (edit mode) or cancel pending command (tapping idle <code>NOR</code> toggles back to <code>INSERT</code>)</td></tr>
-          <tr><td><code>i</code> / <code>a</code></td><td>Insert before / Append after cursor (<code>INSERT</code>)</td></tr>
-          <tr><td><code>I</code> / <code>A</code></td><td>Insert at first non-blank char / Append at end of line</td></tr>
-          <tr><td><code>o</code> / <code>O</code></td><td>Open new line below / above and start typing</td></tr>
-          <tr><td><code>v</code> / <code>V</code></td><td>Visual select by character (<code>VISUAL</code>) or whole line (<code>V-LINE</code>)</td></tr>
-          <tr><td><code>R</code></td><td><code>REPLACE</code> mode (overwrites characters; Backspace restores original)</td></tr>
+          <tr><td><code>&uarr;Space</code> / <code>jk</code> / Badge / <code>Ctrl-[</code></td><td>Switch to <code>NORMAL</code> (edit mode) or cancel command (tapping idle <code>NOR</code> toggles back to <code>INSERT</code>)</td></tr>
+          <tr><td><code>i</code> / <code>a</code></td><td><em>Insert</em> before / <em>Append</em> after cursor (<code>INSERT</code>)</td></tr>
+          <tr><td><code>I</code> / <code>A</code></td><td><em>Insert</em> at first character / <em>Append</em> at line end (<code>INSERT</code>)</td></tr>
+          <tr><td><code>o</code> / <code>O</code></td><td><em>Open</em> new line below / above and start typing</td></tr>
+          <tr><td><code>v</code> / <code>V</code></td><td><em>Visual</em> select by character (<code>VISUAL</code>) or whole line (<code>V-LINE</code>)</td></tr>
+          <tr><td><code>R</code></td><td><code>REPLACE</code> mode (overwrites characters; <code>Backspace</code> restores original)</td></tr>
         </tbody>
       </table>
 
       <h2>Touch Gestures</h2>
       <table>
-        <thead><tr><th>Gesture</th><th>Action</th></tr></thead>
+        <thead><tr><th>Gesture</th><th>Mode</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><code>&uarr;</code> letter / <code>1</code>&ndash;<code>0</code></td><td>Uppercase letter (<code>INSERT</code>) or command (<code>NORMAL</code> / <code>VISUAL</code>); flick up or hold <code>1</code>&ndash;<code>0</code> for <code>!@#$%^&amp;*()</code>, <code>,</code> &rarr; <code>&lt;</code>, <code>.</code> &rarr; <code>&gt;</code></td></tr>
-          <tr><td>Slide <code>&larr; &rarr;</code> on Space</td><td>Scrub cursor smoothly (<code>INSERT</code> / <code>NORMAL</code>) or adjust <code>VISUAL</code> selection</td></tr>
-          <tr><td><code>&larr;</code> swipe (<code>INSERT</code>)</td><td>Delete previous word</td></tr>
-          <tr><td><code>&rarr;</code> / <code>&darr;</code> swipe (<code>INSERT</code>)</td><td>Keep exact typed word and insert space</td></tr>
-          <tr><td>Double-tap Space</td><td>Insert <code>. </code> and capitalize next sentence</td></tr>
-          <tr><td>Hold <code>Backspace</code></td><td>Accelerating repeat delete (<code>INSERT</code> / <code>REPLACE</code>) or wrap-left (<code>NORMAL</code> / <code>VISUAL</code>)</td></tr>
-          <tr><td>Hold <code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>Accelerating repeat cursor movement (<code>NORMAL</code> / <code>VISUAL</code>)</td></tr>
-          <tr><td>Hold <code>.</code> (<code>INSERT</code>)</td><td>Quick punctuation popup (or TLDs in URL/email fields)</td></tr>
-          <tr><td><code>&uarr;SYM</code></td><td>One-shot <code>CTRL</code> on QWERTY (<code>Ctrl-d</code>/<code>u</code>/<code>f</code>/<code>b</code>, <code>Ctrl-r</code>, <code>Ctrl-a</code>, <code>Ctrl-v</code>, etc.)</td></tr>
+          <tr><td><code>&uarr;</code> letter / <code>1</code>&ndash;<code>0</code></td><td class="mode-col">All</td><td>Uppercase letter (<code>INSERT</code>) or command (<code>NORMAL</code>/<code>VISUAL</code>); flick up or hold <code>1</code>&ndash;<code>0</code> for <code>!@#$%^&amp;*()</code>, <code>,</code> &rarr; <code>&lt;</code>, <code>.</code> &rarr; <code>&gt;</code></td></tr>
+          <tr><td><code>&uarr;</code> <code>Space</code></td><td class="mode-col">All</td><td>Switch to <code>NORMAL</code> or cancel command (Settings &rarr; Vim &amp; Modes)</td></tr>
+          <tr><td>Slide <code>&larr; &rarr;</code> on <code>Space</code></td><td class="mode-col">All</td><td>Drag <code>&larr; &rarr;</code> on <code>Space</code> (or hold briefly, then drag) to scrub cursor (<code>INSERT</code> / <code>NORMAL</code>) or adjust <code>VISUAL</code> selection</td></tr>
+          <tr><td><code>&larr;</code> swipe</td><td class="mode-col">INSERT</td><td>Delete previous word (works anywhere, including <code>Space</code>)</td></tr>
+          <tr><td><code>&rarr;</code> / <code>&darr;</code> swipe</td><td class="mode-col">INSERT</td><td>Keep exact typed word (dismiss suggestion) and insert space</td></tr>
+          <tr><td>Double-tap <code>Space</code></td><td class="mode-col">INSERT</td><td>Insert <code>. </code> and capitalize next sentence (Settings &rarr; Text Correction)</td></tr>
+          <tr><td><code>Backspace</code> after auto-correct</td><td class="mode-col">INSERT</td><td>Revert auto-corrected word back to raw spelling</td></tr>
+          <tr><td>Hold <code>Backspace</code></td><td class="mode-col">All</td><td>Accelerating repeat delete (<code>INSERT</code>/<code>REPLACE</code>) or wrap-left (<code>NORMAL</code>/<code>VISUAL</code>)</td></tr>
+          <tr><td>Hold <code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td class="mode-col">NOR / VIS</td><td>Accelerating repeat cursor movement</td></tr>
+          <tr><td>Hold <code>.</code></td><td class="mode-col">INSERT</td><td>Quick punctuation popup (or TLDs in URL/email fields)</td></tr>
+          <tr><td><code>Shift</code></td><td class="mode-col">INSERT</td><td>Tap for 1 capital, double-tap for Caps Lock, or hold + tap</td></tr>
+          <tr><td><code>&#8862;</code> (top-right)</td><td class="mode-col">INS / REP</td><td>Open Feature Drawer (Settings, Cheatsheet, Registers, Keyboards &amp; quick toggles; also in <code>NORMAL</code>/<code>VISUAL</code> when Which-Key is off)</td></tr>
         </tbody>
       </table>
+      <p class="tip">
+        <strong>Tip (Suggestions):</strong> Up to 3 suggestions appear in the <code>INSERT</code> top strip with the best match in the center (and next-word predictions appear after <code>Space</code>). A <strong>bold</strong> center word auto-commits on <code>Space</code>; regular-weight suggestions only apply when tapped. Tap any word to replace it (even mid-word), or swipe <code>&rarr;</code> anywhere to keep your exact spelling + space.
+      </p>
 
       <h2>Motions (<code>NORMAL</code> &amp; <code>VISUAL</code>)</h2>
-      <p>Prefix any motion with a count (<code>3w</code>, <code>5j</code>, <code>2f.</code>).</p>
+      <p>Prefix any motion with a number (<code>3w</code> = 3 words, <code>5j</code> = 5 lines down, <code>2f.</code> = 2nd period).</p>
       <table>
         <thead><tr><th>Keys</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>Left, down, up, right</td></tr>
-          <tr><td><code>w</code> <code>b</code> <code>e</code> / <code>W</code> <code>B</code> <code>E</code></td><td>Next word, back word, end of word (uppercase ignores punctuation)</td></tr>
-          <tr><td><code>0</code> <code>^</code> <code>$</code></td><td>Line start, first non-blank character, line end</td></tr>
-          <tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + char</td><td>Smart-case find onto / till before character, crossing lines (<code>;</code> / <code>,</code> repeats)</td></tr>
-          <tr><td><code>/</code> <code>?</code> &nbsp; <code>n</code> <code>N</code></td><td>Live inline search forward / backward (<code>&lsaquo;</code>/<code>&rsaquo;</code> steppers); next / previous match</td></tr>
+          <tr><td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>Left, down, up, right (<code>Backspace</code> wraps left across lines, <code>Enter</code> = next line)</td></tr>
+          <tr><td><code>w</code> <code>b</code> <code>e</code></td><td>Next <em>word</em>, <em>back</em> a word, <em>end</em> of word (stops at punctuation)</td></tr>
+          <tr><td><code>W</code> <code>B</code> <code>E</code></td><td>Big words: same, ignores punctuation and jumps on spaces (great for URLs)</td></tr>
+          <tr><td><code>0</code> <code>^</code> <code>$</code></td><td>Line start, first character (skips leading spaces), line end</td></tr>
+          <tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + <em>char</em></td><td>Smart-case <em>find</em> onto (<code>f</code> / <code>F</code>) or <em>till</em> before (<code>t</code> / <code>T</code>) char forward/back, crossing lines (<code>Space</code> works too)</td></tr>
+          <tr><td><code>;</code> <code>,</code></td><td>Repeat last find forward / backward</td></tr>
+          <tr><td><code>/</code> <code>?</code></td><td>Inline smart-case search in top strip (<code>incsearch</code> live highlight, <code>&lsaquo;</code>/<code>&rsaquo;</code> match steppers; Search confirms, <code>ESC</code>/<code>&times;</code> cancels)</td></tr>
+          <tr><td><code>n</code> <code>N</code></td><td>Next / previous search match (<code>2n</code> jumps 2 matches)</td></tr>
           <tr><td><code>{</code> <code>}</code></td><td>Previous / next blank line (paragraph jump)</td></tr>
-          <tr><td><code>Pg&uarr;</code> <code>Pg&darr;</code> / <code>Ctrl-u</code> <code>d</code> <code>b</code> <code>f</code></td><td>Half-page up / down (1-tap double-chevron buttons on top strip or <code>Ctrl-u</code>/<code>d</code>, 10 lines; count overrides) and full-page (<code>Ctrl-b</code>/<code>f</code>, 20 lines)</td></tr>
-          <tr><td><code>gg</code> <code>G</code></td><td>Top / bottom of document (<code>5gg</code> jumps to line 5)</td></tr>
+          <tr><td><code>Pg&uarr;</code> <code>Pg&darr;</code> / <code>Ctrl-u</code> <code>d</code> <code>b</code> <code>f</code></td><td>Half-page up / down (1-tap double-chevron buttons on top strip or <code>Ctrl-u</code> / <code>Ctrl-d</code>, 10 lines; count overrides e.g. <code>5^D</code>) and full-page (<code>Ctrl-b</code> / <code>Ctrl-f</code>, 20 lines)</td></tr>
+          <tr><td><code>gg</code> <code>G</code></td><td><em>Go</em> to top / bottom of text (<code>5gg</code> or <code>5G</code> jumps to line 5)</td></tr>
         </tbody>
       </table>
+      <p class="tip">
+        <strong>Tip:</strong> The <code>NORMAL</code> / <code>VISUAL</code> top strip gives 1-tap access to <code>0</code>, <code>^</code>, <code>$</code>, <code>"</code>, <code>;</code>, <code>/</code> (flick up <code>&uarr;</code> on <code>/</code> for <code>?</code>), <code>Pg&uarr;</code> / <code>Pg&darr;</code> (double-chevron half-page scroll), and <code>~</code> without switching layers. Swipe up <code>&uarr;</code> on <code>SYM</code> (or tap <code>SYM</code> &rarr; <code>CTRL</code>) to arm one-shot <code>CTRL</code> on <code>QWERTY</code> for <code>Ctrl-d</code>/<code>u</code>/<code>f</code>/<code>b</code>, <code>Ctrl-r</code>, <code>Ctrl-a</code>, <code>Ctrl-v</code>, etc. Tap <code>SYM</code> for <code>TAB</code>, <code>[</code>, <code>]</code>, <code>{</code>, <code>}</code>, <code>\</code>.
+      </p>
 
-      <h2>Operators, Text Objects &amp; Repeating</h2>
-      <p>Combine any operator (<code>d</code>, <code>c</code>, <code>y</code>) with any motion or text object (<code>dw</code>, <code>ciw</code>, <code>2di(</code>, <code>dap</code>).</p>
+      <h2>Editing &amp; Repeating (<code>NORMAL</code>)</h2>
+      <p>Combine an action (<code>d</code>, <code>c</code>, <code>y</code>) with any motion or text object (<code>dw</code> delete word, <code>ciw</code> change word, <code>df:</code> delete through colon, <code>2dd</code> delete 2 lines).</p>
       <table>
         <thead><tr><th>Keys</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><code>d</code> / <code>c</code> / <code>y</code></td><td>Delete / Change (into <code>INSERT</code>) / Yank (copy)</td></tr>
-          <tr><td><code>D</code> / <code>C</code> / <code>Y</code></td><td>Delete / Change / Yank to end of line</td></tr>
-          <tr><td><code>dd</code> / <code>cc</code> / <code>yy</code></td><td>Delete / Change / Yank whole line (<code>S</code> = <code>cc</code>, <code>s</code> = <code>cl</code>)</td></tr>
-          <tr><td><code>iw</code> / <code>aw</code> &nbsp; <code>iW</code> / <code>aW</code></td><td>Inner / around word (or big word)</td></tr>
-          <tr><td><code>is</code> / <code>as</code> &nbsp; <code>ip</code> / <code>ap</code></td><td>Inner / around sentence or paragraph</td></tr>
-          <tr><td><code>i"</code> <code>i'</code> <code>i`</code> <code>i(</code> <code>i[</code> <code>i{</code> <code>i&lt;</code></td><td>Inner / around quotes and brackets (auto-surfaces on top strip)</td></tr>
-          <tr><td><code>gn</code> / <code>gN</code></td><td>Next / previous search match (<code>cgn</code> + <code>.</code> for selective replace; <code>dgn</code> / <code>ygn</code> + <code>.</code> to delete or yank)</td></tr>
-          <tr><td><code>J</code> / <code>~</code> / <code>r</code></td><td>Join lines / Toggle case / Replace single character</td></tr>
-          <tr><td><code>p</code> / <code>P</code></td><td>Put (paste) after / before cursor</td></tr>
-          <tr><td><code>"</code></td><td>Open <strong>Registers</strong> picker (<code>"+</code> clipboard, <code>&starf;</code> pinned, <code>"0</code> yank, <code>"1</code>&ndash;<code>"9</code> deletes; <code>Clear</code> keeps pins)</td></tr>
-          <tr><td><code>.</code></td><td>Repeat last edit (<code>2.</code> repeats twice)</td></tr>
-          <tr><td><code>u</code> / <code>&uarr;u</code> (<code>Ctrl-r</code>)</td><td>Multi-step undo / redo (<code>3u</code> undoes 3 steps)</td></tr>
+          <tr><td><code>d</code> / <code>c</code> / <code>y</code></td><td><em>Delete</em> / <em>Change</em> (into <code>INSERT</code>) / <em>Yank</em> (copy to clipboard)</td></tr>
+          <tr><td><code>D</code> / <code>C</code> / <code>Y</code></td><td><em>Delete</em> / <em>Change</em> / <em>Yank</em> to end of line (<code>d$</code> / <code>c$</code> / <code>y$</code>)</td></tr>
+          <tr><td><code>dd</code> / <code>cc</code> / <code>yy</code></td><td><em>Delete</em> / <em>Change</em> / <em>Yank</em> whole line (<code>S</code> = <code>cc</code>; <code>s</code> = <code>cl</code>)</td></tr>
+          <tr><td><code>iw</code> / <code>aw</code></td><td><em>Inner</em> <em>word</em> / <em>a</em> <em>word</em> (includes surrounding space)</td></tr>
+          <tr><td><code>iW</code> / <code>aW</code></td><td><em>Inner</em> / <em>a</em> big word (ignores punctuation, e.g. URLs)</td></tr>
+          <tr><td><code>is</code> / <code>as</code></td><td><em>Inner</em> / <em>a</em> <em>sentence</em> (<code>.</code>, <code>!</code>, <code>?</code>)</td></tr>
+          <tr><td><code>ip</code> / <code>ap</code></td><td><em>Inner</em> / <em>a</em> <em>paragraph</em> (blank-line block)</td></tr>
+          <tr><td><code>i"</code> / <code>a"</code> (<code>'</code> <code>`</code>)</td><td><em>Inner</em> / <em>a</em> quoted string (seeks forward on line; auto-surfaces on top strip)</td></tr>
+          <tr><td><code>i(</code> / <code>a(</code> (<code>[]</code> <code>{}</code> <code>&lt;&gt;</code>)</td><td><em>Inner</em> / <em>a</em> bracket pair (<code>b</code> = <code>()</code>, <code>B</code> = <code>{}</code>; auto-surfaces on top strip)</td></tr>
+          <tr><td><code>gn</code> / <code>gN</code></td><td>Select next / previous search match (<code>cgn</code> + <code>.</code> for selective find-and-replace; <code>dgn</code> / <code>ygn</code> + <code>.</code> to delete or yank matches)</td></tr>
+          <tr><td><code>J</code></td><td><em>Join</em> current line with the next (<code>3J</code> joins 3 lines)</td></tr>
+          <tr><td><code>~</code></td><td>Toggle case of character under cursor (<code>3~</code> toggles 3)</td></tr>
+          <tr><td><code>x</code> / <code>X</code></td><td>Delete character at / before cursor</td></tr>
+          <tr><td><code>r</code> + <em>char</em></td><td><em>Replace</em> single character under cursor (<code>R</code> enters continuous <code>REPLACE</code> mode)</td></tr>
+          <tr><td><code>p</code> / <code>P</code></td><td><em>Put</em> (paste) after / before cursor (line-wise opens a line below / above; <code>2p</code> repeats)</td></tr>
+          <tr><td><code>"</code> / <code>&#8862;</code> &rarr; Registers</td><td>Open <strong>Registers</strong> picker (<code>"+</code> clipboard, <code>&starf;</code> pinned, <code>"0</code> last yank, <code>"1</code>&ndash;<code>"9</code> deletes; toggle <code>P Before</code> / <code>p After</code>, tap <code>&ctdot;</code> / long-press to <code>Copy</code>, <code>Pin</code>, or <code>Remove</code>, or <code>Clear</code> history while keeping pins)</td></tr>
+          <tr><td><code>.</code></td><td>Repeat last edit (<code>2.</code> overrides count to 2)</td></tr>
+          <tr><td><code>u</code></td><td><em>Undo</em> (<code>3u</code> undoes 3 steps; entire typing or change session undoes as one)</td></tr>
+          <tr><td><code>U</code> / <code>Ctrl-r</code></td><td>Redo (<code>&uarr;</code> on <code>u</code> or <code>Ctrl-r</code>; <code>2U</code> redoes 2 steps)</td></tr>
         </tbody>
       </table>
 
       <h2>Visual Mode (<code>v</code> / <code>V</code>)</h2>
+      <p>Extend selection with any motion, find, <code>gn</code> / <code>gN</code>, <code>Pg&uarr;</code> / <code>Pg&darr;</code>, text object (<code>iw</code>/<code>aw</code>/<code>is</code>/<code>as</code>/<code>ip</code>/<code>ap</code>, quotes, brackets), or sliding <code>&larr; &rarr;</code> on <code>Space</code>.</p>
       <table>
         <thead><tr><th>Keys</th><th>Action</th></tr></thead>
         <tbody>
-          <tr><td><code>o</code> / <code>O</code></td><td>Jump to other end of selection to adjust the start</td></tr>
-          <tr><td><code>d</code> / <code>c</code> / <code>y</code> / <code>p</code></td><td>Delete / Change / Yank / Paste over selection</td></tr>
-          <tr><td><code>u</code> / <code>U</code> / <code>~</code></td><td>Lowercase / Uppercase / Toggle case</td></tr>
-          <tr><td><code>r</code> + char / <code>J</code></td><td>Replace every character in selection / Join selected lines</td></tr>
+          <tr><td><code>v</code> / <code>V</code></td><td>Switch between character and whole-line selection (or exit)</td></tr>
+          <tr><td><code>o</code> / <code>O</code></td><td>Jump to <em>other</em> end of selection (to adjust the start)</td></tr>
+          <tr><td><code>d</code> / <code>x</code> / <code>X</code></td><td><em>Delete</em> selection</td></tr>
+          <tr><td><code>c</code> / <code>s</code> / <code>S</code></td><td><em>Change</em> selection (into <code>INSERT</code>)</td></tr>
+          <tr><td><code>y</code> / <code>Y</code></td><td><em>Yank</em> selection to clipboard</td></tr>
+          <tr><td><code>p</code> / <code>P</code></td><td><em>Paste</em> over selection (keeps <code>""</code> intact for repeated pasting; <code>p</code> also saves replaced text to <code>"1</code> history)</td></tr>
+          <tr><td><code>"</code></td><td>Open <strong>Registers</strong> picker to replace selection</td></tr>
+          <tr><td><code>u</code> / <code>U</code> / <code>~</code></td><td>Lowercase / uppercase / toggle case</td></tr>
+          <tr><td><code>r</code> + <em>char</em></td><td>Replace every character in selection with <em>char</em></td></tr>
+          <tr><td><code>J</code></td><td>Join all lines in selection</td></tr>
         </tbody>
       </table>
+
+      <h2>Smart Features &amp; Settings</h2>
+      <p>Open <code>&#8862;</code> &rarr; Settings (or Android Keyboard Settings) &mdash; changes apply live.</p>
+      <ul>
+        <li><strong>Vim &amp; Modes:</strong> Swipe Up on Space for <code>NORMAL</code>, Quick Exit Chord (<code>jk</code> / <code>jj</code> / <code>Off</code>, default <code>jk</code>), Swipe Up on <code>u</code> (<code>U</code>) for Redo, Dim Invalid Keys (on by default), Which-Key Hints (tappable <code>? &#9662;</code> / <code>d &#9662;</code> / <code>di &#9662;</code> button in <code>NORMAL</code>/<code>VISUAL</code> opening a sorted 2-column command sheet, on by default), Hint Glyph (press &amp; hold a key in <code>NORMAL</code>/<code>VISUAL</code> to read its command bubble &mdash; slide up for uppercase, on by default), Vim Coach (<code>Off</code> / <code>Gentle</code> / <code>Active</code>), and Coach Progress.</li>
+        <li><strong>Text Correction:</strong> Spatial Word Correction (tap geometry, spellcheck, contractions, missed-space splitting, bigram context, and 1-tap Backspace undo of auto-correct), Auto-Capitalization, Double-Space Period (<code>. </code>).</li>
+        <li><strong>Clipboard:</strong> Show Recent Clipboard Chip (one-tap paste; automatically hidden in password fields).</li>
+        <li><strong>Appearance &amp; Feedback:</strong> Show Number Row (1&ndash;0 row above letters, on by default), Keyboard Height (<code>Compact</code> / <code>Normal</code> / <code>Tall</code>), Bottom Navigation Buttons (shortcut to Android Keyboard settings), Haptic Feedback on Keypress, Sound on Keypress.</li>
+        <li><strong>Built-in:</strong> Android Inline Autofill (OTP &amp; password managers), adaptive layouts &amp; top strips for URL, email, code, password, and number fields, context-aware <code>Enter</code> key, and voice dictation handoff.</li>
+      </ul>
     </main>
 
     <footer>
