@@ -4,14 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VimBoard — Stop going to your computer just to edit text.</title>
-  <meta name="description" content="Every time you need to do real editing on your phone, you either walk to your computer or fight tiny selection handles. VimBoard is an offline Android keyboard with real Vim motions, find &amp; replace, and undo in every app—$9.99 once.">
+  <meta name="description" content="Every time you need to do real editing on your phone, you either walk to your computer or fight tiny selection handles. VimBoard is an offline Android keyboard with real Vim motions, find &amp; replace, and undo in every app—one-time license, no subscription.">
   <meta property="og:title" content="VimBoard — Stop going to your computer just to edit text.">
-  <meta property="og:description" content="Real Vim motions, find &amp; replace, and multi-step undo/redo inside every Android app. Zero internet permission. $9.99 once.">
+  <meta property="og:description" content="Real Vim motions, find &amp; replace, and multi-step undo/redo inside every Android app. Zero internet permission. One-time license, no subscription.">
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-retro-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
   <style>
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .hero-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
     .eyebrow {
       display: inline-block;
       font-family: var(--mono);
@@ -22,7 +35,32 @@
       background: var(--accent-dim);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin: 0;
+    }
+    .ios-note {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: -1.15rem 0 1.75rem;
+    }
+    .ios-note a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ios-note a:hover {
+      text-decoration: underline;
+    }
+    .brand-banner {
+      margin: 2rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .brand-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
     .cta-row {
       display: flex;
@@ -233,7 +271,10 @@
     </header>
 
     <main>
-      <span class="eyebrow">ANDROID KEYBOARD &middot; EVERY APP &middot; 100% OFFLINE</span>
+      <div class="hero-top">
+        <img class="hero-icon" src="/vimboard/assets/app-icon-512.png" alt="VimBoard icon" width="36" height="36">
+        <span class="eyebrow">ANDROID KEYBOARD &middot; EVERY APP &middot; 100% OFFLINE</span>
+      </div>
       <h1>Stop going to your computer just to edit text.</h1>
       <p class="lead">
         Every time you need to do real editing on your phone, you either give up and walk to your
@@ -243,8 +284,11 @@
 
       <div class="cta-row">
         <a class="cta-btn" href="mailto:support@xphonesoftware.com?subject=VimBoard%20Android%20Beta%20Access&amp;body=Hi!%20Please%20add%20my%20Google%20Play%20email%20to%20the%20VimBoard%20closed%20beta:">Join the Android Closed Beta &rarr;</a>
-        <span class="cta-meta">14 active days free &middot; $9.99 once &middot; No subscription</span>
+        <span class="cta-meta">14 active days free &middot; One-time license &middot; No subscription</span>
       </div>
+      <p class="ios-note">
+        On iPhone? <a href="mailto:support@xphonesoftware.com?subject=VimBoard%20iOS%20Launch%20Notification&amp;body=Hi!%20Please%20let%20me%20know%20when%20VimBoard%20for%20iOS%20launches.">iOS coming soon &mdash; get notified &rarr;</a>
+      </p>
 
       <figure class="demo-frame">
         <div class="video-shell">
@@ -382,6 +426,10 @@
         </a>
       </div>
 
+      <figure class="brand-banner">
+        <img src="/vimboard/assets/feature-graphic-retro-1024x500.png" alt="VimBoard — Vim motions, undo/redo and search everywhere, 100% offline" loading="lazy">
+      </figure>
+
       <section class="card footer-cta">
         <div class="card-header">
           <h2 class="card-title">Want in on the Android Closed Beta?</h2>
@@ -395,7 +443,7 @@
           <a href="/vimboard/privacy/">Privacy Policy</a>
         </div>
         <p class="cta-meta" style="margin: 0.65rem 0 0;">
-          Or email <code>support@xphonesoftware.com</code> directly with your Google Play address.
+          On iPhone? <a href="mailto:support@xphonesoftware.com?subject=VimBoard%20iOS%20Launch%20Notification&amp;body=Hi!%20Please%20let%20me%20know%20when%20VimBoard%20for%20iOS%20launches.">iOS coming soon &mdash; get notified &rarr;</a>
         </p>
       </section>
     </main>
