@@ -191,7 +191,10 @@
         if (!video || !btn) return;
         btn.addEventListener("click", () => {
           shell.classList.add("is-playing");
-          video.play();
+          const p = video.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => shell.classList.remove("is-playing"));
+          }
         });
         video.addEventListener("play", () => shell.classList.add("is-playing"));
         video.addEventListener("ended", () => shell.classList.remove("is-playing"));
