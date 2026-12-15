@@ -37,31 +37,6 @@
       border-radius: 999px;
       margin: 0;
     }
-    .ios-note {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: -1.15rem 0 1.75rem;
-    }
-    .ios-note a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .ios-note a:hover {
-      text-decoration: underline;
-    }
-    .brand-banner {
-      margin: 2rem 0 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #07090c;
-    }
-    .brand-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -89,28 +64,6 @@
       font-family: var(--mono);
       font-size: 0.84rem;
       color: var(--muted);
-    }
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin: 1.5rem 0 2rem;
-    }
-    .proof-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
-    }
-    .proof-item h3 {
-      font-size: 0.98rem;
-      margin: 0 0 0.4rem;
-      color: var(--text);
-    }
-    .proof-item p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin: 0;
     }
     .shot-grid {
       display: grid;
@@ -218,40 +171,6 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .deeper-links {
-      display: grid;
-      gap: 0.65rem;
-      margin: 1.25rem 0 2.25rem;
-    }
-    .deeper-link {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1.05rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .deeper-link:hover {
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-    .deeper-link strong {
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    .deeper-link span {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .deeper-arrow {
-      font-family: var(--mono);
-      color: var(--accent);
-      flex-shrink: 0;
-    }
     .footer-cta {
       text-align: left;
       margin-top: 2.25rem;
@@ -263,10 +182,11 @@
     <header>
       <a class="brand" href="/">xphonesoftware</a>
       <nav>
-        <a href="/vimboard/">VimBoard</a>
+        <a href="/vimboard/" aria-current="page">VimBoard</a>
+        <a href="/vimboard/vim-for-touch/">Features</a>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
         <a href="/vimboard/cheatsheet/">Cheatsheet</a>
         <a href="/vimboard/privacy/">Privacy</a>
-        <a href="mailto:support@xphonesoftware.com">Support</a>
       </nav>
     </header>
 
@@ -283,12 +203,9 @@
       </p>
 
       <div class="cta-row">
-        <a class="cta-btn" href="mailto:support@xphonesoftware.com?subject=VimBoard%20Android%20Beta%20Access&amp;body=Hi!%20Please%20add%20my%20Google%20Play%20email%20to%20the%20VimBoard%20closed%20beta:">Join the Android Closed Beta &rarr;</a>
+        <a class="cta-btn" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
         <span class="cta-meta">14 active days free &middot; One-time license &middot; No subscription</span>
       </div>
-      <p class="ios-note">
-        On iPhone? <a href="mailto:support@xphonesoftware.com?subject=VimBoard%20iOS%20Launch%20Notification&amp;body=Hi!%20Please%20let%20me%20know%20when%20VimBoard%20for%20iOS%20launches.">iOS coming soon &mdash; get notified &rarr;</a>
-      </p>
 
       <figure class="demo-frame">
         <div class="video-shell">
@@ -304,146 +221,62 @@
         </figcaption>
       </figure>
 
-      <h2>Why we built a keyboard that can't phone home&mdash;and refuses to charge rent.</h2>
-      <p>
-        Modern mobile keyboards have two problems.
-      </p>
-      <p>
-        First, <strong>editing text on a phone is still awful.</strong> We carry supercomputers in our
-        pockets, yet rewriting an email, cleaning up voice dictation, or steering an AI agent from the couch
-        still means pinching microscopic blue handles and hammering Backspace thirty times.
-      </p>
-      <p>
-        Second, <strong>almost every third-party keyboard wants your keystrokes and a monthly subscription.</strong>
-        A keyboard sees everything you type&mdash;your passwords, your private messages, your half-baked
-        thoughts. It has no business talking to the internet, and a tool you use a thousand times a day
-        shouldn't be a $4.99/month rental.
-      </p>
-      <p>
-        So we stripped <code>android.permission.INTERNET</code> at build time, kept standard typing free
-        forever, and priced the editing mode as a single one-time unlock&mdash;no account, no subscription.
-        (<a href="/vimboard/privacy/">Verify the permissions &rarr;</a>)
-      </p>
-
       <h2>Inside VimBoard</h2>
       <p>
-        Real modal editing in every app&mdash;including live Find &amp; Replace (<code>/</code>, <code>cgn</code>, <code>.</code>)
-        in apps that never built it, Visual selections with a live ruler, a live <code>?</code> Which-Key overlay,
-        and multi-slot Registers.
+        Real modal editing across <strong>Gmail, Outlook, Messages, WhatsApp, Slack, Notion, Obsidian,
+        Docs, terminals, AI chats, and browsers</strong>&mdash;including live Find &amp; Replace
+        (<code>/</code>, <code>cgn</code>, <code>.</code>), Visual selections with a live word &amp; character count,
+        live command hints (<code>?</code> Which-Key), and multi-slot clipboard &amp; Registers.
       </p>
       <div class="shot-grid">
         <button class="shot-btn" type="button" data-shot="0" aria-label="Enlarge Live Search and Replace screenshot">
           <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard live search and replace across matches" loading="lazy">
-          <span class="shot-cap">Live Search &amp; Replace (<code>/</code>, <code>cgn</code>, <code>.</code>)</span>
+          <span class="shot-cap">Live Find &amp; Replace (<code>/</code>, <code>cgn</code>, <code>.</code>)</span>
         </button>
         <button class="shot-btn" type="button" data-shot="1" aria-label="Enlarge Visual selection screenshot">
-          <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live ruler in #engineering" loading="lazy">
-          <span class="shot-cap">Visual Line Selection &amp; Live Ruler</span>
+          <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live word and character count in #engineering" loading="lazy">
+          <span class="shot-cap">Visual Selection &amp; Live Word Count</span>
         </button>
-        <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Which-Key overlay screenshot">
-          <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live Which-Key overlay" loading="lazy">
-          <span class="shot-cap">Live Which-Key Overlay (<code>?</code>)</span>
+        <button class="shot-btn" type="button" data-shot="2" aria-label="Enlarge Live Command Hints screenshot">
+          <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live command hints Which-Key overlay" loading="lazy">
+          <span class="shot-cap">Live Command Hints (<code>?</code> Which-Key)</span>
         </button>
-        <button class="shot-btn" type="button" data-shot="3" aria-label="Enlarge Registers picker screenshot">
-          <img src="/vimboard/assets/play-05-registers.png" alt="VimBoard multi-slot Registers picker in AI Agent" loading="lazy">
-          <span class="shot-cap">Multi-Slot Registers Picker (<code>"</code>)</span>
+        <button class="shot-btn" type="button" data-shot="3" aria-label="Enlarge Clipboard and Registers screenshot">
+          <img src="/vimboard/assets/play-05-registers.png" alt="VimBoard Clipboard and Registers picker in AI Agent" loading="lazy">
+          <span class="shot-cap">Clipboard &amp; Registers (<code>"</code>)</span>
         </button>
       </div>
-      <p class="shot-hint">Click any screenshot to inspect full size.</p>
+      <p class="shot-hint">Click any screenshot to inspect full size &middot; <a href="/vimboard/vim-for-touch/">Explore all features &amp; demos &rarr;</a></p>
 
-      <h2>Easy to start. Deep enough for Vim pros.</h2>
+      <h2>Can't phone home. Refuses to charge rent.</h2>
       <p>
-        <strong>Once you learn Vim, you want it in every app.</strong> By building it straight into your
-        keyboard, that's exactly what you get&mdash;across <strong>Gmail, Outlook, Messages, WhatsApp,
-        Slack, Notion, Obsidian, Docs, AI chats, and browsers</strong> on your phone, foldable, or tablet.
+        A keyboard sees everything you type&mdash;passwords, private messages, half-baked thoughts.
+        It has no business talking to the internet, and a tool you use a thousand times a day shouldn't
+        be rented by the month.
       </p>
-
-      <div class="video-grid">
-        <figure class="demo-frame">
-          <div class="video-shell">
-            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
-              <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" type="button" aria-label="Play Learn Vim without memorizing anything video">
-              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:46</span>
-            </button>
-          </div>
-          <figcaption class="demo-caption">
-            <strong>New to Vim?</strong> Start typing right away, then learn live with Which-Key and Coach Cards.
-          </figcaption>
-        </figure>
-        <figure class="demo-frame">
-          <div class="video-shell">
-            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-touch.png">
-              <source src="/vimboard/assets/vimboard-touch-720p.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" type="button" aria-label="Play Vim reimagined for touch video">
-              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:48</span>
-            </button>
-          </div>
-          <figcaption class="demo-caption">
-            <strong>Already use Vim?</strong> See swipe-up Escape, Shift-free uppercase, and adaptive delimiter chips.
-          </figcaption>
-        </figure>
-      </div>
-
-      <section class="proof-grid" aria-label="How VimBoard works">
-        <div class="proof-item">
-          <h3>Starts familiar</h3>
-          <p>Every app opens in Typing mode with autocorrect, word suggestions, and 1-tap voice dictation. One tap switches to Editing mode and back.</p>
-        </div>
-        <div class="proof-item">
-          <h3>A keyboard that teaches you</h3>
-          <p>Invalid keys dim automatically and a live <code>?</code> Which-Key overlay shows every valid next action right over the keyboard.</p>
-        </div>
-        <div class="proof-item">
-          <h3>Learn one move at a time</h3>
-          <p>A 30-second Quickstart, quick reference Guides, and Coach Cards introduce shortcuts at your pace.</p>
-        </div>
-      </section>
-
-      <div class="deeper-links" aria-label="Go deeper">
-        <a class="deeper-link" href="/vimboard/what-is-vim/">
-          <div>
-            <strong>What is Vim?</strong><br>
-            <span>A 60-second plain-English guide to modal editing and why it shines on a phone.</span>
-          </div>
-          <span class="deeper-arrow">&rarr;</span>
-        </a>
-        <a class="deeper-link" href="/vimboard/vim-for-touch/">
-          <div>
-            <strong>How VimBoard adapts Vim for touch</strong><br>
-            <span>Already use Vim or Neovim? Read how Escape, Shift, redo, and text objects work on glass.</span>
-          </div>
-          <span class="deeper-arrow">&rarr;</span>
-        </a>
-        <a class="deeper-link" href="/vimboard/cheatsheet/">
-          <div>
-            <strong>Full Command Cheatsheet</strong><br>
-            <span>Every shipped motion, operator, text object, search command, register, and touch gesture.</span>
-          </div>
-          <span class="deeper-arrow">&rarr;</span>
-        </a>
-      </div>
-
-      <figure class="brand-banner">
-        <img src="/vimboard/assets/feature-graphic-retro-1024x500.png" alt="VimBoard — Vim motions, undo/redo and search everywhere, 100% offline" loading="lazy">
-      </figure>
+      <p>
+        So we stripped <code>android.permission.INTERNET</code> at build time, kept everyday typing free
+        forever, and priced modal editing as a single one-time unlock&mdash;no account, no subscription.
+        (<a href="/vimboard/privacy/">Verify the permissions &rarr;</a>)
+      </p>
 
       <section class="card footer-cta">
         <div class="card-header">
-          <h2 class="card-title">Want in on the Android Closed Beta?</h2>
-          <span class="badge">Closed Beta Open</span>
+          <h2 class="card-title">Ready to edit on your phone?</h2>
+          <span class="badge">Available on Android</span>
         </div>
         <p>
-          Email me your Google Play address and I'll add you personally ahead of the full Play Store launch.
+          Try modal editing free for 14 active days (only days you use it count). Everyday typing stays free forever, or unlock editing permanently with a single one-time purchase.
         </p>
         <div class="cta-row" style="margin-bottom: 0.5rem;">
-          <a class="cta-btn" href="mailto:support@xphonesoftware.com?subject=VimBoard%20Android%20Beta%20Access&amp;body=Hi!%20Please%20add%20my%20Google%20Play%20email%20to%20the%20VimBoard%20closed%20beta:">Join the Android Closed Beta &rarr;</a>
+          <a class="cta-btn" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
           <a href="/vimboard/privacy/">Privacy Policy</a>
         </div>
         <p class="cta-meta" style="margin: 0.65rem 0 0;">
           On iPhone? <a href="mailto:support@xphonesoftware.com?subject=VimBoard%20iOS%20Launch%20Notification&amp;body=Hi!%20Please%20let%20me%20know%20when%20VimBoard%20for%20iOS%20launches.">iOS coming soon &mdash; get notified &rarr;</a>
+        </p>
+        <p class="cta-meta" style="margin: 0.35rem 0 0;">
+          Need another language? More languages &amp; multi-language typing on one keyboard coming soon &mdash; <a href="mailto:support@xphonesoftware.com?subject=VimBoard%20Language%20Request&amp;body=Hi!%20I%27d%20love%20to%20see%20these%20languages%20in%20VimBoard:">request yours &rarr;</a>
         </p>
       </section>
     </main>
@@ -471,10 +304,10 @@
   <script>
     (() => {
       const shots = [
-        { src: "/vimboard/assets/play-03-live-search.png", alt: "Live Search & Replace across matches" },
-        { src: "/vimboard/assets/play-02-visual-select.png", alt: "Visual selection with live ruler in #engineering" },
-        { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live Which-Key overlay" },
-        { src: "/vimboard/assets/play-05-registers.png", alt: "Multi-slot Registers picker in AI Agent" }
+        { src: "/vimboard/assets/play-03-live-search.png", alt: "Live Find & Replace across matches" },
+        { src: "/vimboard/assets/play-02-visual-select.png", alt: "Visual selection with live word and character count" },
+        { src: "/vimboard/assets/play-04-whichkey.png", alt: "Live command hints (? Which-Key)" },
+        { src: "/vimboard/assets/play-05-registers.png", alt: "Clipboard & Registers picker" }
       ];
       const dlg = document.getElementById("lightbox");
       const img = document.getElementById("lb-img");

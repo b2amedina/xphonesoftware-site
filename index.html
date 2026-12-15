@@ -6,6 +6,24 @@
   <title>xphonesoftware — Independent Mobile Software</title>
   <meta name="description" content="Independent mobile software by xphonesoftware. Home of VimBoard, a Vim motion keyboard for Android.">
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    .card-banner {
+      display: block;
+      margin: 0.9rem 0 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .card-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .card-banner:hover {
+      border-color: var(--accent);
+    }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -19,19 +37,22 @@
     </header>
 
     <main>
-      <h1>Focused tools for people who live in text.</h1>
+      <h1>Focused apps, built to last.</h1>
       <p class="lead">
-        Independent Android software built with zero telemetry, zero bloat, and respect for your privacy.
+        Independent mobile software built with care and zero bloat.
       </p>
 
       <section class="card" aria-labelledby="vimboard-heading">
         <div class="card-header">
           <h2 id="vimboard-heading" class="card-title">VimBoard</h2>
-          <span class="badge">Android IME</span>
+          <span class="badge">Android Keyboard</span>
         </div>
+        <a class="card-banner" href="/vimboard/">
+          <img src="/vimboard/assets/feature-graphic-retro-1024x500.png" alt="VimBoard — Vim motions, undo/redo and search everywhere, 100% offline" width="1024" height="500">
+        </a>
         <p>
-          Edit text on Android at full speed. Real Vim motions, operators, text objects, and a live
-          <code>which-key</code> command sheet—redesigned for fingers on glass. Starts as a normal
+          Edit text on Android at full speed. Real Vim motions, operators, text objects, and live
+          command hints (<code>?</code> Which-Key)&mdash;redesigned for fingers on glass. Starts as a normal
           keyboard, runs completely offline, and never logs a keystroke.
         </p>
         <div class="card-links">
