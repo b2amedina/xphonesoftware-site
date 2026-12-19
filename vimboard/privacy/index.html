@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VimBoard Privacy Policy — xphonesoftware</title>
   <meta name="description" content="Privacy Policy for VimBoard by xphonesoftware. VimBoard never collects, logs, or transmits your keystrokes or personal data.">
+  <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/privacy/">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="container">
     <header>
-      <a class="brand" href="/">xphonesoftware</a>
+      <div class="brand-crumb">
+        <a class="brand-studio" href="/">xphonesoftware</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand-product" href="/vimboard/">VimBoard</a>
+      </div>
       <nav>
-        <a href="/vimboard/">VimBoard</a>
-        <a href="/vimboard/vim-for-touch/">Features</a>
-        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
-        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
+        <a href="/vimboard/android/">Android</a>
+        <a href="/vimboard/ios/">iOS</a>
         <a href="/vimboard/privacy/" aria-current="page">Privacy</a>
       </nav>
     </header>
@@ -38,7 +41,7 @@
       </ul>
 
       <p>
-        VimBoard strips <code>android.permission.INTERNET</code> and <code>android.permission.ACCESS_NETWORK_STATE</code>
+        <strong>On Android</strong>, VimBoard strips <code>android.permission.INTERNET</code> and <code>android.permission.ACCESS_NETWORK_STATE</code>
         at build time. The merged release manifest requests only haptic feedback and Google Play Billing:
       </p>
       <pre style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; line-height: 1.5;"><code>&lt;uses-permission android:name="android.permission.VIBRATE" /&gt;
@@ -46,20 +49,28 @@
 &lt;!-- android.permission.INTERNET: ABSENT --&gt;
 &lt;!-- android.permission.ACCESS_NETWORK_STATE: ABSENT --&gt;</code></pre>
 
+      <p>
+        <strong>On iOS</strong>, VimBoard contains zero networking code and never transmits data off
+        your device. Enabling Apple&rsquo;s optional <strong>Allow Full Access</strong> setting is
+        used strictly on-device for live Settings and Coach sync via the local App Group container,
+        haptic feedback, and clipboard yank (<code>y</code>).
+      </p>
+
       <h2>2. Local On-Device Storage</h2>
       <p>
-        VimBoard stores only your keyboard preferences (such as layout, height, and
-        haptics settings) locally on your device using standard Android storage. If Android Backup is
-        enabled in your device settings, Android may back up these preferences to your personal
-        Google account according to your system settings.
+        VimBoard stores only your keyboard preferences, Coach progress, and license status locally on
+        your device using standard Android storage or iOS App Group / UserDefaults storage. If system
+        device backup (Android Backup or iCloud Backup) is enabled in your device settings, your OS
+        may back up these preferences to your personal account according to your system settings.
       </p>
 
       <h2>3. In-App Purchases</h2>
       <p>
-        If VimBoard offers optional in-app purchases or upgrades, those transactions are processed
-        entirely by Google Play. xphonesoftware does not receive, process, or store your payment
-        card or billing information. For details on how Google handles purchase data, please refer
-        to the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+        Optional one-time license purchases are processed entirely by Google Play (on Android) or the
+        Apple App Store / StoreKit (on iOS). xphonesoftware does not receive, process, or store your
+        payment card or billing information. For details on how Google or Apple handles purchase data,
+        please refer to the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>
+        or the <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple Privacy Policy</a>.
       </p>
 
       <h2>4. Support Emails</h2>
@@ -83,7 +94,11 @@
         updated effective date.
       </p>
 
-      <h2>7. Contact</h2>
+      <h2>7. Attribution &amp; Contact</h2>
+      <p>
+        VimBoard is an independent project inspired by vi and Vim, and is not affiliated with or
+        endorsed by the Vim or Neovim projects.
+      </p>
       <p>
         Questions about this policy? Email us at
         <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>.
@@ -92,7 +107,11 @@
 
     <footer>
       <span>&copy; xphonesoftware</span>
-      <span>VimBoard is an independent project inspired by vi and Vim. Not affiliated with or endorsed by the Vim or Neovim projects.</span>
+      <span>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a href="/vimboard/privacy/">Privacy</a> &middot;
+        <a href="mailto:support@xphonesoftware.com">Support</a>
+      </span>
     </footer>
   </div>
 </body>

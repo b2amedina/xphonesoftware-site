@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VimBoard for iOS Cheatsheet — xphonesoftware</title>
+  <meta name="description" content="Complete VimBoard for iOS command cheatsheet: 5-second start, modes, touch gestures, motions, operators, text objects, registers, Terminal mode, and settings.">
+  <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/ios/cheatsheet/">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    td:first-child {
+      font-family: var(--mono);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    td.mode-col {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      th, td {
+        padding: 0.48rem 0.55rem;
+        font-size: 0.85rem;
+      }
+    }
+    .tip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0 0 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tip strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-crumb">
+        <a class="brand-studio" href="/">xphonesoftware</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand-product" href="/vimboard/">VimBoard</a>
+      </div>
+      <nav>
+        <a href="/vimboard/android/">Android</a>
+        <a href="/vimboard/ios/" aria-current="page">iOS</a>
+        <a href="/vimboard/privacy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="meta"><a href="/vimboard/ios/">&larr; Back to VimBoard for iOS</a></p>
+      <h1>VimBoard for iOS Cheatsheet</h1>
+      <p class="lead">
+        Quick reference for everything shipped in VimBoard for iOS.
+      </p>
+
+      <h2>5-Second Start</h2>
+      <ul>
+        <li><strong>Three Modes (Type, Edit, Replace):</strong> Type in <code>INSERT</code>, move and edit in <code>NORMAL</code>, and overwrite in place in <code>REPLACE</code> (<code>R</code>).</li>
+        <li><strong>Switch to <code>NORMAL</code>:</strong> Swipe up <code>&uarr;</code> on <code>Space</code> (short upward drag), type <code>jk</code> quickly (if enabled in Settings; on by default), or tap the top-left mode badge (<code>INS</code> / <code>REP</code> / <code>ESC</code>). Also cancels a half-typed command.</li>
+        <li><strong>Back to Typing (<code>INSERT</code>):</strong> Tap the <code>NOR</code> badge, or tap <code>i</code> (<em>insert</em> before cursor), <code>a</code> (<em>append</em> after cursor), or <code>o</code> (<em>open</em> a new line below).</li>
+        <li><strong>No <code>Shift</code> Juggling:</strong> Swipe up <code>&uarr;</code> on any letter for uppercase (<code>INSERT</code>) or uppercase commands (<code>NORMAL</code>).</li>
+        <li><strong>Move Cursor Anywhere:</strong> Slide <code>&larr; &rarr;</code> on <code>Space</code> (moves faster as you drag), or in <code>NORMAL</code> tap <code>w</code> / <code>b</code> (words) or <code>f</code> + a letter (<em>find</em> forward on the current line).</li>
+        <li><strong>Repeat &amp; Undo:</strong> Tap <code>.</code> to repeat your last edit (<code>2.</code> repeats twice), <code>u</code> to <em>undo</em> on the current line, and swipe up <code>&uarr;</code> on <code>u</code> (<code>U</code>) to redo (use iOS 3-finger swipe across lines).</li>
+      </ul>
+
+      <h2>Modes &amp; Switching</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Key / Gesture</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>&uarr;Space</code> / <code>jk</code> / Badge</td><td>Switch to <code>NORMAL</code> (edit mode) or cancel command (tapping idle <code>NOR</code> toggles back to <code>INSERT</code>)</td></tr>
+            <tr><td><code>i</code> / <code>a</code></td><td><em>Insert</em> before / <em>Append</em> after cursor (<code>INSERT</code>)</td></tr>
+            <tr><td><code>I</code> / <code>A</code></td><td><em>Insert</em> at first character / <em>Append</em> at line end (<code>INSERT</code>)</td></tr>
+            <tr><td><code>o</code> / <code>O</code></td><td><em>Open</em> new line below / above and start typing</td></tr>
+            <tr><td><code>R</code></td><td><code>REPLACE</code> mode (overwrites characters; <code>Backspace</code> restores original)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Touch Gestures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Gesture</th><th>Mode</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>&uarr;</code> letter / <code>1</code>&ndash;<code>0</code></td><td class="mode-col">All</td><td>Uppercase letter (<code>INSERT</code>) or command (<code>NORMAL</code>); flick up or hold <code>1</code>&ndash;<code>0</code> for <code>!@#$%^&amp;*()</code>, <code>,</code> &rarr; <code>&lt;</code>, <code>.</code> &rarr; <code>&gt;</code></td></tr>
+            <tr><td><code>&uarr;</code> <code>Space</code></td><td class="mode-col">All</td><td>Switch to <code>NORMAL</code> or cancel command</td></tr>
+            <tr><td>Slide <code>&larr; &rarr;</code> on <code>Space</code></td><td class="mode-col">All</td><td>Drag <code>&larr; &rarr;</code> on <code>Space</code> (or hold briefly, then drag) to scrub cursor (<code>INSERT</code> / <code>NORMAL</code>)</td></tr>
+            <tr><td><code>&larr;</code> on <code>Backspace</code></td><td class="mode-col">INSERT</td><td>Delete previous word</td></tr>
+            <tr><td>Double-tap <code>Space</code></td><td class="mode-col">INSERT</td><td>Insert <code>. </code> and capitalize next sentence</td></tr>
+            <tr><td><code>Backspace</code> after auto-correct</td><td class="mode-col">INSERT</td><td>Revert auto-corrected word back to raw spelling</td></tr>
+            <tr><td>Hold <code>Backspace</code></td><td class="mode-col">All</td><td>Accelerating repeat delete (<code>INSERT</code>/<code>REPLACE</code>) or wrap-left (<code>NORMAL</code>)</td></tr>
+            <tr><td>Hold <code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td class="mode-col">NORMAL</td><td>Accelerating repeat cursor movement</td></tr>
+            <tr><td>Hold <code>.</code></td><td class="mode-col">INSERT</td><td>Quick punctuation popup (or TLDs in URL/email fields)</td></tr>
+            <tr><td><code>Shift</code></td><td class="mode-col">INSERT</td><td>Tap for 1 capital, double-tap for Caps Lock, or hold + tap</td></tr>
+            <tr><td><code>&#8862;</code> (top-right)</td><td class="mode-col">INS / REP</td><td>Open Tools Drawer (<code>Registers</code>, <code>Keyboards</code>, <code>Terminal</code>, live <code>Height</code>, <code>Numbers</code> &amp; <code>Hint Glyph</code>)</td></tr>
+            <tr><td><code>&gt;_</code> pill (top strip)</td><td class="mode-col">INSERT</td><td>Shown when <strong>Terminal</strong> mode is active (toggled via <code>&#8862;</code> &rarr; <code>Terminal</code>): disables auto-cap, double-space <code>. </code>, and suggestions while showing code symbols (<code>TAB</code>, <code>|</code>, <code>~</code>, <code>`</code>); tap <code>&gt;_</code> to exit</td></tr>
+            <tr><td><code>&#8630;</code> (top strip)</td><td class="mode-col">INSERT</td><td>Tap to undo the last typing chunk; flick up (<code>&uarr;</code>) to redo without leaving <code>INSERT</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip">
+        <strong>Tip (Suggestions):</strong> Up to 3 suggestions appear in the <code>INSERT</code> top strip with the best match in the center (and next-word predictions appear after <code>Space</code>). A highlighted center word auto-commits on <code>Space</code>; tap the quoted left slot anytime to keep your exact spelling.
+      </p>
+
+      <h2>Motions (<code>NORMAL</code>)</h2>
+      <p>Prefix any motion with a number (<code>3w</code> = 3 words, <code>5j</code> = 5 lines down, <code>2f.</code> = 2nd period).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>h</code> <code>j</code> <code>k</code> <code>l</code></td><td>Left, down, up, right (<code>Backspace</code> wraps left across lines, <code>Enter</code> = next line)</td></tr>
+            <tr><td><code>w</code> <code>b</code> <code>e</code> <code>ge</code></td><td>Next <em>word</em>, <em>back</em> a word, <em>end</em> of word, <em>end</em> of previous word (stops at punctuation)</td></tr>
+            <tr><td><code>W</code> <code>B</code> <code>E</code> <code>gE</code></td><td>Big words: same, ignores punctuation and jumps on spaces (great for URLs)</td></tr>
+            <tr><td><code>0</code> <code>^</code> <code>$</code> <code>g_</code></td><td>Line start, first character (skips leading spaces), line end, last non-blank character</td></tr>
+            <tr><td><code>f</code> <code>F</code> <code>t</code> <code>T</code> + <em>char</em></td><td>Smart-case <em>find</em> onto (<code>f</code> / <code>F</code>) or <em>till</em> before (<code>t</code> / <code>T</code>) char forward/back on the current line (<code>Space</code> works too)</td></tr>
+            <tr><td><code>;</code> <code>,</code></td><td>Repeat last find forward / backward</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip">
+        <strong>Tip:</strong> The <code>NORMAL</code> top strip gives 1-tap access to <code>0</code>, <code>^</code>, <code>$</code>, <code>"</code>, <code>;</code>, and <code>~</code> without switching layers (and switches to delimiters after <code>di</code> / <code>ci</code> / <code>yi</code>, or a prompt after <code>f</code> / <code>t</code> / <code>r</code>). Tap <code>123</code> for <code>TAB</code> and brackets in the top strip.
+      </p>
+
+      <h2>Editing &amp; Repeating (<code>NORMAL</code>)</h2>
+      <p>Combine an action (<code>d</code>, <code>c</code>, <code>y</code>) with any motion or text object (<code>dw</code> delete word, <code>ciw</code> change word, <code>df:</code> delete through colon, <code>2dd</code> delete 2 lines).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>d</code> / <code>c</code> / <code>y</code></td><td><em>Delete</em> / <em>Change</em> (into <code>INSERT</code>) / <em>Yank</em> (copy to clipboard)</td></tr>
+            <tr><td><code>D</code> / <code>C</code> / <code>Y</code></td><td><em>Delete</em> / <em>Change</em> / <em>Yank</em> to end of line (<code>d$</code> / <code>c$</code> / <code>y$</code>)</td></tr>
+            <tr><td><code>dd</code> / <code>cc</code> / <code>yy</code></td><td><em>Delete</em> / <em>Change</em> / <em>Yank</em> whole line (<code>S</code> = <code>cc</code>; <code>s</code> = <code>cl</code>)</td></tr>
+            <tr><td><code>iw</code> / <code>aw</code></td><td><em>Inner</em> <em>word</em> / <em>a</em> <em>word</em> (includes surrounding space)</td></tr>
+            <tr><td><code>iW</code> / <code>aW</code></td><td><em>Inner</em> / <em>a</em> big word (ignores punctuation, e.g. URLs)</td></tr>
+            <tr><td><code>is</code> / <code>as</code></td><td><em>Inner</em> / <em>a</em> <em>sentence</em> (<code>.</code>, <code>!</code>, <code>?</code>)</td></tr>
+            <tr><td><code>ip</code> / <code>ap</code></td><td><em>Inner</em> / <em>a</em> <em>paragraph</em> (blank-line block)</td></tr>
+            <tr><td><code>i"</code> / <code>a"</code> (<code>'</code> <code>`</code>)</td><td><em>Inner</em> / <em>a</em> quoted string (seeks forward on line; auto-surfaces on top strip)</td></tr>
+            <tr><td><code>i(</code> / <code>a(</code> (<code>[]</code> <code>{}</code> <code>&lt;&gt;</code>)</td><td><em>Inner</em> / <em>a</em> bracket pair (<code>b</code> = <code>()</code>, <code>B</code> = <code>{}</code>; auto-surfaces on top strip)</td></tr>
+            <tr><td><code>J</code> / <code>gJ</code></td><td><em>Join</em> current line with the next (<code>3J</code> joins 3 lines; <code>gJ</code> keeps spaces unchanged)</td></tr>
+            <tr><td><code>~</code></td><td>Toggle case of character under cursor (<code>3~</code> toggles 3)</td></tr>
+            <tr><td><code>gU</code> / <code>gu</code> / <code>g~</code></td><td>Uppercase / lowercase / toggle case over any motion or text object (<code>gUiw</code>, <code>gui"</code>, <code>gUU</code> / <code>guu</code> / <code>g~~</code> for whole line)</td></tr>
+            <tr><td><code>x</code> / <code>X</code></td><td>Delete character at / before cursor</td></tr>
+            <tr><td><code>r</code> + <em>char</em></td><td><em>Replace</em> single character under cursor (<code>R</code> enters continuous <code>REPLACE</code> mode)</td></tr>
+            <tr><td><code>p</code> / <code>P</code></td><td><em>Put</em> (paste) after / before cursor (line-wise opens a line below / above; <code>2p</code> repeats)</td></tr>
+            <tr><td><code>"</code> / <code>&#8862;</code> &rarr; Registers</td><td>Open <strong>Registers</strong> picker (<code>"+</code> clipboard, <code>"0</code> last yank, <code>"1</code>&ndash;<code>"9</code> deletes; toggle <code>P Before</code> / <code>p After</code>, quick <code>Copy</code>, or <code>Clear</code> history)</td></tr>
+            <tr><td><code>.</code></td><td>Repeat last edit (<code>2.</code> overrides count to 2)</td></tr>
+            <tr><td><code>u</code></td><td><em>Undo</em> on the current line (<code>3u</code> undoes 3 steps; use iOS 3-finger swipe across lines)</td></tr>
+            <tr><td><code>U</code></td><td>Redo on the current line (swipe up <code>&uarr;</code> on <code>u</code>; <code>2U</code> redoes 2 steps)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Smart Features &amp; Settings</h2>
+      <p>Open the <strong>VimBoard</strong> app &rarr; <strong>Settings</strong> (with <strong>Allow Full Access</strong> on, changes sync live to the keyboard).</p>
+      <ul>
+        <li><strong>Appearance &amp; Layout:</strong> Theme (<code>System (Auto)</code> / <code>Light</code> / <code>Dark</code>), Keyboard Height (<code>Compact</code> / <code>Standard</code> / <code>Tall</code>), and Show Number Row (<code>1</code>&ndash;<code>0</code> row above letters).</li>
+        <li><strong>Typing &amp; Feedback:</strong> Word Correction (tap geometry, spellcheck, contractions, bigram context, and 1-tap <code>Backspace</code> undo of auto-correct), Auto-Capitalization, Double-Space Period (<code>. </code>), Haptic Feedback, and Key Click Sound.</li>
+        <li><strong>Vim &amp; Modal Controls:</strong> Quick Exit Chord (<code>jk</code> / <code>jj</code> / <code>Off</code>, default <code>jk</code>), Swipe Up Space = <code>NORMAL</code>, Hint Glyph (press &amp; hold a key in <code>NORMAL</code> to read its command &mdash; slide up for uppercase), Dim Invalid Keys, and Which-Key Hints (<code>? &#9662;</code> / <code>d &#9662;</code> / <code>di &#9662;</code>).</li>
+        <li><strong>Built-in &amp; Privacy:</strong> Adaptive layouts &amp; top strips for URL, email, password, and number fields, native <code>123</code> / <code>#+=</code> symbol layers, VoiceOver support, context-aware <code>Return</code> key, and zero network access.</li>
+      </ul>
+
+      <p class="meta" style="margin-top: 2rem;">
+        Looking for Android commands? <a href="/vimboard/android/cheatsheet/">See the Android Cheatsheet &rarr;</a>
+      </p>
+    </main>
+
+    <footer>
+      <span>&copy; xphonesoftware</span>
+      <span>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a href="/vimboard/privacy/">Privacy</a> &middot;
+        <a href="mailto:support@xphonesoftware.com">Support</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
