@@ -51,9 +51,12 @@
 
       <p>
         <strong>On iOS</strong>, VimBoard contains zero networking code and never transmits data off
-        your device. Enabling Apple&rsquo;s optional <strong>Allow Full Access</strong> setting is
-        used strictly on-device for live Settings and Coach sync via the local App Group container,
-        haptic feedback, and clipboard yank (<code>y</code>).
+        your device. VimBoard works even with Apple&rsquo;s optional <strong>Allow Full Access</strong>
+        setting turned off; turning it on is used strictly on-device for live Settings and Coach sync
+        via the local App Group container, haptic feedback, and clipboard copy &amp; paste
+        (<code>y</code>/<code>p</code>). For extra security, iOS also automatically switches to
+        Apple&rsquo;s system keyboard on password, login, and numeric-pad fields, then switches right
+        back to VimBoard.
       </p>
 
       <h2>2. Local On-Device Storage</h2>
