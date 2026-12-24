@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Is Vim? — VimBoard by xphonesoftware</title>
-  <meta name="description" content="Why editing text on a phone feels broken, the 50-year-old history of vi and Vim, and how two-mode typing makes phone editing effortless.">
+  <meta name="description" content="Why editing text on a touchscreen feels broken, the 50-year-old history of vi and Vim, and how two-mode typing makes mobile editing effortless.">
   <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/what-is-vim/">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -27,16 +27,17 @@
       <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
       <h1>What is Vim?</h1>
       <p class="lead">
-        Why editing text on a phone feels broken&mdash;and how a 50-year-old idea built for
-        keyboards without mice fixes it.
+        Why editing text on phones and tablets feels broken&mdash;and how a 50-year-old idea built
+        for keyboards without mice fixes it.
       </p>
 
-      <h2>Why phones got stuck with bad editing</h2>
+      <h2>Why touchscreens got stuck with bad editing</h2>
       <p>
-        Phones took a nineteenth-century typewriter layout, shrank it onto glass, threw away the
-        mouse and arrow keys, and left your thumb to do pixel-level surgery. Every time you spot a
-        typo three lines up, you lift your thumb, poke at tiny letters, block the exact spot
-        you&rsquo;re trying to see, and end up deleting half a sentence just to fix one word.
+        Phones and tablets took a nineteenth-century typewriter layout, shrank it onto glass, threw
+        away the mouse and arrow keys, and left your thumb to do pixel-level surgery. Every time you
+        spot a typo three lines up, you lift your thumb, poke at tiny letters, block the exact spot
+        you&rsquo;re trying to see, and end up holding Backspace through half a sentence just to fix
+        one word.
       </p>
       <p>
         Fifty years ago, programmers faced the exact same constraint: early computer terminals had
@@ -47,34 +48,60 @@
 
       <h2>The core idea: two gears, like a car</h2>
       <p>
-        Writing and editing are two completely different jobs, yet normal phone keyboards force
-        every letter key to only ever type letters. Vim splits your keyboard into two everyday gears:
+        Writing and editing are two completely different jobs, yet built-in touchscreen keyboards
+        force every letter key to only ever type letters. Vim splits your keyboard into two everyday
+        gears:
       </p>
       <ul>
-        <li><strong>Insert mode (<code>INS</code> &mdash; typing):</strong> Works like the keyboard you already know&mdash;autocorrect, word suggestions, and fast gestures.</li>
-        <li><strong>Normal mode (<code>NOR</code> &mdash; editing):</strong> Those same letter keys under your thumbs become instant one-tap editing commands.</li>
+        <li><strong>Insert mode (<code>INS</code> &mdash; typing):</strong> Works like the keyboard you already know&mdash;autocorrect, word suggestions, 1-tap Undo &amp; Redo, and fast gestures.</li>
+        <li><strong>Normal mode (<code>NOR</code> &mdash; editing):</strong> Those same letter keys under your thumbs become instant one-tap editing superpowers.</li>
       </ul>
       <p>
-        The top-left <strong>mode pill</strong> always shows your current mode (<code>INS</code> or <code>NOR</code>)&mdash;tap it anytime to switch.
-        Plus two specialized modes when you need them: <strong>Replace mode (<code>REP</code>)</strong>
-        to overwrite text in place (<code>R</code>), and <strong>Visual mode (<code>VIS</code>)</strong><span class="os-tag">Android</span>
+        The top-left <strong>mode pill</strong> always shows your current mode (<code>INS</code> or
+        <code>NOR</code>)&mdash;tap it anytime to switch. Plus two specialized modes when you need
+        them: <strong>Replace mode (<code>REP</code>)</strong> to overwrite text in place
+        (<code>R</code>), and <strong>Visual mode (<code>VIS</code>)</strong><span class="os-tag">Android</span>
         to highlight characters (<code>v</code>) or whole lines (<code>V</code>) before acting on them.
       </p>
 
-      <h2>Verb + target, like plain English</h2>
+      <h2>Plain-English actions, not cryptic shortcuts</h2>
       <p>
-        Instead of memorizing dozens of weird shortcuts, you combine a tiny verb with a target:
+        You don&rsquo;t need to memorize a manual. Start with a handful of single-tap moves:
       </p>
-      <ul>
-        <li><code>d</code> (delete) + <code>w</code> (word) = <strong>delete word</strong></li>
-        <li><code>c</code> (change) + <code>i</code> (inside) + <code>"</code> (quotes) = <strong>replace text inside quotes</strong></li>
-        <li><code>d</code> (delete) + <code>a</code> (around) + <code>p</code> (paragraph) = <strong>delete this whole paragraph</strong></li>
-        <li><code>.</code> = <strong>repeat your last edit</strong> &nbsp;&middot;&nbsp; <code>u</code> = <strong>undo</strong> &nbsp;&middot;&nbsp; <code>/</code> = <strong>search</strong><span class="os-tag">Android</span></li>
+      <ul class="edit-examples">
+        <li>
+          <span class="ex-key">D</span>
+          <span class="ex-desc"><strong>Delete to the end of the line</strong> in one tap.</span>
+        </li>
+        <li>
+          <span class="ex-key">0</span>
+          <span class="ex-desc"><strong>Jump to the start of the line</strong> without dragging handles.</span>
+        </li>
+        <li>
+          <span class="ex-key">w / b</span>
+          <span class="ex-desc"><strong>Jump forward or back a word</strong> cleanly.</span>
+        </li>
+        <li>
+          <span class="ex-key">c</span>
+          <span class="ex-desc"><strong>Change text</strong> and type its replacement right away.</span>
+        </li>
+        <li>
+          <span class="ex-key">.</span>
+          <span class="ex-desc"><strong>Repeat your last edit</strong> anywhere in one tap.</span>
+        </li>
+        <li>
+          <span class="ex-key">u</span>
+          <span class="ex-desc"><strong>Undo instantly</strong> right from the keyboard.</span>
+        </li>
+        <li>
+          <span class="ex-key">/</span>
+          <span class="ex-desc"><strong>Find &amp; Replace</strong> inside any app.<span class="os-tag">Android</span></span>
+        </li>
       </ul>
       <p>
-        Once you know three verbs (<code>d</code> delete, <code>c</code> change, <code>y</code> copy)
-        and a few targets (word, sentence, paragraph, quotes), you already know dozens of
-        combinations&mdash;without ever dragging a microscopic selection handle.
+        As you get comfortable, VimBoard&rsquo;s grammar scales effortlessly: combine a verb
+        (<code>d</code> delete, <code>c</code> change, <code>y</code> copy) with a target (word,
+        sentence, paragraph, or brackets) without ever dragging a microscopic selection handle.
       </p>
       <p class="meta" style="margin-bottom: 1.5rem;">
         Note: Typing, Editing, and Replace modes work on both
@@ -89,7 +116,8 @@
         </div>
         <p>
           VimBoard starts in Insert (typing) mode, dims unused keys mid-command, and includes live
-          <code>?</code> hints and Vim Coach tips so you never have to memorize a manual.
+          <code>?</code> hints, a 30-second Quickstart, and quiet Coach tips so you never have to
+          memorize a manual.
         </p>
         <div class="card-links">
           <a href="/vimboard/android/">VimBoard for Android &rarr;</a>

@@ -387,8 +387,15 @@ pre code {
 .studio-product-head {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   flex-wrap: wrap;
+}
+
+.studio-product-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .studio-product-head h2 {
@@ -417,6 +424,10 @@ pre code {
   padding: 2.85rem 0 0;
   margin-top: 2.85rem;
   border-top: 1px solid var(--border);
+}
+
+.manifesto-beat > h2,
+.manifesto-beat > p {
   max-width: 64ch;
 }
 
@@ -474,9 +485,9 @@ pre code {
 
 .edit-examples li {
   display: grid;
-  grid-template-columns: 5rem 1fr;
-  gap: 0.8rem;
-  align-items: baseline;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.85rem;
+  align-items: center;
   padding: 0.72rem 0;
   margin: 0;
   border-bottom: 1px solid var(--border);
@@ -484,10 +495,21 @@ pre code {
 }
 
 .edit-examples .ex-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-width: 2.6rem;
+  padding: 0.22rem 0.55rem;
   font-family: var(--mono);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 7px;
 }
 
 .edit-examples .ex-desc {
@@ -620,11 +642,15 @@ pre code {
 
 /* Videos & Screenshots */
 .demo-frame {
-  margin: 1.5rem 0 2rem;
+  margin: 1.25rem 0 2rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   background: #07090c;
+}
+
+.demo-frame.demo-compact {
+  max-width: 580px;
 }
 
 .video-shell {
@@ -726,11 +752,79 @@ pre code {
   background: var(--surface);
 }
 
+.shot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.shot-header h2 {
+  margin: 0;
+}
+
+.carousel-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
 .shot-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   gap: 0.85rem;
-  margin: 1.25rem 0 0.75rem;
+  margin: 0 0 0.65rem;
+  padding: 0.25rem 0.1rem 0.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.shot-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.shot-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shot-grid::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.shot-grid > .shot-btn {
+  flex: 0 0 148px;
+  scroll-snap-align: start;
 }
 
 .shot-btn {
@@ -750,7 +844,7 @@ pre code {
 .shot-btn:hover,
 .shot-btn:focus-visible {
   border-color: var(--accent);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   outline: none;
 }
 
@@ -762,10 +856,10 @@ pre code {
 
 .shot-cap {
   font-family: var(--mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   line-height: 1.35;
   color: var(--muted);
-  padding: 0.5rem 0.6rem;
+  padding: 0.48rem 0.55rem;
   border-top: 1px solid var(--border);
   background: var(--surface);
   width: 100%;
@@ -776,14 +870,46 @@ pre code {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--muted);
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
+}
+
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.45rem 1.5rem;
+  margin: 2.25rem 0 0;
+}
+
+.pricing-card h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+}
+
+.pricing-card p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 0.9rem;
+}
+
+.pricing-card p strong {
+  color: var(--text);
+}
+
+.pricing-card .cta-row {
+  margin: 1.1rem 0 0.65rem;
+}
+
+.pricing-card .cta-meta {
+  margin: 0;
 }
 
 dialog.lightbox {
   padding: 0;
+  margin: auto;
   border: none;
   background: transparent;
-  max-width: min(92vw, 520px);
+  max-width: min(92vw, 480px);
   max-height: 92vh;
   max-height: 92dvh;
   overflow: visible;
@@ -945,7 +1071,8 @@ footer a:hover {
   }
 
   .card,
-  .studio-card {
+  .studio-card,
+  .pricing-card {
     padding: 1.15rem;
   }
 
@@ -955,34 +1082,32 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 
-  .shot-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 0.85rem;
-    padding-bottom: 0.35rem;
+  .carousel-nav {
+    display: none;
   }
 
-  .shot-grid > * {
-    flex: 0 0 66vw;
-    max-width: 240px;
-    scroll-snap-align: start;
+  .shot-grid {
+    gap: 0.75rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .shot-grid > .shot-btn {
+    flex: 0 0 136px;
   }
 
   .os-split {
-    gap: 1.85rem;
-    padding-top: 2.25rem;
-    margin-top: 2.25rem;
+    gap: 1.65rem;
+    padding-top: 2rem;
+    margin-top: 2rem;
   }
 
   .manifesto-beat {
-    padding-top: 2.25rem;
-    margin-top: 2.25rem;
+    padding-top: 2rem;
+    margin-top: 2rem;
   }
 
   .edit-examples li {
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 4rem 1fr;
     gap: 0.65rem;
   }
 }
