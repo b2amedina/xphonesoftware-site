@@ -704,9 +704,16 @@ pre code {
 }
 
 .feature-card h3 {
-  font-size: 0.96rem;
-  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  margin: 0 0 0.35rem;
   color: var(--text);
+}
+
+.feature-card .card-intro {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 0.7rem;
 }
 
 .feature-card ul {
@@ -879,6 +886,14 @@ pre code {
   background: var(--surface);
 }
 
+.section-intro {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: -0.2rem 0 1.15rem;
+  max-width: 62ch;
+}
+
 .shot-header {
   display: flex;
   align-items: center;
@@ -891,36 +906,64 @@ pre code {
   margin: 0;
 }
 
-.carousel-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-shrink: 0;
+.carousel-wrap {
+  position: relative;
 }
 
-.carousel-btn {
+.carousel-edge-btn {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 1rem;
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
-.carousel-btn:hover,
-.carousel-btn:focus-visible {
+.carousel-edge-btn.prev {
+  left: -14px;
+}
+
+.carousel-edge-btn.next {
+  right: -14px;
+}
+
+@media (max-width: 840px) {
+  .carousel-edge-btn.prev {
+    left: 6px;
+  }
+
+  .carousel-edge-btn.next {
+    right: 6px;
+  }
+}
+
+.carousel-edge-btn:hover,
+.carousel-edge-btn:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
+  transform: translateY(-50%) scale(1.06);
   outline: none;
+}
+
+.carousel-edge-btn[disabled] {
+  opacity: 0;
+  cursor: default;
+  pointer-events: none;
 }
 
 .shot-grid {
@@ -1210,7 +1253,7 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 
-  .carousel-nav {
+  .carousel-edge-btn {
     display: none;
   }
 

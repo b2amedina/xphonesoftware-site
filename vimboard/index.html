@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-hub-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css?v=20261224b">
+  <link rel="stylesheet" href="/styles.css?v=20261224c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,8 +52,7 @@
         <h1 class="hub-title">Your keyboard, improved.</h1>
         <p class="hub-lead">
           A better everyday keyboard than the one that came with your device&mdash;plus instant
-          editing superpowers. Half of writing on glass is fixing mistakes, and VimBoard turns your
-          keys into plain-English actions in every app you already use.
+          editing superpowers in every app.
         </p>
 
         <div class="cta-row">
@@ -69,77 +68,83 @@
 
       <div class="shot-header">
         <h2>See it inside real apps</h2>
-        <div class="carousel-nav" aria-label="Scroll screenshots">
-          <button class="carousel-btn" type="button" id="carousel-prev" aria-label="Scroll screenshots left">&lsaquo;</button>
-          <button class="carousel-btn" type="button" id="carousel-next" aria-label="Scroll screenshots right">&rsaquo;</button>
+      </div>
+
+      <div class="carousel-wrap">
+        <button class="carousel-edge-btn prev" type="button" id="carousel-prev" aria-label="Previous screenshots">&lsaquo;</button>
+        <div class="shot-grid" id="shot-carousel-android" data-platform="android">
+          <button class="shot-btn" type="button" data-shot-os="android" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
+            <img src="/vimboard/assets/play-01-improved.png" alt="VimBoard for Android — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
+            <span class="shot-cap">Your keyboard, improved</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="android" data-shot="1" aria-label="Enlarge Better everyday typing screenshot">
+            <img src="/vimboard/assets/play-02-everyday.png" alt="VimBoard everyday typing upgrades: Undo and Redo, Number Row, Undo Autocorrect, Swipe Gestures" loading="lazy">
+            <span class="shot-cap">Better everyday typing, built in</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="android" data-shot="2" aria-label="Enlarge Find and Replace screenshot">
+            <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard Find and Replace across matches on Android" loading="lazy">
+            <span class="shot-cap">Find &amp; Replace in any app</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="android" data-shot="3" aria-label="Enlarge Never memorize a shortcut screenshot">
+            <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live command guide Which-Key overlay on Android" loading="lazy">
+            <span class="shot-cap">Never memorize a shortcut</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="android" data-shot="4" aria-label="Enlarge Select whole lines without handles screenshot">
+            <img src="/vimboard/assets/play-05-visual-select.png" alt="VimBoard Visual line selection with live word and character count" loading="lazy">
+            <span class="shot-cap">Select whole lines without handles</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="android" data-shot="5" aria-label="Enlarge Keep more than 1 copied item screenshot">
+            <img src="/vimboard/assets/play-06-registers.png" alt="VimBoard multi-slot clipboard, deletions, and pinned snippets on Android" loading="lazy">
+            <span class="shot-cap">Keep more than 1 copied item</span>
+          </button>
         </div>
-      </div>
 
-      <div class="shot-grid" id="shot-carousel-android" data-platform="android">
-        <button class="shot-btn" type="button" data-shot-os="android" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
-          <img src="/vimboard/assets/play-01-improved.png" alt="VimBoard for Android — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
-          <span class="shot-cap">Your keyboard, improved</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="android" data-shot="1" aria-label="Enlarge Edit whole lines without handles screenshot">
-          <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live word and character count" loading="lazy">
-          <span class="shot-cap">Edit whole lines without handles</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="android" data-shot="2" aria-label="Enlarge Find and Replace screenshot">
-          <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard Find and Replace across matches on Android" loading="lazy">
-          <span class="shot-cap">Find &amp; Replace in any app</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="android" data-shot="3" aria-label="Enlarge Never memorize a shortcut screenshot">
-          <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live command guide Which-Key overlay on Android" loading="lazy">
-          <span class="shot-cap">Never memorize a shortcut</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="android" data-shot="4" aria-label="Enlarge Better everyday typing screenshot">
-          <img src="/vimboard/assets/play-05-everyday.png" alt="VimBoard everyday typing upgrades: Undo and Redo, Number Row, Undo Autocorrect, Swipe Gestures" loading="lazy">
-          <span class="shot-cap">Better everyday typing, built in</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="android" data-shot="5" aria-label="Enlarge Keep more than 1 copied item screenshot">
-          <img src="/vimboard/assets/play-06-registers.png" alt="VimBoard multi-slot clipboard, deletions, and pinned snippets on Android" loading="lazy">
-          <span class="shot-cap">Keep more than 1 copied item</span>
-        </button>
+        <div class="shot-grid" id="shot-carousel-ios" data-platform="ios" hidden style="display:none">
+          <button class="shot-btn" type="button" data-shot-os="ios" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
+            <img src="/vimboard/assets/ios-01-better-keyboard.png" alt="VimBoard for iOS — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
+            <span class="shot-cap">Your keyboard, improved</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="ios" data-shot="1" aria-label="Enlarge Delete to end of line screenshot">
+            <img src="/vimboard/assets/ios-02-delete-word.png" alt="VimBoard for iOS — Delete to end of line in one tap with unused keys dimmed out live" loading="lazy">
+            <span class="shot-cap">Delete to end of line in one tap</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="ios" data-shot="2" aria-label="Enlarge Never memorize a shortcut screenshot">
+            <img src="/vimboard/assets/ios-03-guided-keys.png" alt="VimBoard for iOS — Live Command Guide right on the keys" loading="lazy">
+            <span class="shot-cap">Never memorize a shortcut</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="ios" data-shot="3" aria-label="Enlarge Better everyday typing screenshot">
+            <img src="/vimboard/assets/ios-04-instant-undo.png" alt="VimBoard for iOS — 1-Tap Undo and Redo, Number Row, Undo Autocorrect, and Swipe Gestures" loading="lazy">
+            <span class="shot-cap">Better everyday typing, built in</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="ios" data-shot="4" aria-label="Enlarge Keep more than 1 copied item screenshot">
+            <img src="/vimboard/assets/ios-05-clipboard.png" alt="VimBoard for iOS — Keep 20+ recent copies, deletions, and pinned snippets" loading="lazy">
+            <span class="shot-cap">Keep more than 1 copied item</span>
+          </button>
+          <button class="shot-btn" type="button" data-shot-os="ios" data-shot="5" aria-label="Enlarge Learn 3 moves in 30 seconds screenshot">
+            <img src="/vimboard/assets/ios-06-quickstart-offline.png" alt="VimBoard for iOS — 30-second Quickstart, 100% offline with zero tracking" loading="lazy">
+            <span class="shot-cap">Learn 3 moves in 30 seconds</span>
+          </button>
+        </div>
+        <button class="carousel-edge-btn next" type="button" id="carousel-next" aria-label="Next screenshots">&rsaquo;</button>
       </div>
-
-      <div class="shot-grid" id="shot-carousel-ios" data-platform="ios" hidden style="display:none">
-        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
-          <img src="/vimboard/assets/ios-01-better-keyboard.png" alt="VimBoard for iOS — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
-          <span class="shot-cap">Your keyboard, improved</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="1" aria-label="Enlarge Delete to end of line screenshot">
-          <img src="/vimboard/assets/ios-02-delete-word.png" alt="VimBoard for iOS — Delete to end of line in one tap with unused keys dimmed out live" loading="lazy">
-          <span class="shot-cap">Delete to end of line in one tap</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="2" aria-label="Enlarge Never memorize a shortcut screenshot">
-          <img src="/vimboard/assets/ios-03-guided-keys.png" alt="VimBoard for iOS — Live Command Guide right on the keys" loading="lazy">
-          <span class="shot-cap">Never memorize a shortcut</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="3" aria-label="Enlarge Better everyday typing screenshot">
-          <img src="/vimboard/assets/ios-04-instant-undo.png" alt="VimBoard for iOS — 1-Tap Undo and Redo, Number Row, Undo Autocorrect, and Swipe Gestures" loading="lazy">
-          <span class="shot-cap">Better everyday typing, built in</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="4" aria-label="Enlarge Keep more than 1 copied item screenshot">
-          <img src="/vimboard/assets/ios-05-clipboard.png" alt="VimBoard for iOS — Keep 20+ recent copies, deletions, and pinned snippets" loading="lazy">
-          <span class="shot-cap">Keep more than 1 copied item</span>
-        </button>
-        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="5" aria-label="Enlarge Learn 3 moves in 30 seconds screenshot">
-          <img src="/vimboard/assets/ios-06-quickstart-offline.png" alt="VimBoard for iOS — 30-second Quickstart, 100% offline with zero tracking" loading="lazy">
-          <span class="shot-cap">Learn 3 moves in 30 seconds</span>
-        </button>
-      </div>
-      <p class="shot-hint">Swipe or scroll to browse &middot; Tap any screenshot to view full size.</p>
+      <p class="shot-hint">Swipe or scroll to browse &middot; Tap any screenshot to enlarge.</p>
 
       <h2>Better everyday typing</h2>
       <ul class="scan-list">
         <li><strong>1-tap Undo &amp; Redo</strong> &mdash; fix mistakes right on the keyboard without shaking your device or hunting menus.</li>
-        <li><strong>Number row &amp; 3 heights</strong> &mdash; optional <code>1&ndash;0</code> row and live height adjustment.</li>
+        <li><strong>Optional <code>1&ndash;0</code> number row</strong> &mdash; keep numbers and symbols one tap away.</li>
+        <li><strong>3 live keyboard heights</strong> &mdash; resize from compact to tall anytime.</li>
         <li><strong>1-tap Undo Autocorrect</strong> &mdash; hit <code>Backspace</code> right after a bad fix to snap back.</li>
-        <li><strong>Fast swipe gestures</strong> &mdash; up for caps, left to delete a word, down to hide, flick <code>.</code> for <code>? ! ,</code> or <code>.com</code>.</li>
+        <li><strong>Fast swipe gestures</strong> &mdash; up for caps, left to delete a word, down to hide, flick <code>.</code> for <code>?</code>, <code>!</code>, or <code>.com</code>.</li>
         <li><strong>20+ clipboard items</strong> &mdash; recent copies, deletions, and pinned snippets one tap away.</li>
       </ul>
 
       <h2>Instant editing superpowers</h2>
+      <p class="section-intro">
+        Half of writing on glass is fixing mistakes. Tap once to turn your letter keys into instant,
+        plain-English editing actions&mdash;then tap again to go right back to typing. Here are a
+        few examples:
+      </p>
       <ul class="edit-examples" data-platform="android">
         <li>
           <span class="ex-key">D</span>
@@ -155,7 +160,7 @@
         </li>
         <li>
           <span class="ex-key">v / V</span>
-          <span class="ex-desc"><strong>Highlight words, lines, or paragraphs</strong> with a live word &amp; character count.</span>
+          <span class="ex-desc"><strong>Select words, lines, or paragraphs</strong> with a live word &amp; character count.</span>
         </li>
         <li>
           <span class="ex-key">/</span>
@@ -193,9 +198,13 @@
           <span class="ex-desc"><strong>Live command guide</strong> &mdash; unused keys dim out live so you never memorize a shortcut.</span>
         </li>
       </ul>
+      <p class="section-intro" style="margin: 1rem 0 0.65rem;">
+        They also combine like building blocks&mdash;add a count or mix moves, like
+        <code>3w</code> to jump three words or <code>dw</code> to delete a word.
+      </p>
       <p class="mode-reassure">
-        <strong>Always starts in regular typing mode.</strong> Tap once for editing superpowers&mdash;tap
-        once to go right back to typing.
+        <strong>Always starts in regular typing mode</strong>&mdash;so you can install it and type
+        normally on day one, then learn one move at a time.
       </p>
 
       <aside class="callout" data-platform="android" aria-labelledby="android-screens-heading">
@@ -215,6 +224,7 @@
           <li><strong>Native iOS feel</strong> &mdash; automatic Light &amp; Dark themes, familiar symbols, haptics &amp; VoiceOver.</li>
           <li><strong>Learn in 30 seconds</strong> &mdash; built-in Quickstart, 8 visual Guides, Practice drills &amp; quiet Coach tips.</li>
           <li><strong>Terminal mode</strong> &mdash; quick code symbols (<code>TAB</code>, <code>|</code>, <code>~</code>, <code>`</code>) whenever you need them.</li>
+          <li><strong>Private by Apple&rsquo;s rules</strong> &mdash; works even with Allow Full Access off; edits near your cursor while iOS hands passwords to Apple&rsquo;s keyboard automatically.</li>
         </ul>
       </aside>
 
@@ -310,10 +320,10 @@
       const shotsByOs = {
         android: [
           { src: "/vimboard/assets/play-01-improved.png", alt: "Your keyboard, improved — Type Letters and Superpowers" },
-          { src: "/vimboard/assets/play-02-visual-select.png", alt: "Edit whole lines without handles" },
+          { src: "/vimboard/assets/play-02-everyday.png", alt: "Better everyday typing, built in" },
           { src: "/vimboard/assets/play-03-live-search.png", alt: "Find & Replace in any app" },
           { src: "/vimboard/assets/play-04-whichkey.png", alt: "Never memorize a shortcut — Live Command Guide" },
-          { src: "/vimboard/assets/play-05-everyday.png", alt: "Better everyday typing, built in" },
+          { src: "/vimboard/assets/play-05-visual-select.png", alt: "Select whole lines without handles" },
           { src: "/vimboard/assets/play-06-registers.png", alt: "Keep more than 1 copied item — 100% Offline" }
         ],
         ios: [
@@ -349,6 +359,7 @@
         if (footerCheat) footerCheat.href = cheatHref;
         const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
         if (activeCarousel) activeCarousel.scrollLeft = 0;
+        if (typeof updateCarouselNav === "function") updateCarouselNav();
         if (updateUrl && window.history && window.history.replaceState) {
           const url = new URL(window.location.href);
           url.searchParams.set("os", currentOs);
@@ -408,6 +419,16 @@
         if (e.key === "ArrowRight") show(idx + 1);
       });
 
+      function updateCarouselNav() {
+        const prevEl = document.getElementById("carousel-prev");
+        const nextEl = document.getElementById("carousel-next");
+        if (!prevEl || !nextEl) return;
+        const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
+        if (!activeCarousel) return;
+        prevEl.disabled = activeCarousel.scrollLeft <= 4;
+        nextEl.disabled = activeCarousel.scrollLeft + activeCarousel.clientWidth >= activeCarousel.scrollWidth - 4;
+      }
+
       const prevBtn = document.getElementById("carousel-prev");
       const nextBtn = document.getElementById("carousel-next");
       if (prevBtn && nextBtn) {
@@ -419,6 +440,12 @@
           const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
           if (activeCarousel) activeCarousel.scrollBy({ left: 320, behavior: "smooth" });
         });
+        ["shot-carousel-android", "shot-carousel-ios"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("scroll", updateCarouselNav, { passive: true });
+        });
+        window.addEventListener("resize", updateCarouselNav);
+        updateCarouselNav();
       }
 
       document.querySelectorAll(".video-shell").forEach((shell) => {
