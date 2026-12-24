@@ -12,6 +12,20 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VimBoard",
+    "operatingSystem": "Android, iOS, iPadOS",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://www.xphonesoftware.com/vimboard/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "xphonesoftware"
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="container">
@@ -22,8 +36,8 @@
         <a class="brand-product" href="/vimboard/" aria-current="page">VimBoard</a>
       </div>
       <nav>
-        <a href="/vimboard/android/">Android</a>
-        <a href="/vimboard/ios/">iOS</a>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
+        <a id="nav-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a>
         <a href="/vimboard/privacy/">Privacy</a>
       </nav>
     </header>
@@ -32,87 +46,205 @@
       <section>
         <div class="hero-top">
           <img class="hero-icon" src="/vimboard/assets/app-icon-512.png" alt="VimBoard icon" width="36" height="36">
-          <span class="eyebrow">ANDROID &amp; iOS &middot; PHONES, TABLETS &amp; FOLDABLES</span>
+          <span class="eyebrow" data-platform="android">ANDROID &middot; PHONES, TABLETS &amp; FOLDABLES</span>
+          <span class="eyebrow" data-platform="ios" hidden>iOS &amp; iPadOS &middot; iPHONE, iPAD &amp; iPHONE DUO</span>
         </div>
         <h1 class="hub-title">Your keyboard, improved.</h1>
         <p class="hub-lead">
-          A better keyboard than the one that came with your device&mdash;plus instant editing
-          superpowers. Half of writing on glass is fixing mistakes, and VimBoard turns your keys
-          into plain-English actions in every app you already use.
+          A better everyday keyboard than the one that came with your device&mdash;plus instant
+          editing superpowers. Half of writing on glass is fixing mistakes, and VimBoard turns your
+          keys into plain-English actions in every app you already use.
         </p>
 
-        <div class="hub-actions" id="hero-actions">
-          <a class="cta-btn" id="hero-android" href="/vimboard/android/">VimBoard for Android &rarr;</a>
-          <a class="cta-btn-secondary" id="hero-ios" href="/vimboard/ios/">VimBoard for iOS &rarr;</a>
+        <div class="cta-row">
+          <div class="os-switch" role="tablist" aria-label="Choose platform">
+            <button class="os-tab is-active" type="button" role="tab" aria-selected="true" data-os="android">Android</button>
+            <button class="os-tab" type="button" role="tab" aria-selected="false" data-os="ios">iOS</button>
+          </div>
+          <a class="cta-btn" data-platform="android" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
+          <a class="cta-btn" data-platform="ios" hidden href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
         </div>
         <p class="cta-meta">100% offline &middot; Zero tracking &middot; Works in every app</p>
       </section>
 
-      <figure class="hub-art">
-        <img src="/vimboard/assets/feature-graphic-hub-1024x500.png" alt="VimBoard — Your keyboard, improved: better everyday typing plus instant editing superpowers (D, 0, w/b, u, ?)" width="1024" height="500">
-      </figure>
+      <div class="shot-header">
+        <h2>See it inside real apps</h2>
+        <div class="carousel-nav" aria-label="Scroll screenshots">
+          <button class="carousel-btn" type="button" id="carousel-prev" aria-label="Scroll screenshots left">&lsaquo;</button>
+          <button class="carousel-btn" type="button" id="carousel-next" aria-label="Scroll screenshots right">&rsaquo;</button>
+        </div>
+      </div>
 
-      <section class="hub-pillars" aria-label="VimBoard overview">
-        <div class="hub-pillar">
-          <span class="beat-kicker">01 &middot; Everyday Typing</span>
-          <h2>Better before you tap a shortcut.</h2>
-          <p>
-            1-tap Undo &amp; Redo, an optional <code>1&ndash;0</code> number row, swipe gestures,
-            1-tap Undo Autocorrect, and a 20+ item clipboard built right into your keyboard.
-          </p>
+      <div class="shot-grid" id="shot-carousel-android" data-platform="android">
+        <button class="shot-btn" type="button" data-shot-os="android" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
+          <img src="/vimboard/assets/play-01-improved.png" alt="VimBoard for Android — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
+          <span class="shot-cap">Your keyboard, improved</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="android" data-shot="1" aria-label="Enlarge Edit whole lines without handles screenshot">
+          <img src="/vimboard/assets/play-02-visual-select.png" alt="VimBoard Visual line selection with live word and character count" loading="lazy">
+          <span class="shot-cap">Edit whole lines without handles</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="android" data-shot="2" aria-label="Enlarge Find and Replace screenshot">
+          <img src="/vimboard/assets/play-03-live-search.png" alt="VimBoard Find and Replace across matches on Android" loading="lazy">
+          <span class="shot-cap">Find &amp; Replace in any app</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="android" data-shot="3" aria-label="Enlarge Never memorize a shortcut screenshot">
+          <img src="/vimboard/assets/play-04-whichkey.png" alt="VimBoard live command guide Which-Key overlay on Android" loading="lazy">
+          <span class="shot-cap">Never memorize a shortcut</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="android" data-shot="4" aria-label="Enlarge Better everyday typing screenshot">
+          <img src="/vimboard/assets/play-05-everyday.png" alt="VimBoard everyday typing upgrades: Undo and Redo, Number Row, Undo Autocorrect, Swipe Gestures" loading="lazy">
+          <span class="shot-cap">Better everyday typing, built in</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="android" data-shot="5" aria-label="Enlarge Keep more than 1 copied item screenshot">
+          <img src="/vimboard/assets/play-06-registers.png" alt="VimBoard multi-slot clipboard, deletions, and pinned snippets on Android" loading="lazy">
+          <span class="shot-cap">Keep more than 1 copied item</span>
+        </button>
+      </div>
+
+      <div class="shot-grid" id="shot-carousel-ios" data-platform="ios" hidden>
+        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
+          <img src="/vimboard/assets/ios-01-better-keyboard.png" alt="VimBoard for iOS — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
+          <span class="shot-cap">Your keyboard, improved</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="1" aria-label="Enlarge Delete to end of line screenshot">
+          <img src="/vimboard/assets/ios-02-delete-word.png" alt="VimBoard for iOS — Delete to end of line in one tap with unused keys dimmed out live" loading="lazy">
+          <span class="shot-cap">Delete to end of line in one tap</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="2" aria-label="Enlarge Never memorize a shortcut screenshot">
+          <img src="/vimboard/assets/ios-03-guided-keys.png" alt="VimBoard for iOS — Live Command Guide right on the keys" loading="lazy">
+          <span class="shot-cap">Never memorize a shortcut</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="3" aria-label="Enlarge Better everyday typing screenshot">
+          <img src="/vimboard/assets/ios-04-instant-undo.png" alt="VimBoard for iOS — 1-Tap Undo and Redo, Number Row, Undo Autocorrect, and Swipe Gestures" loading="lazy">
+          <span class="shot-cap">Better everyday typing, built in</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="4" aria-label="Enlarge Keep more than 1 copied item screenshot">
+          <img src="/vimboard/assets/ios-05-clipboard.png" alt="VimBoard for iOS — Keep 20+ recent copies, deletions, and pinned snippets" loading="lazy">
+          <span class="shot-cap">Keep more than 1 copied item</span>
+        </button>
+        <button class="shot-btn" type="button" data-shot-os="ios" data-shot="5" aria-label="Enlarge Learn 3 moves in 30 seconds screenshot">
+          <img src="/vimboard/assets/ios-06-quickstart-offline.png" alt="VimBoard for iOS — 30-second Quickstart, 100% offline with zero tracking" loading="lazy">
+          <span class="shot-cap">Learn 3 moves in 30 seconds</span>
+        </button>
+      </div>
+      <p class="shot-hint">Swipe or scroll to browse &middot; Tap any screenshot to view full size.</p>
+
+      <h2>Better typing, plus editing superpowers</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Better everyday typing</h3>
+          <ul>
+            <li><strong>1-tap Undo &amp; Redo</strong> right on the keyboard&mdash;no shaking your device or hunting menus.</li>
+            <li><strong>Optional <code>1&ndash;0</code> number row</strong> and <strong>3 live keyboard heights</strong>.</li>
+            <li><strong>1-tap Undo Autocorrect:</strong> hit <code>Backspace</code> right after a bad fix to snap back.</li>
+            <li><strong>Swipe gestures:</strong> swipe up for caps, left to delete a word, down to hide, and flick up on <code>.</code> for <code>? ! ,</code> or <code>.com</code>.</li>
+            <li><strong>20+ clipboard items:</strong> recent copies, deletions, and pinned snippets one tap away.</li>
+          </ul>
         </div>
 
-        <div class="hub-pillar">
-          <span class="beat-kicker">02 &middot; Superpowers</span>
-          <h2>Instant editing on glass.</h2>
-          <p>
-            One tap turns your keys into plain-English actions inspired by Vim&mdash;unused keys dim
-            out live and <code>?</code> opens a guide so you never have to memorize a thing.
-          </p>
-          <a class="hub-pillar-link" href="/vimboard/what-is-vim/">What is Vim? &rarr;</a>
+        <div class="feature-card" data-platform="android">
+          <h3>Instant editing superpowers</h3>
+          <ul>
+            <li><strong>One-tap delete &amp; jump:</strong> <code>D</code> deletes to line end, <code>0</code> jumps to line start, <code>w</code> / <code>b</code> jump across words.</li>
+            <li><strong>Highlight without handles:</strong> Visual mode (<code>v</code> / <code>V</code>) selects words, lines, or paragraphs with a live word &amp; character count.</li>
+            <li><strong>Find &amp; Replace anywhere:</strong> search with <code>/</code> inside Gmail, WhatsApp, Slack, Notion, or AI chats.</li>
+            <li><strong>Never memorize a shortcut:</strong> unused keys dim out live and <code>?</code> opens a plain-English guide right on the keys.</li>
+          </ul>
         </div>
 
-        <div class="hub-pillar">
-          <span class="beat-kicker">03 &middot; Offline &amp; Owned</span>
-          <h2>Can&rsquo;t phone home. Never rented.</h2>
-          <p>
-            Zero tracking, zero cloud sync, and zero network permissions. Everyday typing stays free
-            forever, with a single one-time license for editing tools&mdash;no subscription.
-          </p>
-          <a class="hub-pillar-link" href="/vimboard/privacy/">Privacy Policy &rarr;</a>
+        <div class="feature-card" data-platform="ios" hidden>
+          <h3>Instant editing superpowers</h3>
+          <ul>
+            <li><strong>One-tap delete &amp; jump:</strong> <code>D</code> deletes to line end, <code>0</code> jumps to line start, <code>w</code> / <code>b</code> jump across words.</li>
+            <li><strong>Change &amp; repeat:</strong> <code>c</code> swaps text immediately, <code>.</code> repeats your last edit, and <code>u</code> undoes instantly.</li>
+            <li><strong>Never memorize a shortcut:</strong> unused keys dim out live and <code>?</code> opens a plain-English guide right on the keys.</li>
+            <li><strong>Learn in 30 seconds:</strong> built-in Quickstart, 8 visual Guides, Practice drills, and quiet Coach tips.</li>
+          </ul>
         </div>
+      </div>
+      <p class="mode-reassure">
+        <strong>Always starts in regular typing mode.</strong> Tap once for editing superpowers&mdash;tap
+        once to go right back to typing.
+      </p>
+
+      <aside class="callout" data-platform="android" aria-labelledby="android-screens-heading">
+        <h2 id="android-screens-heading">Built for Android phones, tablets &amp; foldables</h2>
+        <p>
+          Automatic System, Light, and Dark themes, haptic feedback, password &amp; OTP autofill,
+          1-tap voice dictation, adaptive 2-pane layouts on foldables and tablets, and automatic
+          Terminal mode for code and SSH apps.
+        </p>
+      </aside>
+
+      <aside class="callout" data-platform="ios" hidden aria-labelledby="ios-screens-heading">
+        <h2 id="ios-screens-heading">Built for iPhone, iPad &amp; iPhone Duo</h2>
+        <p>
+          Automatic Light and Dark themes, familiar iOS &amp; iPadOS symbols, haptic feedback,
+          VoiceOver support, adaptive 2-pane layouts on iPad and unfolded iPhone Duo, and Terminal
+          mode for code.
+        </p>
+      </aside>
+
+      <section data-platform="android">
+        <h2>Watch how keys light up to guide you</h2>
+        <figure class="demo-frame demo-compact">
+          <div class="video-shell">
+            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
+              <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
+            </video>
+            <button class="video-play" type="button" aria-label="Play Learn as you type video">
+              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:45</span>
+            </button>
+          </div>
+          <figcaption class="demo-caption">
+            Start typing right away, then learn one move at a time with dimmed keys, live <code>?</code> hints, and quiet Coach tips (0:45).
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="os-split" aria-label="Choose Android or iOS">
-        <div class="os-col">
-          <div class="os-col-head">
-            <h2>Android</h2>
-            <span class="badge">Google Play</span>
-          </div>
-          <p>
-            Phones, tablets &amp; foldables. Adds Visual line selection with live word count,
-            Find &amp; Replace in any app, password autofill, and voice dictation.
-          </p>
-          <div class="os-col-links">
-            <a class="cta-btn" href="/vimboard/android/">Explore Android &rarr;</a>
-            <a class="platform-store-link" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Google Play</a>
-          </div>
-        </div>
+      <section class="manifesto-beat" style="padding-top: 2rem; margin-top: 2rem;">
+        <p>
+          <strong>New to editing shortcuts?</strong> Learn the 50-year-old idea behind two-mode
+          typing in 60 seconds. <a href="/vimboard/what-is-vim/">What Is Vim? &rarr;</a>
+        </p>
+        <p data-platform="android" style="margin-bottom: 0;">
+          <strong>Already know Vim or Neovim?</strong> Not a watered-down macro bar&mdash;real,
+          composable Vim grammar built for touch (operators, counts, text objects, <code>/</code>
+          search with <code>cgn</code>, dot repeat, Visual mode, <code>"</code> registers, and
+          Terminal mode). <a href="/vimboard/android/cheatsheet/">Android Cheatsheet &rarr;</a>
+        </p>
+        <p data-platform="ios" hidden style="margin-bottom: 0;">
+          <strong>Already know Vim or Neovim?</strong> Not a watered-down macro bar&mdash;real,
+          composable Vim grammar built for touch (operators, counts, text objects, dot repeat,
+          <code>"</code> registers, <code>f/t</code> motions, and Replace &amp; Terminal modes).
+          <a href="/vimboard/ios/cheatsheet/">iOS Cheatsheet &rarr;</a>
+        </p>
+      </section>
 
-        <div class="os-col">
-          <div class="os-col-head">
-            <h2>iOS</h2>
-            <span class="badge">App Store</span>
-          </div>
-          <p>
-            iPhone, iPad &amp; iPhone Duo. Native Light &amp; Dark themes, adaptive 2-pane layouts
-            on bigger screens, and works even with Allow Full Access off.
-          </p>
-          <div class="os-col-links">
-            <a class="cta-btn-secondary" id="split-ios" href="/vimboard/ios/">Explore iOS &rarr;</a>
-            <a class="platform-store-link" href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">App Store</a>
-          </div>
+      <section class="pricing-card" aria-labelledby="pricing-heading">
+        <span class="beat-kicker">Offline &amp; Fair Pricing</span>
+        <h2 id="pricing-heading">Can&rsquo;t phone home. Never rented.</h2>
+        <p>
+          VimBoard runs <strong>100% offline</strong>&mdash;zero <code>INTERNET</code> permission on
+          Android, zero networking code on iOS&mdash;so nothing you type ever leaves your device.
+          <a href="/vimboard/privacy/">Read our Privacy Policy &rarr;</a>
+        </p>
+        <p>
+          <strong>Everyday typing stays free forever.</strong> Try all editing tools free for
+          <strong>14 active days</strong>&mdash;only days you use them count&mdash;then unlock them
+          permanently with a single <strong>one-time license</strong>. No account. No subscription.
+        </p>
+        <div class="cta-row">
+          <a class="cta-btn" data-platform="android" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
+          <a class="cta-btn" data-platform="ios" hidden href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
         </div>
+        <p class="cta-meta" data-platform="android">
+          Also use an iPhone or iPad? <a href="?os=ios" data-switch-os="ios">Switch to iOS view &rarr;</a>
+        </p>
+        <p class="cta-meta" data-platform="ios" hidden>
+          Also use Android? <a href="?os=android" data-switch-os="android">Switch to Android view &rarr;</a>
+        </p>
       </section>
     </main>
 
@@ -120,28 +252,155 @@
       <span>&copy; xphonesoftware</span>
       <span>
         <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a id="footer-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a> &middot;
         <a href="/vimboard/privacy/">Privacy</a> &middot;
         <a href="mailto:support@xphonesoftware.com">Support</a>
       </span>
     </footer>
   </div>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Full-size screenshot viewer">
+    <div class="lb-wrap">
+      <img id="lb-img" src="" alt="">
+      <div class="lb-bar">
+        <span id="lb-caption"></span>
+        <div class="lb-controls">
+          <button type="button" id="lb-prev" aria-label="Previous screenshot">&larr;</button>
+          <button type="button" id="lb-next" aria-label="Next screenshot">&rarr;</button>
+          <button type="button" id="lb-close" aria-label="Close viewer">&times;</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     (() => {
-      const ua = navigator.userAgent || "";
-      const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      if (isIos) {
-        const actions = document.getElementById("hero-actions");
-        const androidBtn = document.getElementById("hero-android");
-        const iosBtn = document.getElementById("hero-ios");
-        const splitIos = document.getElementById("split-ios");
-        if (actions && androidBtn && iosBtn) {
-          iosBtn.className = "cta-btn";
-          androidBtn.className = "cta-btn-secondary";
-          actions.insertBefore(iosBtn, androidBtn);
+      const shotsByOs = {
+        android: [
+          { src: "/vimboard/assets/play-01-improved.png", alt: "Your keyboard, improved — Type Letters and Superpowers" },
+          { src: "/vimboard/assets/play-02-visual-select.png", alt: "Edit whole lines without handles" },
+          { src: "/vimboard/assets/play-03-live-search.png", alt: "Find & Replace in any app" },
+          { src: "/vimboard/assets/play-04-whichkey.png", alt: "Never memorize a shortcut — Live Command Guide" },
+          { src: "/vimboard/assets/play-05-everyday.png", alt: "Better everyday typing, built in" },
+          { src: "/vimboard/assets/play-06-registers.png", alt: "Keep more than 1 copied item — 100% Offline" }
+        ],
+        ios: [
+          { src: "/vimboard/assets/ios-01-better-keyboard.png", alt: "Your keyboard, improved — Type Letters and Superpowers" },
+          { src: "/vimboard/assets/ios-02-delete-word.png", alt: "Delete to end of line in one tap" },
+          { src: "/vimboard/assets/ios-03-guided-keys.png", alt: "Never memorize a shortcut — Live Command Guide" },
+          { src: "/vimboard/assets/ios-04-instant-undo.png", alt: "Better everyday typing, built in" },
+          { src: "/vimboard/assets/ios-05-clipboard.png", alt: "Keep more than 1 copied item" },
+          { src: "/vimboard/assets/ios-06-quickstart-offline.png", alt: "Learn 3 moves in 30 seconds — 100% Offline" }
+        ]
+      };
+
+      let currentOs = "android";
+      const tabs = document.querySelectorAll(".os-tab");
+      const platformEls = document.querySelectorAll("[data-platform]");
+      const navCheat = document.getElementById("nav-cheatsheet");
+      const footerCheat = document.getElementById("footer-cheatsheet");
+
+      function setOs(os, updateUrl) {
+        currentOs = os === "ios" ? "ios" : "android";
+        tabs.forEach((tab) => {
+          const active = tab.dataset.os === currentOs;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        platformEls.forEach((el) => {
+          el.hidden = el.dataset.platform !== currentOs;
+        });
+        const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
+        if (navCheat) navCheat.href = cheatHref;
+        if (footerCheat) footerCheat.href = cheatHref;
+        const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
+        if (activeCarousel) activeCarousel.scrollLeft = 0;
+        if (updateUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("os", currentOs);
+          window.history.replaceState(null, "", url.toString());
         }
-        if (splitIos) splitIos.className = "cta-btn";
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const paramOs = (params.get("os") || "").toLowerCase();
+      if (paramOs === "ios" || paramOs === "android") {
+        setOs(paramOs, false);
+      } else {
+        const ua = navigator.userAgent || "";
+        const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        setOs(isIos ? "ios" : "android", false);
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => setOs(tab.dataset.os, true));
+      });
+      document.querySelectorAll("[data-switch-os]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          setOs(link.dataset.switchOs, true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      const dlg = document.getElementById("lightbox");
+      const img = document.getElementById("lb-img");
+      const cap = document.getElementById("lb-caption");
+      let lbOs = currentOs;
+      let idx = 0;
+
+      function show(i) {
+        const list = shotsByOs[lbOs] || shotsByOs.android;
+        idx = (i + list.length) % list.length;
+        img.src = list[idx].src;
+        img.alt = list[idx].alt;
+        cap.textContent = `${idx + 1} / ${list.length} · ${list[idx].alt}`;
+      }
+
+      document.querySelectorAll(".shot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lbOs = btn.dataset.shotOs || currentOs;
+          show(Number(btn.dataset.shot));
+          dlg.showModal();
+        });
+      });
+      document.getElementById("lb-prev").addEventListener("click", () => show(idx - 1));
+      document.getElementById("lb-next").addEventListener("click", () => show(idx + 1));
+      document.getElementById("lb-close").addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      window.addEventListener("keydown", (e) => {
+        if (!dlg.open) return;
+        if (e.key === "ArrowLeft") show(idx - 1);
+        if (e.key === "ArrowRight") show(idx + 1);
+      });
+
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener("click", () => {
+          const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
+          if (activeCarousel) activeCarousel.scrollBy({ left: -320, behavior: "smooth" });
+        });
+        nextBtn.addEventListener("click", () => {
+          const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
+          if (activeCarousel) activeCarousel.scrollBy({ left: 320, behavior: "smooth" });
+        });
+      }
+
+      document.querySelectorAll(".video-shell").forEach((shell) => {
+        const video = shell.querySelector("video");
+        const btn = shell.querySelector(".video-play");
+        if (!video || !btn) return;
+        btn.addEventListener("click", () => {
+          shell.classList.add("is-playing");
+          const p = video.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => shell.classList.remove("is-playing"));
+          }
+        });
+        video.addEventListener("play", () => shell.classList.add("is-playing"));
+        video.addEventListener("ended", () => shell.classList.remove("is-playing"));
+      });
     })();
   </script>
 </body>

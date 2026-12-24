@@ -7,27 +7,21 @@
   <meta http-equiv="refresh" content="0;url=/vimboard/android/cheatsheet/">
   <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/android/cheatsheet/">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    (() => {
+      const ua = navigator.userAgent || "";
+      const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      window.location.replace(isIos ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/");
+    })();
+  </script>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="brand-crumb">
-        <a class="brand-studio" href="/">xphonesoftware</a>
-        <span class="brand-sep" aria-hidden="true">/</span>
-        <a class="brand-product" href="/vimboard/">VimBoard</a>
-      </div>
-      <nav>
-        <a href="/vimboard/android/">Android</a>
-        <a href="/vimboard/ios/">iOS</a>
-        <a href="/vimboard/privacy/">Privacy</a>
-      </nav>
-    </header>
-
     <main>
-      <h1>Cheatsheets now live inside each platform.</h1>
+      <h1>Cheatsheets live inside each platform.</h1>
       <p class="lead">
-        Redirecting you to the <a href="/vimboard/android/cheatsheet/">Android Cheatsheet</a>.
-        On iPhone? Head to the <a href="/vimboard/ios/cheatsheet/">iOS Cheatsheet</a>.
+        Choose the <a href="/vimboard/android/cheatsheet/">Android Cheatsheet</a> or
+        <a href="/vimboard/ios/cheatsheet/">iOS Cheatsheet</a>.
       </p>
     </main>
   </div>
