@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-hub-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20261224">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@
         <div class="hero-top">
           <img class="hero-icon" src="/vimboard/assets/app-icon-512.png" alt="VimBoard icon" width="36" height="36">
           <span class="eyebrow" data-platform="android">ANDROID &middot; PHONES, TABLETS &amp; FOLDABLES</span>
-          <span class="eyebrow" data-platform="ios" hidden>iOS &amp; iPadOS &middot; iPHONE, iPAD &amp; iPHONE DUO</span>
+          <span class="eyebrow" data-platform="ios" hidden style="display:none">iOS &amp; iPadOS &middot; iPHONE, iPAD &amp; iPHONE DUO</span>
         </div>
         <h1 class="hub-title">Your keyboard, improved.</h1>
         <p class="hub-lead">
@@ -62,7 +62,7 @@
             <button class="os-tab" type="button" role="tab" aria-selected="false" data-os="ios">iOS</button>
           </div>
           <a class="cta-btn" data-platform="android" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
-          <a class="cta-btn" data-platform="ios" hidden href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
+          <a class="cta-btn" data-platform="ios" hidden style="display:none" href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
         </div>
         <p class="cta-meta">100% offline &middot; Zero tracking &middot; Works in every app</p>
       </section>
@@ -102,7 +102,7 @@
         </button>
       </div>
 
-      <div class="shot-grid" id="shot-carousel-ios" data-platform="ios" hidden>
+      <div class="shot-grid" id="shot-carousel-ios" data-platform="ios" hidden style="display:none">
         <button class="shot-btn" type="button" data-shot-os="ios" data-shot="0" aria-label="Enlarge Your keyboard, improved screenshot">
           <img src="/vimboard/assets/ios-01-better-keyboard.png" alt="VimBoard for iOS — Your keyboard, improved: Type Letters and Superpowers" loading="lazy">
           <span class="shot-cap">Your keyboard, improved</span>
@@ -153,7 +153,7 @@
           </ul>
         </div>
 
-        <div class="feature-card" data-platform="ios" hidden>
+        <div class="feature-card" data-platform="ios" hidden style="display:none">
           <h3>Instant editing superpowers</h3>
           <ul>
             <li><strong>One-tap delete &amp; jump:</strong> <code>D</code> deletes to line end, <code>0</code> jumps to line start, <code>w</code> / <code>b</code> jump across words.</li>
@@ -177,7 +177,7 @@
         </p>
       </aside>
 
-      <aside class="callout" data-platform="ios" hidden aria-labelledby="ios-screens-heading">
+      <aside class="callout" data-platform="ios" hidden style="display:none" aria-labelledby="ios-screens-heading">
         <h2 id="ios-screens-heading">Built for iPhone, iPad &amp; iPhone Duo</h2>
         <p>
           Automatic Light and Dark themes, familiar iOS &amp; iPadOS symbols, haptic feedback,
@@ -214,7 +214,7 @@
           search with <code>cgn</code>, dot repeat, Visual mode, <code>"</code> registers, and
           Terminal mode). <a href="/vimboard/android/cheatsheet/">Android Cheatsheet &rarr;</a>
         </p>
-        <p data-platform="ios" hidden style="margin-bottom: 0;">
+        <p data-platform="ios" hidden style="display:none; margin-bottom: 0;">
           <strong>Already know Vim or Neovim?</strong> Not a watered-down macro bar&mdash;real,
           composable Vim grammar built for touch (operators, counts, text objects, dot repeat,
           <code>"</code> registers, <code>f/t</code> motions, and Replace &amp; Terminal modes).
@@ -237,12 +237,12 @@
         </p>
         <div class="cta-row">
           <a class="cta-btn" data-platform="android" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
-          <a class="cta-btn" data-platform="ios" hidden href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
+          <a class="cta-btn" data-platform="ios" hidden style="display:none" href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
         </div>
         <p class="cta-meta" data-platform="android">
           Also use an iPhone or iPad? <a href="?os=ios" data-switch-os="ios">Switch to iOS view &rarr;</a>
         </p>
-        <p class="cta-meta" data-platform="ios" hidden>
+        <p class="cta-meta" data-platform="ios" hidden style="display:none">
           Also use Android? <a href="?os=android" data-switch-os="android">Switch to Android view &rarr;</a>
         </p>
       </section>
@@ -308,7 +308,9 @@
           tab.setAttribute("aria-selected", active ? "true" : "false");
         });
         platformEls.forEach((el) => {
-          el.hidden = el.dataset.platform !== currentOs;
+          const isMatch = el.dataset.platform === currentOs;
+          el.hidden = !isMatch;
+          el.style.display = isMatch ? "" : "none";
         });
         const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
         if (navCheat) navCheat.href = cheatHref;
