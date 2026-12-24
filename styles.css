@@ -342,13 +342,43 @@ pre code {
 }
 
 .mode-reassure {
-  font-size: 0.93rem;
+  font-size: 0.94rem;
   color: var(--muted);
-  margin: -1.1rem 0 2rem;
+  margin: 0.95rem 0 1.75rem;
 }
 
 .mode-reassure strong {
   color: var(--text);
+}
+
+.scan-list {
+  margin: 0.75rem 0 1.5rem;
+  padding-left: 1.25rem;
+  font-size: 0.97rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.scan-list li {
+  margin-bottom: 0.52rem;
+}
+
+.scan-list li:last-child {
+  margin-bottom: 0;
+}
+
+.scan-list li::marker {
+  color: var(--accent);
+}
+
+.scan-list li strong {
+  color: var(--text);
+}
+
+.callout .scan-list,
+.pricing-card .scan-list {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.93rem;
 }
 
 [hidden] {
