@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Is Vim? — VimBoard by xphonesoftware</title>
-  <meta name="description" content="A 60-second plain-English guide to Vim, modal editing, and why it makes editing text on a phone effortless.">
+  <meta name="description" content="Why editing text on a phone feels broken, the 50-year-old history of vi and Vim, and how two-mode typing makes phone editing effortless.">
+  <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/what-is-vim/">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="container">
     <header>
-      <a class="brand" href="/">xphonesoftware</a>
+      <div class="brand-crumb">
+        <a class="brand-studio" href="/">xphonesoftware</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand-product" href="/vimboard/">VimBoard</a>
+      </div>
       <nav>
-        <a href="/vimboard/">VimBoard</a>
-        <a href="/vimboard/vim-for-touch/">Features</a>
-        <a href="/vimboard/what-is-vim/" aria-current="page">What Is Vim?</a>
-        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
+        <a href="/vimboard/android/">Android</a>
+        <a href="/vimboard/ios/">iOS</a>
         <a href="/vimboard/privacy/">Privacy</a>
       </nav>
     </header>
@@ -24,71 +27,84 @@
       <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
       <h1>What is Vim?</h1>
       <p class="lead">
-        A plain-English guide to the 50-year-old editing system behind VimBoard&mdash;and why it works even better on a phone than on a desk.
+        Why editing text on a phone feels broken&mdash;and how a 50-year-old idea built for
+        keyboards without mice fixes it.
       </p>
 
-      <h2>The core idea: start with two modes</h2>
+      <h2>Why phones got stuck with bad editing</h2>
       <p>
-        On a normal keyboard, every letter key only ever does one thing: type that letter. When you want
-        to edit, you have to reach for tiny blue selection handles, tap-and-hold, or hammer Backspace
-        thirty times.
+        Phones took a nineteenth-century typewriter layout, shrank it onto glass, threw away the
+        mouse and arrow keys, and left your thumb to do pixel-level surgery. Every time you spot a
+        typo three lines up, you lift your thumb, poke at tiny letters, block the exact spot
+        you&rsquo;re trying to see, and end up deleting half a sentence just to fix one word.
       </p>
       <p>
-        <strong>Vim</strong> splits your keyboard into two everyday modes:
+        Fifty years ago, programmers faced the exact same constraint: early computer terminals had
+        no mouse and often no arrow keys. In 1976, Bill Joy created <strong>vi</strong>, later
+        expanded into <strong>Vim</strong> (<em>Vi Improved</em>) by Bram Moolenaar in 1991. Instead
+        of forcing you to hunt for a cursor, it rethought what a keyboard is for.
+      </p>
+
+      <h2>The core idea: two gears, like a car</h2>
+      <p>
+        Writing and editing are two completely different jobs, yet normal phone keyboards force
+        every letter key to only ever type letters. Vim splits your keyboard into two everyday gears:
       </p>
       <ul>
-        <li><strong>Typing mode (<code>INS</code>):</strong> Works exactly like the keyboard you already know&mdash;autocorrect, word suggestions, and voice dictation.</li>
-        <li><strong>Editing mode (<code>NOR</code>):</strong> Those same letter keys become instant one-tap editing commands.</li>
+        <li><strong>Insert mode (<code>INS</code> &mdash; typing):</strong> Works like the keyboard you already know&mdash;autocorrect, word suggestions, and fast gestures.</li>
+        <li><strong>Normal mode (<code>NOR</code> &mdash; editing):</strong> Those same letter keys under your thumbs become instant one-tap editing commands.</li>
       </ul>
       <p>
-        Plus two specialized modes when you need them: <strong>Visual mode (<code>VIS</code>)</strong> to highlight
-        characters (<code>v</code>) or whole lines (<code>V</code>) before acting on them, and
-        <strong>Replace mode (<code>REP</code>)</strong> to overwrite text in place (<code>R</code>).
+        The top-left <strong>mode pill</strong> always shows your current mode (<code>INS</code> or <code>NOR</code>)&mdash;tap it anytime to switch.
+        Plus two specialized modes when you need them: <strong>Replace mode (<code>REP</code>)</strong>
+        to overwrite text in place (<code>R</code>), and <strong>Visual mode (<code>VIS</code>)</strong><span class="os-tag">Android</span>
+        to highlight characters (<code>v</code>) or whole lines (<code>V</code>) before acting on them.
       </p>
 
-      <h2>A tiny language for editing</h2>
+      <h2>Verb + target, like plain English</h2>
       <p>
-        Instead of memorizing dozens of weird keyboard shortcuts, Vim gives you a tiny verb + noun grammar
-        that reads like English:
+        Instead of memorizing dozens of weird shortcuts, you combine a tiny verb with a target:
       </p>
       <ul>
         <li><code>d</code> (delete) + <code>w</code> (word) = <strong>delete word</strong></li>
-        <li><code>c</code> (change) + <code>i</code> (inside) + <code>w</code> (word) = <strong>swap this word</strong></li>
-        <li><code>v</code> (select) + <code>a</code> (around) + <code>p</code> (paragraph) = <strong>select this whole paragraph</strong></li>
-        <li><code>u</code> = <strong>undo</strong> &nbsp;&middot;&nbsp; <code>.</code> = <strong>repeat my last edit</strong> &nbsp;&middot;&nbsp; <code>/</code> = <strong>search</strong></li>
+        <li><code>c</code> (change) + <code>i</code> (inside) + <code>"</code> (quotes) = <strong>replace text inside quotes</strong></li>
+        <li><code>d</code> (delete) + <code>a</code> (around) + <code>p</code> (paragraph) = <strong>delete this whole paragraph</strong></li>
+        <li><code>.</code> = <strong>repeat your last edit</strong> &nbsp;&middot;&nbsp; <code>u</code> = <strong>undo</strong> &nbsp;&middot;&nbsp; <code>/</code> = <strong>search</strong><span class="os-tag">Android</span></li>
       </ul>
       <p>
-        Once you know three verbs (<code>d</code> delete, <code>c</code> change, <code>y</code> copy) and
-        three targets (<code>w</code> word, <code>s</code> sentence, <code>p</code> paragraph), you already
-        know dozens of combinations&mdash;without ever dragging a microscopic selection handle.
+        Once you know three verbs (<code>d</code> delete, <code>c</code> change, <code>y</code> copy)
+        and a few targets (word, sentence, paragraph, quotes), you already know dozens of
+        combinations&mdash;without ever dragging a microscopic selection handle.
       </p>
-
-      <h2>Why it shines on a phone</h2>
-      <p>
-        On a computer, you have a mouse, arrow keys, <code>Ctrl+Z</code>, and <code>Ctrl+F</code>. On a
-        phone, you have none of those&mdash;just your fingers on glass. Turning the keys already under your
-        fingertips into precision editing commands gives your phone the editing power it was always missing.
+      <p class="meta" style="margin-bottom: 1.5rem;">
+        Note: Typing, Editing, and Replace modes work on both
+        <a href="/vimboard/android/">Android</a> and <a href="/vimboard/ios/">iOS</a>. Visual selection
+        and inline <code>/</code> search are Android-only due to Apple&rsquo;s iOS keyboard privacy rules.
       </p>
 
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Ready to try it?</h2>
-          <span class="badge">30-second Quickstart</span>
+          <span class="badge">Learn One Move at a Time</span>
         </div>
         <p>
-          VimBoard starts in normal typing mode, dims unused keys mid-command, previews actions on hold, and includes a live
-          <code>?</code> command sheet so you can learn one move at a time.
+          VimBoard starts in Insert (typing) mode, dims unused keys mid-command, and includes live
+          <code>?</code> hints and Vim Coach tips so you never have to memorize a manual.
         </p>
         <div class="card-links">
-          <a href="/vimboard/vim-for-touch/">How VimBoard adapts Vim for touch &rarr;</a>
-          <a href="/vimboard/cheatsheet/">Full Cheatsheet &rarr;</a>
+          <a href="/vimboard/android/">VimBoard for Android &rarr;</a>
+          <a href="/vimboard/ios/">VimBoard for iOS &rarr;</a>
         </div>
       </div>
     </main>
 
     <footer>
       <span>&copy; xphonesoftware</span>
-      <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>
+      <span>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a href="/vimboard/privacy/">Privacy</a> &middot;
+        <a href="mailto:support@xphonesoftware.com">Support</a>
+      </span>
     </footer>
   </div>
 </body>

@@ -3,203 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VimBoard Features — xphonesoftware</title>
-  <meta name="description" content="Everything built into VimBoard: everyday typing gestures, Terminal mode for code and CLI, and touch-native Vim modal editing across every Android app.">
+  <title>VimBoard Features — Redirecting to Platform Pages</title>
+  <meta http-equiv="refresh" content="0;url=/vimboard/android/">
+  <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/android/">
   <link rel="stylesheet" href="/styles.css">
-  <style>
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin: 1.5rem 0 2.25rem;
-    }
-    @media (max-width: 560px) {
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
-    }
-    .feature-card h3 {
-      font-size: 0.96rem;
-      margin: 0 0 0.5rem;
-      color: var(--text);
-    }
-    .feature-card ul {
-      margin: 0;
-      padding-left: 1.1rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .feature-card li {
-      margin: 0.3rem 0;
-    }
-  </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <a class="brand" href="/">xphonesoftware</a>
+      <div class="brand-crumb">
+        <a class="brand-studio" href="/">xphonesoftware</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand-product" href="/vimboard/">VimBoard</a>
+      </div>
       <nav>
-        <a href="/vimboard/">VimBoard</a>
-        <a href="/vimboard/vim-for-touch/" aria-current="page">Features</a>
-        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
-        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
+        <a href="/vimboard/android/">Android</a>
+        <a href="/vimboard/ios/">iOS</a>
         <a href="/vimboard/privacy/">Privacy</a>
       </nav>
     </header>
 
     <main>
-      <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
-      <h1>VimBoard Features</h1>
+      <h1>VimBoard features now live on each platform page.</h1>
       <p class="lead">
-        Fast everyday typing out of the box, Terminal mode for code and CLI sessions, and real Vim
-        modal editing reimagined for your thumbs&mdash;no physical Escape, Shift, or Ctrl juggling.
+        Redirecting you to <a href="/vimboard/android/">VimBoard for Android</a>. Using an iPhone?
+        Jump straight to <a href="/vimboard/ios/">VimBoard for iOS</a>.
       </p>
-
-      <section class="feature-grid" aria-label="Feature highlights">
-        <div class="feature-card">
-          <h3>Everyday Typing</h3>
-          <ul>
-            <li>Tap <code>Backspace</code> right after an auto-correct to revert it</li>
-            <li>Swipe left to delete a word; swipe right to keep exact spelling</li>
-            <li>Slide on <code>Space</code> to scrub the cursor; flick up for capitals &amp; symbols</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Terminal &amp; Code</h3>
-          <ul>
-            <li>Auto-enables in native terminals and code fields</li>
-            <li>Toggle <code>&#8862;</code> &rarr; <code>Terminal</code> anywhere (including web terminals)</li>
-            <li>Disables auto-cap, double-space <code>. </code>, and suggestions with a 1-tap <code>&gt;_</code> exit pill</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Real Vim Editing</h3>
-          <ul>
-            <li>Motions, operators, counts, and text objects with auto-surfacing delimiters</li>
-            <li>Live <code>/</code> Find &amp; Replace (<code>cgn</code>, <code>.</code>) and Visual mode with live word count</li>
-            <li>Clipboard &amp; multi-slot Registers (<code>"</code>) and rich-text multi-step undo/redo</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Make It Yours</h3>
-          <ul>
-            <li>Resize keyboard height live via <code>&#8862;</code> &rarr; <code>Height</code></li>
-            <li>Toggle <code>Hint Glyph</code>, <code>?</code> Which-Key, Coach Cards, and number row</li>
-            <li>Zero internet permission &mdash; 100% offline by design</li>
-          </ul>
-        </div>
-      </section>
-
-      <div class="video-grid">
-        <figure class="demo-frame">
-          <div class="video-shell">
-            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
-              <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" type="button" aria-label="Play Learn Vim without memorizing anything video">
-              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:46</span>
-            </button>
-          </div>
-          <figcaption class="demo-caption">
-            <strong>New to Vim?</strong> Start typing right away, then learn live with Which-Key and Coach Cards.
-          </figcaption>
-        </figure>
-        <figure class="demo-frame">
-          <div class="video-shell">
-            <video controls preload="metadata" playsinline poster="/vimboard/assets/poster-touch.png">
-              <source src="/vimboard/assets/vimboard-touch-720p.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" type="button" aria-label="Play Vim reimagined for touch video">
-              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:48</span>
-            </button>
-          </div>
-          <figcaption class="demo-caption">
-            <strong>Already use Vim?</strong> See swipe-up Escape, Shift-free uppercase, and adaptive delimiter chips.
-          </figcaption>
-        </figure>
-      </div>
-
-      <h2>1. Effortless Escape</h2>
-      <p>
-        No hunting for a tiny corner <code>ESC</code> key. Switch to <code>NORMAL</code> (or cancel any
-        pending command) three ways:
-      </p>
-      <ul>
-        <li><strong>Swipe up on Space (<code>&uarr;Space</code>):</strong> A short upward flick from the spacebar.</li>
-        <li><strong><code>jk</code> chord:</strong> Enabled by default (configurable in Settings).</li>
-        <li><strong>1-tap mode pill:</strong> Tap the top-left <code>INS</code> / <code>VIS</code> / <code>REP</code> badge to enter <code>NORMAL</code> (or cancel a pending command) &mdash; and tap idle <code>NOR</code> to toggle straight back to <code>INSERT</code> (with a brief double-tap guard so <code>ESC</code>-mashing never overshoots).</li>
-      </ul>
-
-      <h2>2. Zero Shift or Ctrl Juggling</h2>
-      <ul>
-        <li><strong>Swipe up on any letter or number:</strong> Triggers uppercase commands like <code>D</code>, <code>C</code>, <code>I</code>, <code>A</code>, <code>O</code>, <code>G</code>, <code>P</code>, <code>V</code>, and <code>R</code> without tapping Shift — and flicking up (or holding) <code>1</code>&ndash;<code>0</code> types <code>!@#$%^&amp;*()</code>.</li>
-        <li><strong>Redo with <code>&uarr;u</code> (or <code>Ctrl-r</code>):</strong> Flick up on <code>u</code> to redo, or swipe up on <code>SYM</code> for one-shot <code>CTRL</code>.</li>
-        <li><strong>Spacebar cursor scrub:</strong> Slide <code>&larr; &rarr;</code> on Space in any mode to move the cursor (or adjust a <code>VISUAL</code> selection) smoothly.</li>
-      </ul>
-
-      <h2>3. Top Strip Built for Modal Editing</h2>
-      <ul>
-        <li><strong>1-tap modal symbols &amp; page scroll:</strong> In <code>NORMAL</code> and <code>VISUAL</code> modes, the top strip surfaces <code>0</code>, <code>^</code>, <code>$</code>, <code>"</code>, <code>;</code>, <code>/</code> (flick up for <code>?</code>), 1-tap double-chevron half-page buttons (<code>Pg&uarr;</code> / <code>Pg&darr;</code>), and <code>~</code> without switching to <code>SYM</code>.</li>
-        <li><strong>Auto-surfacing text-object delimiters:</strong> The moment you tap <code>di</code>, <code>ci</code>, <code>yi</code>, or <code>vi</code> (or <code>da</code>/<code>ca</code>/<code>ya</code>/<code>va</code>), the top strip automatically swaps to <code>"</code>, <code>'</code>, <code>`</code>, <code>(</code>, <code>[</code>, <code>{</code>, <code>&lt;</code>.</li>
-        <li><strong>Live selection counter:</strong> In <code>VISUAL</code> mode, the spacebar shows a live character, word, or line count as you expand your selection.</li>
-      </ul>
-
-      <h2>4. Real Rich-Text Undo &amp; Android App Compatibility</h2>
-      <p>
-        VimBoard tracks full multi-step undo and redo cleanly across Gmail, Outlook, Slack, Obsidian,
-        and web editors&mdash;without breaking rich formatting, blank lines, or emojis.
-      </p>
-
-      <h2>5. Live Command Hints &amp; Clipboard Registers</h2>
-      <ul>
-        <li><strong><code>?</code> Command Hints (Which-Key):</strong> Tap anytime (even mid-command like <code>d</code> or <code>g</code>) to see every valid next key, with invalid keys dimmed on the board.</li>
-        <li><strong><code>"</code> Clipboard &amp; Registers:</strong> Visual sheet for system clipboard (<code>"+</code>), 1-tap pinned snippets, last yank (<code>"0</code>), and delete history (<code>"1</code>&ndash;<code>"9</code>) with a <code>p After</code> / <code>P Before</code> toggle and <code>Clear</code> (keeps pins).</li>
-      </ul>
-
-      <h2>6. Everyday Typing &amp; Terminal Mode</h2>
-      <ul>
-        <li><strong>Undo auto-correct in one tap:</strong> Tap <code>Backspace</code> right after an auto-corrected word to revert it back to your exact spelling.</li>
-        <li><strong>Word swipes in <code>INSERT</code>:</strong> Swipe left anywhere to delete the previous word, or swipe right to keep your exact spelling + space.</li>
-        <li><strong><code>Terminal</code> mode for CLI &amp; code:</strong> Auto-enables in native terminals and code fields, or toggle <code>&#8862;</code> &rarr; <code>Terminal</code> anywhere (including web terminals) to disable auto-cap, double-space periods, and suggestions while surfacing <code>TAB</code> and code symbols. Tap the <code>&gt;_</code> pill on the top strip to exit.</li>
-        <li><strong>Quick Tools (<code>&#8862;</code>):</strong> Resize keyboard height live (<code>&#8862;</code> &rarr; <code>Height</code>), toggle <code>Numbers</code> or <code>Hint Glyph</code>, open <code>Registers</code> or <code>Cheatsheet</code>, or switch keyboards in two taps.</li>
-      </ul>
-
-      <div class="card">
-        <div class="card-links" style="margin-top: 0;">
-          <a href="/vimboard/cheatsheet/">View the full Command Cheatsheet &rarr;</a>
-          <a href="/vimboard/">Back to VimBoard &rarr;</a>
-        </div>
+      <div class="cta-row">
+        <a class="cta-btn" href="/vimboard/android/">VimBoard for Android &rarr;</a>
+        <a class="cta-btn-secondary" href="/vimboard/ios/">VimBoard for iOS &rarr;</a>
       </div>
     </main>
 
     <footer>
       <span>&copy; xphonesoftware</span>
-      <a href="mailto:support@xphonesoftware.com">support@xphonesoftware.com</a>
+      <span>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a href="/vimboard/privacy/">Privacy</a> &middot;
+        <a href="mailto:support@xphonesoftware.com">Support</a>
+      </span>
     </footer>
   </div>
-  <script>
-    (() => {
-      document.querySelectorAll(".video-shell").forEach((shell) => {
-        const video = shell.querySelector("video");
-        const btn = shell.querySelector(".video-play");
-        if (!video || !btn) return;
-        btn.addEventListener("click", () => {
-          shell.classList.add("is-playing");
-          const p = video.play();
-          if (p && typeof p.catch === "function") {
-            p.catch(() => shell.classList.remove("is-playing"));
-          }
-        });
-        video.addEventListener("play", () => shell.classList.add("is-playing"));
-        video.addEventListener("ended", () => shell.classList.remove("is-playing"));
-      });
-    })();
-  </script>
 </body>
 </html>
