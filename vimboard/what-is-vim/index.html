@@ -31,6 +31,20 @@
         for computers without a mouse fixes it.
       </p>
 
+      <figure class="demo-frame demo-compact" style="margin-top: 1rem; margin-bottom: 1.75rem;">
+        <div class="video-shell">
+          <video preload="metadata" playsinline poster="/vimboard/assets/poster-explainer.png">
+            <source src="/vimboard/assets/vimboard-explainer-720p.mp4" type="video/mp4">
+          </video>
+          <button class="video-play" type="button" aria-label="Play What is VimBoard explainer video">
+            <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch the 1:47 explainer</span>
+          </button>
+        </div>
+        <figcaption class="demo-caption">
+          How touchscreen keyboards inherited a typewriter layout&mdash;and how shifting between Type (<code>INS</code>) and Edit (<code>NOR</code>) fixes mobile editing (1:47; recorded on Android, core Type &amp; Edit modes work on iOS too).
+        </figcaption>
+      </figure>
+
       <h2>Why touchscreens got stuck with bad editing</h2>
       <p>
         Phones and tablets took a nineteenth-century typewriter layout, shrank it onto glass, threw
@@ -116,9 +130,22 @@
         </div>
         <p>
           VimBoard starts in regular typing mode, dims unused keys mid-command, and includes live
-          <code>?</code> hints, a 30-second Quickstart, and quiet Coach tips so you never have to
+          <code>?</code> hints, a 30-second Quickstart, and gentle Coach tips so you never have to
           memorize a manual.
         </p>
+        <figure class="demo-frame demo-compact" style="margin-top: 1rem; margin-bottom: 1.25rem;">
+          <div class="video-shell">
+            <video preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
+              <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
+            </video>
+            <button class="video-play" type="button" aria-label="Play Learn as you type video">
+              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch how keys light up &middot; 0:45</span>
+            </button>
+          </div>
+          <figcaption class="demo-caption">
+            Start typing normally, then learn one move at a time with dimmed keys, live <code>?</code> hints, and optional gentle Coach tips (0:45).
+          </figcaption>
+        </figure>
         <div class="card-links">
           <a href="/vimboard/?os=android">VimBoard for Android &rarr;</a>
           <a href="/vimboard/?os=ios">VimBoard for iOS &rarr;</a>
@@ -136,5 +163,31 @@
       </span>
     </footer>
   </div>
+
+  <script>
+    (() => {
+      document.querySelectorAll(".video-shell").forEach((shell) => {
+        const video = shell.querySelector("video");
+        const btn = shell.querySelector(".video-play");
+        if (!video || !btn) return;
+        btn.addEventListener("click", () => {
+          video.controls = true;
+          shell.classList.add("is-playing");
+          const p = video.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              video.controls = false;
+              shell.classList.remove("is-playing");
+            });
+          }
+        });
+        video.addEventListener("play", () => {
+          video.controls = true;
+          shell.classList.add("is-playing");
+        });
+        video.addEventListener("ended", () => shell.classList.remove("is-playing"));
+      });
+    })();
+  </script>
 </body>
 </html>
