@@ -3,20 +3,259 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VimBoard — Redirecting</title>
-  <meta http-equiv="refresh" content="0;url=/vimboard/">
-  <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/">
+  <title>VimBoard for Vim &amp; Neovim Users — Real Modal Grammar on Touch</title>
+  <meta name="description" content="Real composable Vim grammar mapped cleanly to touch for Android and iOS: ↑Space/jk escape, single-thumb flick-up Shift, text objects with auto-surfacing delimiters, / + cgn search, registers, and zero internet permission.">
+  <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/vim-for-touch/">
+  <meta property="og:title" content="VimBoard for Vim &amp; Neovim Users — Real Modal Grammar on Touch">
+  <meta property="og:description" content="Not a macro bar—real operators, counts, text objects, dot repeat, registers, and touch-native Esc/Shift/Ctrl across every Android and iOS app. 100% offline, one-time license.">
+  <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-retro-1024x500.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css?v=20261228">
-  <script>window.location.replace("/vimboard/");</script>
 </head>
 <body>
   <div class="container">
+    <header>
+      <div class="brand-crumb">
+        <a class="brand-studio" href="/">xphonesoftware</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand-product" href="/vimboard/">VimBoard</a>
+      </div>
+      <nav>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
+        <a href="/vimboard/vim-for-touch/" aria-current="page">For Vim Users</a>
+        <a id="nav-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a>
+        <a href="/vimboard/privacy/">Privacy</a>
+      </nav>
+    </header>
+
     <main>
-      <h1>Redirecting to VimBoard&hellip;</h1>
-      <p class="lead">
-        Open <a href="/vimboard/">VimBoard</a> to explore Android and iOS features.
-      </p>
+      <p class="meta"><a id="back-link" href="/vimboard/">&larr; Back to VimBoard</a></p>
+
+      <section>
+        <span class="beat-kicker">For Vim &amp; Neovim Users</span>
+        <h1 class="hub-title">Real Vim grammar, mapped cleanly to touch.</h1>
+        <p class="hub-lead">
+          Not a watered-down macro bar or a sandboxed scratchpad&mdash;a system keyboard with real
+          operators, counts, text objects, registers, and dot repeat inside Gmail, Slack, Obsidian,
+          Termux, GitHub, and AI chats.
+        </p>
+
+        <div class="cta-row">
+          <div class="os-switch" role="tablist" aria-label="Choose platform">
+            <button class="os-tab is-active" type="button" role="tab" aria-selected="true" data-os="android">Android</button>
+            <button class="os-tab" type="button" role="tab" aria-selected="false" data-os="ios">iOS</button>
+          </div>
+          <a class="cta-btn" data-platform="android" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
+          <a class="cta-btn" data-platform="ios" hidden style="display:none" href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
+        </div>
+        <p class="cta-meta" data-platform="android">Zero <code>INTERNET</code> permission (stripped at build time) &middot; 14 active days free &middot; One-time purchase</p>
+        <p class="cta-meta" data-platform="ios" hidden style="display:none">Zero networking code &middot; Works even with Allow Full Access off &middot; 14 active days free &middot; One-time purchase</p>
+      </section>
+
+      <section class="beat-section" data-platform="android" aria-labelledby="touch-video-heading">
+        <span class="beat-kicker">No Physical Esc, Shift, or Ctrl</span>
+        <h2 id="touch-video-heading">How desktop Vim chords translate to one thumb</h2>
+        <figure class="demo-frame demo-compact" style="margin-top: 0.75rem;">
+          <div class="video-shell">
+            <video preload="metadata" playsinline poster="/vimboard/assets/poster-touch.png">
+              <source src="/vimboard/assets/vimboard-touch-720p.mp4" type="video/mp4">
+            </video>
+            <button class="video-play" type="button" aria-label="Play Vim reimagined for touch video">
+              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch &middot; 0:48</span>
+            </button>
+          </div>
+          <figcaption class="demo-caption">
+            How VimBoard replaces physical <code>Esc</code>, <code>Shift</code>, and <code>Ctrl</code> chords with thumb gestures and auto-surfacing quote &amp; bracket chips (0:48, recorded on Android).
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="beat-section" aria-labelledby="mapping-heading">
+        <span class="beat-kicker">Desktop &rarr; Touch Mapping</span>
+        <h2 id="mapping-heading">Your muscle memory, without glass chording</h2>
+
+        <div class="table-wrap" data-platform="android">
+          <table class="vim-map">
+            <thead>
+              <tr><th>Desktop Vim</th><th>VimBoard on Android</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Esc</code> / <code>Ctrl-[</code></td>
+                <td>Flick <code>&uarr;Space</code>, optional <code>jk</code>, <code>Ctrl-[</code>, or 1-tap corner button</td>
+              </tr>
+              <tr>
+                <td>Operators &amp; text objects</td>
+                <td><code>dw</code>, <code>cw</code>, <code>ciw</code>, <code>2dd</code>, <code>yap</code>, <code>f/t</code> &mdash; quote &amp; bracket chips auto-surface after <code>di</code>/<code>ci</code>/<code>yi</code></td>
+              </tr>
+              <tr>
+                <td><code>Shift</code> chords (<code>D</code>, <code>C</code>, <code>V</code>)</td>
+                <td>Single-thumb flick <code>&uarr;</code> on any key (zero Shift chording)</td>
+              </tr>
+              <tr>
+                <td>Undo / Redo &amp; Repeat</td>
+                <td><code>u</code> undo, flick <code>&uarr;</code> on <code>u</code> (<code>U</code>) or <code>Ctrl-r</code> redo, and <code>.</code> dot repeat</td>
+              </tr>
+              <tr>
+                <td>Modes, Search &amp; Registers</td>
+                <td><code>NORMAL</code>, <code>VISUAL</code> (<code>v</code>/<code>V</code>), <code>REPLACE</code> (<code>R</code>), live <code>/</code> &amp; <code>?</code> with <code>cgn</code>/<code>dgn</code>, and <code>"</code> registers (<code>"+</code>, <code>"0</code>, <code>"1</code>&ndash;<code>"9</code>, 10 pins)</td>
+              </tr>
+              <tr>
+                <td>Motions &amp; Navigation</td>
+                <td><code>h/j/k/l</code>, <code>w/b/e</code>, <code>W/B/E</code>, <code>0/^/$</code>, <code>f/F/t/T</code> + <code>;/,</code>, <code>{/}</code>, <code>Pg&uarr;/Pg&darr;</code>, <code>gg/G</code></td>
+              </tr>
+              <tr>
+                <td>Symbols &amp; SSH / Terminal</td>
+                <td>Flick <code>&uarr;</code> on <code>1&ndash;0</code> for <code>!@#$%^&amp;*()</code> + auto-activating Terminal mode (<code>TAB</code>, <code>|</code>, <code>~</code>, <code>`</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap" data-platform="ios" hidden style="display:none">
+          <table class="vim-map">
+            <thead>
+              <tr><th>Desktop Vim</th><th>VimBoard on iOS</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Esc</code></td>
+                <td>Flick <code>&uarr;Space</code>, optional <code>jk</code>, or 1-tap corner button</td>
+              </tr>
+              <tr>
+                <td>Operators &amp; text objects</td>
+                <td><code>dw</code>, <code>cw</code>, <code>ciw</code>, <code>2dd</code>, <code>yap</code>, <code>f/t</code> &mdash; quote &amp; bracket chips auto-surface after <code>di</code>/<code>ci</code>/<code>yi</code></td>
+              </tr>
+              <tr>
+                <td><code>Shift</code> chords (<code>D</code>, <code>C</code>, <code>A</code>)</td>
+                <td>Single-thumb flick <code>&uarr;</code> on any key (zero Shift chording)</td>
+              </tr>
+              <tr>
+                <td>Undo / Redo &amp; Repeat</td>
+                <td><code>u</code> undo, flick <code>&uarr;</code> on <code>u</code> (<code>U</code>) redo, and <code>.</code> dot repeat</td>
+              </tr>
+              <tr>
+                <td>Modes &amp; Registers</td>
+                <td><code>NORMAL</code>, <code>REPLACE</code> (<code>R</code>), and <code>"</code> registers (<code>"+</code>, <code>"0</code>, last 9 deletes <code>"1</code>&ndash;<code>"9</code> &amp; up to 10 pins)</td>
+              </tr>
+              <tr>
+                <td>Symbols &amp; Terminal</td>
+                <td>Flick <code>&uarr;</code> on <code>1&ndash;0</code> for <code>!@#$%^&amp;*()</code> + manual Terminal mode toggle (<code>TAB</code>, <code>|</code>, <code>~</code>, <code>`</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="ios-sandbox-note" data-platform="ios" hidden style="display:none">
+          <em>Honest iOS sandbox note:</em> <code>VISUAL</code> selection and full-document <code>/</code> search are Android-only because Apple&rsquo;s <code>UITextDocumentProxy</code> restricts third-party keyboards to text around the cursor and does not expose programmatic range selection. Everything else&mdash;operators, counts, text objects, dot repeat, undo/redo, registers, Replace mode, and Terminal mode&mdash;runs on the same shared Vim engine.
+        </p>
+
+        <p class="ios-sandbox-note" data-platform="android">
+          <em>Architecture note:</em> VimBoard strips <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> at manifest merge time (verifiable in Android App Info &rarr; Permissions) and uses atomic <code>getSurroundingText()</code> on Android 12+ for reliable editing across EditText, Jetpack Compose, and Chromium WebViews (CodeMirror, ProseMirror, Gmail, Slack, AI chats).
+        </p>
+      </section>
+
+      <section class="pricing-card" aria-labelledby="dev-cta-heading">
+        <span class="beat-kicker">Offline &middot; Pay Once</span>
+        <h2 id="dev-cta-heading" data-platform="android">Can&rsquo;t phone home. Never rented.</h2>
+        <h2 data-platform="ios" hidden style="display:none">Zero network code. Never rented.</h2>
+        <p style="margin-top: 0; color: var(--muted);">
+          Standard typing stays free forever. Try all modal editing, undo/redo, registers, and
+          Terminal mode free for <strong>14 active days</strong> (only days you use them count),
+          then unlock forever with a single one-time purchase.
+        </p>
+        <div class="vim-actions" data-platform="android">
+          <a class="cta-btn" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
+          <a href="/vimboard/android/cheatsheet/"><strong>View full Android Cheatsheet &rarr;</strong></a>
+        </div>
+        <div class="vim-actions" data-platform="ios" hidden style="display:none">
+          <a class="cta-btn" href="https://apps.apple.com/app/vimboard/id6847839320" target="_blank" rel="noopener">Get VimBoard on the App Store &rarr;</a>
+          <a href="/vimboard/ios/cheatsheet/"><strong>View full iOS Cheatsheet &rarr;</strong></a>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <span>&copy; xphonesoftware</span>
+      <span>
+        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a href="/vimboard/vim-for-touch/">For Vim Users</a> &middot;
+        <a id="footer-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a> &middot;
+        <a href="/vimboard/privacy/">Privacy</a> &middot;
+        <a href="mailto:support@xphonesoftware.com">Support</a>
+      </span>
+    </footer>
   </div>
+
+  <script>
+    (() => {
+      let currentOs = "android";
+      const tabs = document.querySelectorAll(".os-tab");
+      const platformEls = document.querySelectorAll("[data-platform]");
+      const navCheat = document.getElementById("nav-cheatsheet");
+      const footerCheat = document.getElementById("footer-cheatsheet");
+      const backLink = document.getElementById("back-link");
+
+      function setOs(os, updateUrl) {
+        currentOs = os === "ios" ? "ios" : "android";
+        tabs.forEach((tab) => {
+          const active = tab.dataset.os === currentOs;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        platformEls.forEach((el) => {
+          const isMatch = el.dataset.platform === currentOs;
+          el.hidden = !isMatch;
+          el.style.display = isMatch ? "" : "none";
+        });
+        const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
+        if (navCheat) navCheat.href = cheatHref;
+        if (footerCheat) footerCheat.href = cheatHref;
+        if (backLink) backLink.href = `/vimboard/?os=${currentOs}`;
+        if (updateUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("os", currentOs);
+          window.history.replaceState(null, "", url.toString());
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const paramOs = (params.get("os") || "").toLowerCase();
+      if (paramOs === "ios" || paramOs === "android") {
+        setOs(paramOs, false);
+      } else {
+        const ua = navigator.userAgent || "";
+        const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        setOs(isIos ? "ios" : "android", false);
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => setOs(tab.dataset.os, true));
+      });
+
+      document.querySelectorAll(".video-shell").forEach((shell) => {
+        const video = shell.querySelector("video");
+        const btn = shell.querySelector(".video-play");
+        if (!video || !btn) return;
+        btn.addEventListener("click", () => {
+          video.controls = true;
+          shell.classList.add("is-playing");
+          const p = video.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              video.controls = false;
+              shell.classList.remove("is-playing");
+            });
+          }
+        });
+        video.addEventListener("play", () => {
+          video.controls = true;
+          shell.classList.add("is-playing");
+        });
+        video.addEventListener("ended", () => shell.classList.remove("is-playing"));
+      });
+    })();
+  </script>
 </body>
 </html>
