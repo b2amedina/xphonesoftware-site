@@ -1583,7 +1583,8 @@ dialog.lightbox::backdrop {
   gap: 0.65rem;
 }
 
-.lb-wrap img {
+.lb-wrap img,
+.lb-wrap video {
   max-width: 100%;
   max-height: 78vh;
   max-height: 78dvh;
@@ -1592,6 +1593,145 @@ dialog.lightbox::backdrop {
   border-radius: 14px;
   border: 1px solid var(--border);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  background: #07090c;
+}
+
+.inline-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.inline-demo-btn:hover,
+.inline-demo-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  outline: none;
+}
+
+/* Short Deep Dives Shelf */
+.deep-dive-feature {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.15rem;
+  margin: 0.75rem 0 0;
+}
+
+.deep-dive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+}
+
+.deep-dive-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+  background: #07090c;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.deep-dive-thumb:hover,
+.deep-dive-thumb:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.deep-dive-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.deep-dive-play-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(14, 17, 22, 0.88);
+  border: 1.5px solid var(--accent);
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s ease;
+}
+
+.deep-dive-thumb:hover .deep-dive-play-badge {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.deep-dive-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.deep-dive-body .beat-kicker {
+  margin-bottom: 0.4rem;
+}
+
+.deep-dive-body h3 {
+  font-size: clamp(1.1rem, 2.2vw, 1.28rem);
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.deep-dive-body p {
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.deep-dive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.vlb-yt-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.vlb-yt-link:hover {
+  text-decoration: underline;
 }
 
 .lb-bar {
@@ -1744,6 +1884,17 @@ footer a:hover {
   .overview-tour {
     padding: 1rem;
     gap: 1.15rem;
+  }
+
+  .deep-dive-feature {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .deep-dive-feature .deep-dive-thumb {
+    max-width: 210px;
+    margin: 0 auto;
   }
 
   .overview-tour .demo-frame {

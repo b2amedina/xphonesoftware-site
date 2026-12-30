@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-hub-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css?v=20261230">
+  <link rel="stylesheet" href="/styles.css?v=20261230c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -215,6 +215,7 @@
               replies gets old fast. VimBoard keeps your <strong>latest copy, last 9 deletions, and
               up to 10 pinned clips</strong> right on your device&mdash;never expiring and 100% offline.
             </p>
+            <button class="inline-demo-btn" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
           </div>
           <div class="pain-item">
             <h3>Scrolling a long draft with no Find &amp; Replace</h3>
@@ -250,6 +251,7 @@
               keeps your <strong>latest copy, last 9 deletions, and up to 10 pinned clips</strong>
               (meeting links, email, standard replies) right on your device.
             </p>
+            <button class="inline-demo-btn" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
           </div>
           <div class="pain-item">
             <h3>Doing the <code>123</code> &harr; <code>ABC</code> ping-pong dance</h3>
@@ -406,6 +408,35 @@
         </div>
       </section>
 
+      <!-- Short Deep Dives (Focused Feature Demos in Shared Lightbox) -->
+      <section class="beat-section" id="deep-dives" aria-labelledby="deep-dives-heading">
+        <span class="beat-kicker">Short Deep Dives</span>
+        <h2 id="deep-dives-heading">See key features up close</h2>
+        <p class="section-intro">
+          Short, focused walkthroughs showing how individual VimBoard tools work in everyday chats and drafts.
+        </p>
+
+        <div class="deep-dive-feature">
+          <button class="deep-dive-thumb" type="button" data-open-video="saved-deletes" aria-label="Play Saved Deletes and Pinned Clips video">
+            <img src="/vimboard/assets/poster-saved-deletes.png" alt="VimBoard Saved Deletes and Pinned Clips Registers sheet" loading="lazy">
+            <span class="deep-dive-play-badge"><span class="video-play-tri" aria-hidden="true"></span>1:28</span>
+          </button>
+          <div class="deep-dive-body">
+            <span class="beat-kicker">1:28 &middot; Android &amp; iOS</span>
+            <h3>Saved Deletes &amp; Pinned Clips</h3>
+            <p>
+              Standard phone clipboards only hold one item&mdash;and never what you deleted.
+              Watch VimBoard automatically save your last 9 deletes and changes without touching
+              what you copied, plus pin up to 10 go-to links or replies offline.
+            </p>
+            <div class="deep-dive-actions">
+              <button class="cta-btn-secondary" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
+              <a class="overview-note" href="https://www.youtube.com/shorts/tObwRQ07ICU" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Beat 4: Built for Your Device -->
       <section class="beat-section" data-platform="android" aria-labelledby="android-screens-heading">
         <span class="beat-kicker">Designed for Android</span>
@@ -476,6 +507,19 @@
           <button type="button" id="lb-prev" aria-label="Previous screenshot">&larr;</button>
           <button type="button" id="lb-next" aria-label="Next screenshot">&rarr;</button>
           <button type="button" id="lb-close" aria-label="Close viewer">&times;</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox video-lightbox" id="video-lightbox" aria-label="Feature demo video player">
+    <div class="lb-wrap">
+      <video id="vlb-video" controls playsinline preload="none"></video>
+      <div class="lb-bar">
+        <span id="vlb-caption"></span>
+        <div class="lb-controls">
+          <a id="vlb-youtube" class="vlb-yt-link" href="https://www.youtube.com/shorts/tObwRQ07ICU" target="_blank" rel="noopener">YouTube &rarr;</a>
+          <button type="button" id="vlb-close" aria-label="Close video player">&times;</button>
         </div>
       </div>
     </div>
@@ -708,6 +752,56 @@
           ch.btn.addEventListener("click", () => jumpTo(ch.time));
         });
       });
+
+      const deepDiveVideos = {
+        "saved-deletes": {
+          src: "/vimboard/assets/vimboard-saved-deletes-720p.mp4",
+          poster: "/vimboard/assets/poster-saved-deletes.png",
+          title: "Saved Deletes & Pinned Clips · 1:28",
+          youtube: "https://www.youtube.com/shorts/tObwRQ07ICU"
+        }
+      };
+
+      const vDlg = document.getElementById("video-lightbox");
+      const vVideo = document.getElementById("vlb-video");
+      const vCap = document.getElementById("vlb-caption");
+      const vYt = document.getElementById("vlb-youtube");
+      const vClose = document.getElementById("vlb-close");
+
+      function stopVideoModal() {
+        if (!vVideo) return;
+        vVideo.pause();
+        vVideo.removeAttribute("src");
+        vVideo.load();
+      }
+
+      function openVideoModal(id) {
+        const item = deepDiveVideos[id];
+        if (!item || !vDlg || !vVideo) return;
+        // Pause main guided tour if playing
+        document.querySelectorAll("#guided-tour video").forEach((v) => v.pause());
+        vVideo.poster = item.poster;
+        vVideo.src = item.src;
+        if (vCap) vCap.textContent = item.title;
+        if (vYt) vYt.href = item.youtube;
+        vDlg.showModal();
+        const p = vVideo.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+
+      if (vDlg && vClose) {
+        document.querySelectorAll("[data-open-video]").forEach((btn) => {
+          btn.addEventListener("click", () => openVideoModal(btn.dataset.openVideo));
+        });
+        vClose.addEventListener("click", () => vDlg.close());
+        vDlg.addEventListener("click", (e) => { if (e.target === vDlg) vDlg.close(); });
+        vDlg.addEventListener("close", stopVideoModal);
+      }
+
+      const initialVideo = (params.get("video") || "").toLowerCase();
+      if (initialVideo && deepDiveVideos[initialVideo]) {
+        openVideoModal(initialVideo);
+      }
     })();
   </script>
 </body>
