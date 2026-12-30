@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-retro-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css?v=20261228">
+  <link rel="stylesheet" href="/styles.css?v=20261230">
 </head>
 <body>
   <div class="container">
@@ -22,7 +22,7 @@
         <a class="brand-product" href="/vimboard/">VimBoard</a>
       </div>
       <nav>
-        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
+        <a id="nav-what-is-vim" href="/vimboard/what-is-vim/?os=android">What Is Vim?</a>
         <a href="/vimboard/vim-for-touch/" aria-current="page">For Vim Users</a>
         <a id="nav-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a>
         <a href="/vimboard/privacy/">Privacy</a>
@@ -35,10 +35,15 @@
       <section>
         <span class="beat-kicker">For Vim &amp; Neovim Users</span>
         <h1 class="hub-title">Real Vim grammar, mapped cleanly to touch.</h1>
-        <p class="hub-lead">
+        <p class="hub-lead" data-platform="android">
           Not a watered-down macro bar or a sandboxed scratchpad&mdash;a system keyboard with real
           operators, counts, text objects, registers, and dot repeat inside Gmail, Slack, Obsidian,
           Termux, GitHub, and AI chats.
+        </p>
+        <p class="hub-lead" data-platform="ios" hidden style="display:none">
+          Not a watered-down macro bar or a sandboxed scratchpad&mdash;a system keyboard with real
+          operators, counts, text objects, registers, and dot repeat inside Mail, Messages,
+          Obsidian, Termius, Blink, GitHub, and AI chats.
         </p>
 
         <div class="cta-row">
@@ -133,11 +138,15 @@
               </tr>
               <tr>
                 <td>Undo / Redo &amp; Repeat</td>
-                <td><code>u</code> undo, flick <code>&uarr;</code> on <code>u</code> (<code>U</code>) redo, and <code>.</code> dot repeat</td>
+                <td><code>u</code> undo, flick <code>&uarr;</code> on <code>u</code> (<code>U</code>) redo (active-line &amp; modal-edit stack), and <code>.</code> dot repeat</td>
               </tr>
               <tr>
                 <td>Modes &amp; Registers</td>
                 <td><code>NORMAL</code>, <code>REPLACE</code> (<code>R</code>), and <code>"</code> registers (<code>"+</code>, <code>"0</code>, last 9 deletes <code>"1</code>&ndash;<code>"9</code> &amp; up to 10 pins)</td>
+              </tr>
+              <tr>
+                <td>Motions &amp; Navigation</td>
+                <td><code>h/j/k/l</code>, <code>w/b/e/ge</code>, <code>W/B/E/gE</code>, <code>0/^/$/g_</code>, <code>f/F/t/T</code> + <code>;/,</code></td>
               </tr>
               <tr>
                 <td>Symbols &amp; Terminal</td>
@@ -178,7 +187,7 @@
     <footer>
       <span>&copy; xphonesoftware</span>
       <span>
-        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a id="footer-what-is-vim" href="/vimboard/what-is-vim/?os=android">What Is Vim?</a> &middot;
         <a href="/vimboard/vim-for-touch/">For Vim Users</a> &middot;
         <a id="footer-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a> &middot;
         <a href="/vimboard/privacy/">Privacy</a> &middot;
@@ -194,6 +203,8 @@
       const platformEls = document.querySelectorAll("[data-platform]");
       const navCheat = document.getElementById("nav-cheatsheet");
       const footerCheat = document.getElementById("footer-cheatsheet");
+      const navWhatIsVim = document.getElementById("nav-what-is-vim");
+      const footerWhatIsVim = document.getElementById("footer-what-is-vim");
       const backLink = document.getElementById("back-link");
 
       function setOs(os, updateUrl) {
@@ -209,8 +220,11 @@
           el.style.display = isMatch ? "" : "none";
         });
         const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
+        const whatIsVimHref = `/vimboard/what-is-vim/?os=${currentOs}`;
         if (navCheat) navCheat.href = cheatHref;
         if (footerCheat) footerCheat.href = cheatHref;
+        if (navWhatIsVim) navWhatIsVim.href = whatIsVimHref;
+        if (footerWhatIsVim) footerWhatIsVim.href = whatIsVimHref;
         if (backLink) backLink.href = `/vimboard/?os=${currentOs}`;
         if (updateUrl && window.history && window.history.replaceState) {
           const url = new URL(window.location.href);

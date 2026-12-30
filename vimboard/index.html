@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VimBoard — Give Your Keyboard Superpowers.</title>
-  <meta name="description" content="Give your keyboard superpowers. A better everyday keyboard for Android and iOS—with 1-tap Undo &amp; Redo, saved deletions &amp; pinned favorites, optional number row, and dedicated editing modes inspired by Vim.">
+  <meta name="description" content="Give your keyboard superpowers. A better everyday keyboard for Android and iOS—with 1-tap Undo &amp; Redo, saved deletions &amp; pinned clips, optional number row, and a dedicated Editing mode inspired by Vim.">
   <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/">
   <meta property="og:title" content="VimBoard — Give Your Keyboard Superpowers.">
-  <meta property="og:description" content="Half of writing on a touchscreen is fixing mistakes. VimBoard upgrades everyday typing with 1-tap Undo &amp; Redo, saved deletions &amp; pinned favorites, and dedicated editing modes inspired by Vim.">
+  <meta property="og:description" content="Fixing one word on a phone shouldn't mean fighting a tiny cursor or holding Backspace through a good sentence. VimBoard upgrades everyday typing with 1-tap Undo &amp; Redo, saved deletions &amp; pinned clips, and a dedicated Editing mode inspired by Vim.">
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-hub-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css?v=20261228">
+  <link rel="stylesheet" href="/styles.css?v=20261230">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,8 +36,8 @@
         <a class="brand-product" href="/vimboard/" aria-current="page">VimBoard</a>
       </div>
       <nav>
-        <a href="/vimboard/what-is-vim/">What Is Vim?</a>
-        <a id="nav-vim-touch" href="/vimboard/vim-for-touch/">For Vim Users</a>
+        <a id="nav-what-is-vim" href="/vimboard/what-is-vim/?os=android">What Is Vim?</a>
+        <a id="nav-vim-touch" href="/vimboard/vim-for-touch/?os=android">For Vim Users</a>
         <a id="nav-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a>
         <a href="/vimboard/privacy/">Privacy</a>
       </nav>
@@ -53,17 +53,16 @@
         </div>
         <h1 class="hub-title">Give your keyboard superpowers.</h1>
         <p class="hub-lead" data-platform="android">
-          Half of writing on a touchscreen is fixing mistakes&mdash;yet your built-in keyboard
-          wasn&rsquo;t built for editing. VimBoard gives you <strong>1-tap Undo &amp; Redo</strong>,
-          <strong>Find &amp; Replace anywhere</strong>, and <strong>saved deletions &amp; pinned favorites</strong>,
-          plus dedicated editing modes that make fixing text effortless.
+          Fixing one word on a phone shouldn&rsquo;t mean fighting a tiny cursor or holding Backspace
+          through a good sentence. VimBoard gives you <strong>1-tap Undo &amp; Redo</strong>,
+          <strong>Find &amp; Replace anywhere</strong>, and <strong>saved deletions &amp; pinned clips</strong>,
+          plus a dedicated Editing mode inspired by Vim.
         </p>
         <p class="hub-lead" data-platform="ios" hidden style="display:none">
-          Half of writing on a touchscreen is fixing mistakes&mdash;yet Apple&rsquo;s keyboard
-          wasn&rsquo;t built for editing. VimBoard gives you <strong>1-tap Undo &amp; Redo</strong>,
+          Fixing one word on an iPhone shouldn&rsquo;t mean fighting a tiny cursor or holding Backspace
+          through a good sentence. VimBoard gives you <strong>1-tap Undo &amp; Redo</strong>,
           an <strong>optional <code>1&ndash;0</code> number row</strong>, and
-          <strong>saved deletions &amp; pinned favorites</strong>, plus dedicated editing modes that make fixing text
-          effortless.
+          <strong>saved deletions &amp; pinned clips</strong>, plus a dedicated Editing mode inspired by Vim.
         </p>
 
         <div class="cta-row">
@@ -83,6 +82,52 @@
       <section class="visual-proof" aria-label="See VimBoard in action">
         <div class="shot-header">
           <h2>See it inside real apps</h2>
+        </div>
+
+        <div class="overview-tour" id="guided-tour" data-overview-tour>
+          <figure class="demo-frame demo-frame-portrait">
+            <div class="video-shell">
+              <video preload="metadata" playsinline poster="/vimboard/assets/poster-overview.png">
+                <source src="/vimboard/assets/vimboard-overview-720p.mp4" type="video/mp4">
+              </video>
+              <button class="video-play" type="button" aria-label="Play VimBoard guided tour video">
+                <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch guided tour &middot; 3:53</span>
+              </button>
+            </div>
+          </figure>
+
+          <div class="overview-info">
+            <span class="beat-kicker">Guided Tour &middot; 3:53 &middot; Android &amp; iOS</span>
+            <h3>Your phone keyboard, upgraded</h3>
+            <p class="overview-lead">
+              Start with four everyday typing upgrades, see how Editing mode works like shifting
+              gears, then watch live 2-tap edits, saved deletions, and built-in hints.
+            </p>
+            <p class="chapter-label">Jump to a chapter</p>
+            <div class="chapter-list">
+              <button class="chapter-btn is-active" type="button" data-seek="0">
+                <span class="chapter-time">0:00</span>
+                <span class="chapter-title">Why touchscreen editing hurts</span>
+              </button>
+              <button class="chapter-btn" type="button" data-seek="23.98">
+                <span class="chapter-time">0:24</span>
+                <span class="chapter-title">4 everyday typing upgrades</span>
+              </button>
+              <button class="chapter-btn" type="button" data-seek="62.63">
+                <span class="chapter-time">1:03</span>
+                <span class="chapter-title">How Editing mode works</span>
+              </button>
+              <button class="chapter-btn" type="button" data-seek="135.44">
+                <span class="chapter-time">2:15</span>
+                <span class="chapter-title">Live edits &amp; saved deletions</span>
+              </button>
+              <button class="chapter-btn" type="button" data-seek="183.31">
+                <span class="chapter-time">3:03</span>
+                <span class="chapter-title">Zero memorization &amp; Coach</span>
+              </button>
+            </div>
+            <p class="overview-note">Plays here with zero trackers &middot; <a href="https://youtu.be/VbxlUj4oTrc" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
+          </div>
         </div>
 
         <div class="carousel-wrap">
@@ -164,11 +209,11 @@
             </p>
           </div>
           <div class="pain-item">
-            <h3>Retyping the same address or losing text you just deleted</h3>
+            <h3>Losing text you just deleted or retyping saved links</h3>
             <p>
-              Built-in keyboards never save deleted lines, and retyping your address or standard
+              Built-in keyboards never save deleted lines, and retyping meeting links or standard
               replies gets old fast. VimBoard keeps your <strong>latest copy, last 9 deletions, and
-              up to 10 pinned favorites</strong> right on your device&mdash;never expiring and 100% offline.
+              up to 10 pinned clips</strong> right on your device&mdash;never expiring and 100% offline.
             </p>
           </div>
           <div class="pain-item">
@@ -199,11 +244,11 @@
             </p>
           </div>
           <div class="pain-item">
-            <h3>Retyping the same address or losing text you just deleted</h3>
+            <h3>Losing text you just deleted or retyping saved links</h3>
             <p>
               Apple&rsquo;s clipboard only holds one item and never saves deleted text. VimBoard
-              keeps your <strong>latest copy, last 9 deletions, and up to 10 pinned favorites</strong>
-              (addresses, email, replies) right on your device.
+              keeps your <strong>latest copy, last 9 deletions, and up to 10 pinned clips</strong>
+              (meeting links, email, standard replies) right on your device.
             </p>
           </div>
           <div class="pain-item">
@@ -230,8 +275,8 @@
         <div class="mode-block">
           <div class="mode-block-head">
             <span class="mode-pill mode-pill-ins">INS</span>
-            <h3>Type &mdash; Everything you expect, plus smart upgrades</h3>
-            <span class="mode-block-sub">Starts here every time (Insert mode)</span>
+            <h3>Typing mode &mdash; Everything you expect, plus smart upgrades</h3>
+            <span class="mode-block-sub">Starts here every time (INS &mdash; Vim&rsquo;s name for Typing mode)</span>
           </div>
           <p class="section-intro" style="margin-top: 0;">
             Install it and type normally on day one&mdash;with private, built-in autocorrect and
@@ -252,8 +297,8 @@
         <div class="mode-block">
           <div class="mode-block-head">
             <span class="mode-pill mode-pill-nor">NOR</span>
-            <h3>Edit &mdash; One tap when you spot a mistake</h3>
-            <span class="mode-block-sub">Shown as NOR (&ldquo;Normal&rdquo; &mdash; Vim&rsquo;s classic name for Edit)</span>
+            <h3>Editing mode &mdash; One tap when you spot a mistake</h3>
+            <span class="mode-block-sub">Shown as NOR &mdash; Vim&rsquo;s classic name for Editing mode</span>
           </div>
           <p class="section-intro" style="margin-top: 0;">
             Tap the blue <code>INS</code> button in the top-left corner of the keyboard (or flick
@@ -263,46 +308,47 @@
           </p>
           <p class="mode-note" style="margin-top: -0.35rem;">
             <strong>Zero memorization required:</strong> Unused keys fade out automatically as you
-            tap so only helpful next keys stay lit, and tapping <code>?</code> shows what every key
-            does in plain English right above your keyboard.
+            tap, live action hints (<code>del</code>, <code>w&rarr;</code>, <code>line</code>) pop
+            right above your key, and tapping <code>?</code> shows what every key does in plain
+            English.
           </p>
 
           <div class="ba-grid">
             <div class="ba-item">
               <div class="ba-head">
-                <h4>Wipe the rest of a line</h4>
-                <p class="ba-sub">One flick instead of holding Backspace</p>
+                <h4>Delete a word or whole line in 2 taps</h4>
+                <p class="ba-sub">Clean cut &mdash; and automatically saved if you change your mind</p>
               </div>
               <p class="ba-line">
-                <span class="ba-line-label">Before</span>See you at 7pm <span class="ba-cursor" aria-hidden="true"></span><span class="ba-del">unless the patio table is still booked out</span>
+                <span class="ba-line-label">Before</span><span class="ba-cursor" aria-hidden="true"></span><span class="ba-del">Actually</span> let me double check parking first.
               </p>
               <p class="ba-action">
-                <strong>In Edit mode:</strong> Flick up on <code>d</code> (uppercase <strong><code>D</code></strong> = <em>delete to end of line</em>)
+                <strong>In Editing mode:</strong> Tap <strong><code>d</code></strong> then <strong><code>w</code></strong> (<em>delete word</em>) &mdash; or double-tap <strong><code>d</code> <code>d</code></strong> to cut the whole line into your saved deletions
               </p>
               <p class="ba-line ba-line-after">
-                <span class="ba-line-label">After</span>See you at 7pm
+                <span class="ba-line-label">After</span>let me double check parking first.
               </p>
             </div>
 
             <div class="ba-item">
               <div class="ba-head">
-                <h4>Swap a wrong word</h4>
-                <p class="ba-sub">Clean replacement &mdash; no dragging tiny cursor pins</p>
+                <h4>Jump straight to a word &amp; swap it</h4>
+                <p class="ba-sub">No poking at tiny letters or dragging cursor pins</p>
               </div>
               <p class="ba-line">
-                <span class="ba-line-label">Before</span>Let&rsquo;s meet <span class="ba-del">Friday</span> at 7pm<span class="ba-cursor" aria-hidden="true"></span>
+                <span class="ba-line-label">Before</span><span class="ba-cursor" aria-hidden="true"></span>Dinner at 7 by the <span class="ba-del">south</span> entrance.
               </p>
               <p class="ba-action">
-                <strong>In Edit mode:</strong> Slide <code>Space</code> (or tap <code>b</code>) to land on &ldquo;Friday&rdquo;, tap <strong><code>c</code></strong> then <strong><code>w</code></strong> (<em>change word</em>), and start typing &mdash; it drops straight back into typing
+                <strong>In Editing mode:</strong> Tap <strong><code>f</code></strong> then <strong><code>s</code></strong> (<em>find &ldquo;s&rdquo;</em>) to land straight on &ldquo;south&rdquo;, then <strong><code>c</code></strong> <strong><code>w</code></strong> (<em>change word</em>) and type &mdash; it drops right back into Typing mode
               </p>
               <p class="ba-line ba-line-after">
-                <span class="ba-line-label">After</span>Let&rsquo;s meet <span class="ba-add">Saturday</span> at 7pm
+                <span class="ba-line-label">After</span>Dinner at 7 by the <span class="ba-add">north</span> entrance.
               </p>
             </div>
           </div>
 
           <p class="section-intro" style="margin-top: 1.25rem; margin-bottom: 0.65rem;">
-            <strong>A few more quick moves in Edit mode:</strong>
+            <strong>A few more quick moves in Editing mode:</strong>
           </p>
 
           <ul class="edit-examples" data-platform="android">
@@ -355,7 +401,7 @@
             Moves combine like building blocks&mdash;put a number first to repeat a move (<code>3</code>
             then <code>w</code> jumps 3 words), or combine two keys (<code>d</code> then <code>w</code>
             deletes a word). Inspired by <strong>Vim</strong>&mdash;a 50-year-old editing system
-            built for computers before mice existed. <a href="/vimboard/what-is-vim/">Read the 60-second backstory &amp; watch the explainer &rarr;</a>
+            built for computers before mice existed. <a id="beat3-what-is-vim" href="/vimboard/what-is-vim/?os=android">Read the 60-second Vim backstory &rarr;</a>
           </p>
         </div>
       </section>
@@ -366,8 +412,8 @@
         <h2 id="android-screens-heading">Built for Android phones, tablets &amp; foldables</h2>
         <ul class="scan-list" style="margin-bottom: 0;">
           <li><strong>Made for big screens</strong> &mdash; side-by-side Guides, Practice, and Cheatsheet on foldables and tablets.</li>
-          <li><strong>Feels built right in</strong> &mdash; automatic System, Light &amp; Dark themes plus gentle tap vibrations (haptics).</li>
-          <li><strong>Learn at your own pace</strong> &mdash; a 30-second Quickstart for your first 3 moves, step-by-step Guides, Practice drills &amp; optional gentle Coach tips as you type.</li>
+          <li><strong>Feels built right in</strong> &mdash; automatic System, Light &amp; Dark themes plus tap vibrations (haptics).</li>
+          <li><strong>Learn at your own pace</strong> &mdash; a 30-second Quickstart for your first 3 moves, step-by-step Guides, Practice drills &amp; optional Coach tips as you type.</li>
           <li><strong>Extra symbols for code apps</strong> &mdash; automatically adds quick <code>TAB</code>, <code>|</code>, <code>~</code>, <code>`</code> keys when you&rsquo;re in coding apps.</li>
         </ul>
       </section>
@@ -377,8 +423,8 @@
         <h2 id="ios-screens-heading">Built for iPhone, iPad &amp; iPhone Duo</h2>
         <ul class="scan-list" style="margin-bottom: 0;">
           <li><strong>Made for big screens</strong> &mdash; side-by-side Home, Guides, Practice, and Cheatsheet on iPad and unfolded iPhone Duo.</li>
-          <li><strong>Feels right at home on iOS</strong> &mdash; automatic Light &amp; Dark themes, familiar symbols, gentle tap vibrations (haptics) &amp; VoiceOver.</li>
-          <li><strong>Learn at your own pace</strong> &mdash; a 30-second Quickstart for your first 3 moves, step-by-step Guides, Practice drills &amp; optional gentle Coach tips as you type.</li>
+          <li><strong>Feels right at home on iOS</strong> &mdash; automatic Light &amp; Dark themes, familiar symbols, tap vibrations (haptics) &amp; VoiceOver.</li>
+          <li><strong>Learn at your own pace</strong> &mdash; a 30-second Quickstart for your first 3 moves, step-by-step Guides, Practice drills &amp; optional Coach tips as you type.</li>
           <li><strong>Extra symbols when you need them</strong> &mdash; quick coding symbols (<code>TAB</code>, <code>|</code>, <code>~</code>, <code>`</code>) one tap away in Quick Tools.</li>
           <li><strong>Private by Apple&rsquo;s rules</strong> &mdash; Apple automatically switches back to its own keyboard whenever you type a password.</li>
         </ul>
@@ -392,7 +438,7 @@
         <ul class="scan-list">
           <li><strong>Zero internet access</strong> &mdash; literally can&rsquo;t connect online (zero <code>INTERNET</code> permission on Android, zero networking code on iOS), so what you type never leaves your device. <a href="/vimboard/privacy/">Privacy Policy &rarr;</a></li>
           <li><strong>Standard typing stays free forever</strong> &mdash; autocorrect, 1-tap Undo Autocorrect, quick key flicks, number row, sliding the spacebar to move your cursor &amp; Instant 1-tap Paste never expire.</li>
-          <li><strong>14 active days free, then a one-time purchase</strong> &mdash; unlocks all Pro features: Edit mode, 1-tap Undo &amp; Redo, saved deletions &amp; pinned favorites, and power-user extras (only days you use them count). No account, no subscription.</li>
+          <li><strong>14 active days free, then a one-time purchase</strong> &mdash; unlocks all Pro features: Editing mode, 1-tap Undo &amp; Redo, saved deletions &amp; pinned clips, and power-user extras (only days you use them count). No account, no subscription.</li>
         </ul>
         <div class="cta-row">
           <a class="cta-btn" data-platform="android" href="https://play.google.com/store/apps/details?id=com.xphonesoftware.vimboard" target="_blank" rel="noopener">Get VimBoard on Google Play &rarr;</a>
@@ -412,7 +458,7 @@
     <footer>
       <span>&copy; xphonesoftware</span>
       <span>
-        <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
+        <a id="footer-what-is-vim" href="/vimboard/what-is-vim/?os=android">What Is Vim?</a> &middot;
         <a id="footer-vim-touch" href="/vimboard/vim-for-touch/?os=android">For Vim Users</a> &middot;
         <a id="footer-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a> &middot;
         <a href="/vimboard/privacy/">Privacy</a> &middot;
@@ -462,6 +508,9 @@
       const navVim = document.getElementById("nav-vim-touch");
       const footerVim = document.getElementById("footer-vim-touch");
       const heroVim = document.getElementById("hero-vim-link");
+      const navWhatIsVim = document.getElementById("nav-what-is-vim");
+      const beat3WhatIsVim = document.getElementById("beat3-what-is-vim");
+      const footerWhatIsVim = document.getElementById("footer-what-is-vim");
 
       function setOs(os, updateUrl) {
         currentOs = os === "ios" ? "ios" : "android";
@@ -477,11 +526,15 @@
         });
         const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
         const vimHref = `/vimboard/vim-for-touch/?os=${currentOs}`;
+        const whatIsVimHref = `/vimboard/what-is-vim/?os=${currentOs}`;
         if (navCheat) navCheat.href = cheatHref;
         if (footerCheat) footerCheat.href = cheatHref;
         if (navVim) navVim.href = vimHref;
         if (footerVim) footerVim.href = vimHref;
         if (heroVim) heroVim.href = vimHref;
+        if (navWhatIsVim) navWhatIsVim.href = whatIsVimHref;
+        if (beat3WhatIsVim) beat3WhatIsVim.href = whatIsVimHref;
+        if (footerWhatIsVim) footerWhatIsVim.href = whatIsVimHref;
         const activeCarousel = document.getElementById(`shot-carousel-${currentOs}`);
         if (activeCarousel) activeCarousel.scrollLeft = 0;
         if (typeof updateCarouselNav === "function") updateCarouselNav();
@@ -593,6 +646,67 @@
           shell.classList.add("is-playing");
         });
         video.addEventListener("ended", () => shell.classList.remove("is-playing"));
+      });
+
+      document.querySelectorAll("[data-overview-tour]").forEach((tour) => {
+        const shell = tour.querySelector(".video-shell");
+        const video = tour.querySelector("video");
+        const buttons = Array.from(tour.querySelectorAll(".chapter-btn[data-seek]"));
+        if (!shell || !video || !buttons.length) return;
+        const chapters = buttons.map((btn) => ({ btn, time: Number(btn.dataset.seek) || 0 }));
+        let pendingSeek = null;
+
+        function highlightChapter(t) {
+          let active = chapters[0];
+          for (const ch of chapters) {
+            if (t + 0.35 >= ch.time) active = ch;
+          }
+          chapters.forEach((ch) => ch.btn.classList.toggle("is-active", ch === active));
+        }
+
+        function applyPendingSeek() {
+          if (pendingSeek === null || video.readyState < 1) return;
+          const target = pendingSeek;
+          try {
+            video.currentTime = target;
+          } catch (_) {}
+          if (Math.abs(video.currentTime - target) <= 0.75) {
+            pendingSeek = null;
+          }
+        }
+
+        function jumpTo(seconds) {
+          pendingSeek = seconds;
+          video.controls = true;
+          shell.classList.add("is-playing");
+          highlightChapter(seconds);
+          const rect = shell.getBoundingClientRect();
+          if (rect.top < 12 || rect.bottom > window.innerHeight) {
+            shell.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+          if (video.readyState >= 1) {
+            applyPendingSeek();
+          }
+        }
+
+        video.addEventListener("loadedmetadata", applyPendingSeek);
+        video.addEventListener("canplay", applyPendingSeek);
+        video.addEventListener("playing", applyPendingSeek);
+        video.addEventListener("seeked", () => {
+          if (pendingSeek !== null && Math.abs(video.currentTime - pendingSeek) <= 0.75) {
+            pendingSeek = null;
+          }
+          highlightChapter(video.currentTime);
+        });
+        video.addEventListener("timeupdate", () => {
+          if (pendingSeek === null) highlightChapter(video.currentTime);
+        });
+
+        chapters.forEach((ch) => {
+          ch.btn.addEventListener("click", () => jumpTo(ch.time));
+        });
       });
     })();
   </script>

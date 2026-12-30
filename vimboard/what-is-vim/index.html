@@ -6,7 +6,7 @@
   <title>What Is Vim? — VimBoard by xphonesoftware</title>
   <meta name="description" content="Why editing text on a touchscreen feels broken, the 50-year-old history of vi and Vim, and how dedicated typing and editing modes make mobile editing effortless.">
   <link rel="canonical" href="https://www.xphonesoftware.com/vimboard/what-is-vim/">
-  <link rel="stylesheet" href="/styles.css?v=20261228">
+  <link rel="stylesheet" href="/styles.css?v=20261230">
 </head>
 <body>
   <div class="container">
@@ -18,33 +18,22 @@
       </div>
       <nav>
         <a href="/vimboard/what-is-vim/" aria-current="page">What Is Vim?</a>
-        <a href="/vimboard/vim-for-touch/">For Vim Users</a>
-        <a href="/vimboard/cheatsheet/">Cheatsheet</a>
+        <a id="nav-vim-touch" href="/vimboard/vim-for-touch/">For Vim Users</a>
+        <a id="nav-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a>
         <a href="/vimboard/privacy/">Privacy</a>
       </nav>
     </header>
 
     <main>
-      <p class="meta"><a href="/vimboard/">&larr; Back to VimBoard</a></p>
+      <p class="meta"><a id="back-link" href="/vimboard/">&larr; Back to VimBoard</a></p>
       <h1>What is Vim?</h1>
       <p class="lead">
         Why editing text on phones and tablets feels broken&mdash;and how a 50-year-old idea built
         for computers without a mouse fixes it.
       </p>
-
-      <figure class="demo-frame demo-compact" style="margin-top: 1rem; margin-bottom: 1.75rem;">
-        <div class="video-shell">
-          <video preload="metadata" playsinline poster="/vimboard/assets/poster-explainer.png">
-            <source src="/vimboard/assets/vimboard-explainer-720p.mp4" type="video/mp4">
-          </video>
-          <button class="video-play" type="button" aria-label="Play What is VimBoard explainer video">
-            <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch the 1:47 explainer</span>
-          </button>
-        </div>
-        <figcaption class="demo-caption">
-          How touchscreen keyboards inherited a typewriter layout&mdash;and how shifting between Type (<code>INS</code>) and Edit (<code>NOR</code>) fixes mobile editing (1:47; recorded on Android, core Type &amp; Edit modes work on iOS too).
-        </figcaption>
-      </figure>
+      <p class="meta" style="margin-top: -1rem; margin-bottom: 1.75rem;">
+        Prefer to watch? <a id="tour-link" href="/vimboard/#guided-tour">Watch the 3:53 Guided Tour &rarr;</a>
+      </p>
 
       <h2>Why touchscreens got stuck with bad editing</h2>
       <p>
@@ -63,13 +52,13 @@
 
       <h2>The core idea: dedicated modes, like shifting gears</h2>
       <p>
-        Writing and fixing mistakes are two completely different jobs, yet built-in touchscreen
+        Writing and editing are two completely different jobs, yet built-in touchscreen
         keyboards stay stuck in one gear where every letter key only ever types letters. VimBoard
         starts with two everyday modes&mdash;plus specialized modes when you need them:
       </p>
       <ul>
-        <li><strong>Insert mode (<code>INS</code> &mdash; typing):</strong> Works like the keyboard you already know&mdash;autocorrect, word suggestions, 1-tap Undo &amp; Redo, and fast key-flick gestures.</li>
-        <li><strong>Normal mode (<code>NOR</code> &mdash; editing):</strong> Those same letter keys under your thumbs become instant editing actions.</li>
+        <li><strong>Typing mode (<code>INS</code> &mdash; Insert):</strong> Works like the keyboard you already know&mdash;autocorrect, word suggestions, 1-tap Undo &amp; Redo, and fast key-flick gestures.</li>
+        <li><strong>Editing mode (<code>NOR</code> &mdash; Normal):</strong> Those same letter keys under your fingers become instant editing actions.</li>
       </ul>
       <p>
         The colored <strong>mode button</strong> in the top-left corner always shows your current mode (blue <code>INS</code> or
@@ -130,23 +119,11 @@
           <span class="badge">Learn One Move at a Time</span>
         </div>
         <p>
-          VimBoard starts in regular typing mode, dims unused keys mid-command, and includes live
-          <code>?</code> hints, a 30-second Quickstart, and gentle Coach tips so you never have to
-          memorize a manual.
+          VimBoard starts in regular Typing mode, fades out unused keys mid-command, pops live
+          action hints (<code>del</code>, <code>w&rarr;</code>, <code>line</code>) right above your
+          key, and includes live <code>?</code> Commands, a 30-second Quickstart, and optional
+          Coach tips so you never have to memorize a manual.
         </p>
-        <figure class="demo-frame demo-compact" style="margin-top: 1rem; margin-bottom: 1.25rem;">
-          <div class="video-shell">
-            <video preload="metadata" playsinline poster="/vimboard/assets/poster-coach.png">
-              <source src="/vimboard/assets/vimboard-coach-720p.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" type="button" aria-label="Play Learn as you type video">
-              <span class="video-play-pill"><span class="video-play-tri" aria-hidden="true"></span>Watch how keys light up &middot; 0:45</span>
-            </button>
-          </div>
-          <figcaption class="demo-caption">
-            Start typing normally, then learn one move at a time with dimmed keys, live <code>?</code> hints, and optional gentle Coach tips (0:45).
-          </figcaption>
-        </figure>
         <div class="card-links">
           <a href="/vimboard/?os=android">VimBoard for Android &rarr;</a>
           <a href="/vimboard/?os=ios">VimBoard for iOS &rarr;</a>
@@ -158,8 +135,8 @@
       <span>&copy; xphonesoftware</span>
       <span>
         <a href="/vimboard/what-is-vim/">What Is Vim?</a> &middot;
-        <a href="/vimboard/vim-for-touch/">For Vim Users</a> &middot;
-        <a href="/vimboard/cheatsheet/">Cheatsheet</a> &middot;
+        <a id="footer-vim-touch" href="/vimboard/vim-for-touch/">For Vim Users</a> &middot;
+        <a id="footer-cheatsheet" href="/vimboard/android/cheatsheet/">Cheatsheet</a> &middot;
         <a href="/vimboard/privacy/">Privacy</a> &middot;
         <a href="mailto:support@xphonesoftware.com">Support</a>
       </span>
@@ -168,27 +145,25 @@
 
   <script>
     (() => {
-      document.querySelectorAll(".video-shell").forEach((shell) => {
-        const video = shell.querySelector("video");
-        const btn = shell.querySelector(".video-play");
-        if (!video || !btn) return;
-        btn.addEventListener("click", () => {
-          video.controls = true;
-          shell.classList.add("is-playing");
-          const p = video.play();
-          if (p && typeof p.catch === "function") {
-            p.catch(() => {
-              video.controls = false;
-              shell.classList.remove("is-playing");
-            });
-          }
-        });
-        video.addEventListener("play", () => {
-          video.controls = true;
-          shell.classList.add("is-playing");
-        });
-        video.addEventListener("ended", () => shell.classList.remove("is-playing"));
-      });
+      const params = new URLSearchParams(window.location.search);
+      const paramOs = (params.get("os") || "").toLowerCase();
+      const ua = navigator.userAgent || "";
+      const isIos = paramOs === "ios" || (!paramOs && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)));
+      const currentOs = isIos ? "ios" : "android";
+      const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
+      const vimHref = `/vimboard/vim-for-touch/?os=${currentOs}`;
+      const backLink = document.getElementById("back-link");
+      const tourLink = document.getElementById("tour-link");
+      const navCheat = document.getElementById("nav-cheatsheet");
+      const footerCheat = document.getElementById("footer-cheatsheet");
+      const navVim = document.getElementById("nav-vim-touch");
+      const footerVim = document.getElementById("footer-vim-touch");
+      if (backLink) backLink.href = `/vimboard/?os=${currentOs}`;
+      if (tourLink) tourLink.href = `/vimboard/?os=${currentOs}#guided-tour`;
+      if (navCheat) navCheat.href = cheatHref;
+      if (footerCheat) footerCheat.href = cheatHref;
+      if (navVim) navVim.href = vimHref;
+      if (footerVim) footerVim.href = vimHref;
     })();
   </script>
 </body>
