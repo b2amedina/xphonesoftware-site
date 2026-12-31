@@ -211,11 +211,10 @@
           <div class="pain-item">
             <h3>Losing text you just deleted or retyping saved links</h3>
             <p>
-              Built-in keyboards never save deleted lines, and retyping meeting links or standard
-              replies gets old fast. VimBoard keeps your <strong>latest copy, last 9 deletions, and
-              up to 10 pinned clips</strong> right on your device&mdash;never expiring and 100% offline.
+              Built-in keyboards throw away deleted lines, and retyping meeting links or standard
+              replies gets old fast. VimBoard saves recent deletions automatically and lets you
+              <strong>pin go-to clips</strong> one tap away.
             </p>
-            <button class="inline-demo-btn" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
           </div>
           <div class="pain-item">
             <h3>Scrolling a long draft with no Find &amp; Replace</h3>
@@ -248,10 +247,9 @@
             <h3>Losing text you just deleted or retyping saved links</h3>
             <p>
               Apple&rsquo;s clipboard only holds one item and never saves deleted text. VimBoard
-              keeps your <strong>latest copy, last 9 deletions, and up to 10 pinned clips</strong>
-              (meeting links, email, standard replies) right on your device.
+              saves recent deletions automatically and lets you <strong>pin go-to links and
+              replies</strong> right on your device.
             </p>
-            <button class="inline-demo-btn" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
           </div>
           <div class="pain-item">
             <h3>Doing the <code>123</code> &harr; <code>ABC</code> ping-pong dance</h3>
@@ -260,7 +258,6 @@
               between letters and numbers. Turn on the optional <strong><code>1&ndash;0</code> number row</strong>
               and flick up on numbers for symbols.
             </p>
-            <button class="inline-demo-btn" type="button" data-open-video="iphone"><span aria-hidden="true">&#9654;</span> Watch 1:45 iPhone demo</button>
           </div>
         </div>
       </section>
@@ -293,7 +290,6 @@
             <li><strong>Optional <code>1&ndash;0</code> number row</strong> &mdash; keep numbers and flick-up symbols one tap away.</li>
             <li data-platform="android"><strong>1-tap voice dictation</strong> &mdash; dictate messages straight from the top bar.</li>
             <li data-platform="android"><strong>Password &amp; login-code autofill</strong> &mdash; fills saved passwords and one-time verification codes seamlessly.</li>
-            <li data-platform="ios" hidden style="display:none"><strong>Private by design</strong> &mdash; can&rsquo;t connect to the internet at all; core typing and editing work even without turning on Apple&rsquo;s optional &ldquo;Allow Full Access&rdquo; setting (turning it on stays strictly on your device for tap vibrations, 1-tap Paste, and clipboard history).</li>
           </ul>
         </div>
 
@@ -387,8 +383,8 @@
               <span class="ex-desc"><strong>Jump forward (<em>w</em>ord) or <em>b</em>ack a word</strong> cleanly across your text.</span>
             </li>
             <li>
-              <span class="ex-key">dw</span>
-              <span class="ex-desc"><strong>Delete a word in 2 taps</strong> (tap <code>d</code> then <code>w</code>) cleanly without Backspace.</span>
+              <span class="ex-key">D</span>
+              <span class="ex-desc"><strong>Wipe to the end of the line</strong> in a single flick (flick up on <code>d</code>).</span>
             </li>
             <li>
               <span class="ex-key">. / u</span>
@@ -494,7 +490,8 @@
         <h2 id="pricing-heading" data-platform="android">Can&rsquo;t phone home. Never rented.</h2>
         <h2 data-platform="ios" hidden style="display:none">Zero network code. Never rented.</h2>
         <ul class="scan-list">
-          <li><strong>Zero internet access</strong> &mdash; literally can&rsquo;t connect online (zero <code>INTERNET</code> permission on Android, zero networking code on iOS), so what you type never leaves your device. <a href="/vimboard/privacy/">Privacy Policy &rarr;</a></li>
+          <li data-platform="android"><strong>Zero internet access</strong> &mdash; zero <code>INTERNET</code> permission (stripped at build time), so what you type literally can&rsquo;t leave your device. <a href="/vimboard/privacy/">Privacy Policy &rarr;</a></li>
+          <li data-platform="ios" hidden style="display:none"><strong>Zero internet access</strong> &mdash; zero networking code, and core typing &amp; editing work even with Apple&rsquo;s optional &ldquo;Allow Full Access&rdquo; off (turning it on stays strictly on-device for haptics, 1-tap Paste &amp; clipboard history). <a href="/vimboard/privacy/">Privacy Policy &rarr;</a></li>
           <li><strong>Standard typing stays free forever</strong> &mdash; autocorrect, 1-tap Undo Autocorrect, quick key flicks, number row, sliding the spacebar to move your cursor &amp; Instant 1-tap Paste never expire.</li>
           <li><strong>14 active days free, then a one-time purchase</strong> &mdash; unlocks all Pro features: Editing mode, 1-tap Undo &amp; Redo, saved deletions &amp; pinned clips, and power-user extras (only days you use them count). No account, no subscription.</li>
         </ul>
