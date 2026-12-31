@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-hub-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css?v=20261230c">
+  <link rel="stylesheet" href="/styles.css?v=20261231a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -260,6 +260,7 @@
               between letters and numbers. Turn on the optional <strong><code>1&ndash;0</code> number row</strong>
               and flick up on numbers for symbols.
             </p>
+            <button class="inline-demo-btn" type="button" data-open-video="iphone"><span aria-hidden="true">&#9654;</span> Watch 1:45 iPhone demo</button>
           </div>
         </div>
       </section>
@@ -416,24 +417,50 @@
           Short, focused walkthroughs showing how individual VimBoard tools work in everyday chats and drafts.
         </p>
 
-        <div class="deep-dive-feature">
-          <button class="deep-dive-thumb" type="button" data-open-video="saved-deletes" aria-label="Play Saved Deletes and Pinned Clips video">
-            <img src="/vimboard/assets/poster-saved-deletes.png" alt="VimBoard Saved Deletes and Pinned Clips Registers sheet" loading="lazy">
-            <span class="deep-dive-play-badge"><span class="video-play-tri" aria-hidden="true"></span>1:28</span>
-          </button>
-          <div class="deep-dive-body">
-            <span class="beat-kicker">1:28 &middot; Android &amp; iOS</span>
-            <h3>Saved Deletes &amp; Pinned Clips</h3>
-            <p>
-              Standard phone clipboards only hold one item&mdash;and never what you deleted.
-              Watch VimBoard automatically save your last 9 deletes and changes without touching
-              what you copied, plus pin up to 10 go-to links or replies offline.
-            </p>
-            <div class="deep-dive-actions">
-              <button class="cta-btn-secondary" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
-              <a class="overview-note" href="https://www.youtube.com/shorts/tObwRQ07ICU" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+        <div class="deep-dive-grid">
+          <article class="deep-dive-card">
+            <div class="deep-dive-stage">
+              <button class="deep-dive-thumb" type="button" data-open-video="saved-deletes" aria-label="Play Saved Deletes and Pinned Clips video">
+                <img src="/vimboard/assets/poster-saved-deletes.png" alt="VimBoard Saved Deletes and Pinned Clips Registers sheet" loading="lazy">
+                <span class="deep-dive-play-badge"><span class="video-play-tri" aria-hidden="true"></span>1:28</span>
+              </button>
             </div>
-          </div>
+            <div class="deep-dive-body">
+              <span class="beat-kicker">1:28 &middot; Android &amp; iOS</span>
+              <h3>Saved Deletes &amp; Pinned Clips</h3>
+              <p>
+                Standard phone clipboards only hold one item&mdash;and never what you deleted.
+                Automatically save your last 9 deletes and changes without touching what you
+                copied, plus pin up to 10 go-to links or replies offline.
+              </p>
+              <div class="deep-dive-actions">
+                <button class="cta-btn-secondary" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
+                <a class="overview-note" href="https://www.youtube.com/shorts/tObwRQ07ICU" target="_blank" rel="noopener">YouTube &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="deep-dive-card">
+            <div class="deep-dive-stage">
+              <button class="deep-dive-thumb" type="button" data-open-video="iphone" aria-label="Play Built for iPhone video">
+                <img src="/vimboard/assets/poster-iphone.png" alt="VimBoard for iPhone — optional number row, flick-up symbols, 1-tap Undo and Redo, and zero-loupe editing" loading="lazy">
+                <span class="deep-dive-play-badge"><span class="video-play-tri" aria-hidden="true"></span>1:45</span>
+              </button>
+            </div>
+            <div class="deep-dive-body">
+              <span class="beat-kicker">1:45 &middot; iPhone &amp; iPad</span>
+              <h3>Built for iPhone</h3>
+              <p>
+                Add a real <code>1&ndash;0</code> number row, keyboard height controls, flick-up
+                symbols, 1-tap Undo &amp; Redo, and zero-loupe Editing mode&mdash;all with zero
+                network code and working even with Full Access off.
+              </p>
+              <div class="deep-dive-actions">
+                <button class="cta-btn-secondary" type="button" data-open-video="iphone"><span aria-hidden="true">&#9654;</span> Watch 1:45 demo</button>
+                <a class="overview-note" href="https://youtube.com/shorts/4ZNDUU-YRqc" target="_blank" rel="noopener">YouTube &rarr;</a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -759,6 +786,12 @@
           poster: "/vimboard/assets/poster-saved-deletes.png",
           title: "Saved Deletes & Pinned Clips · 1:28",
           youtube: "https://www.youtube.com/shorts/tObwRQ07ICU"
+        },
+        "iphone": {
+          src: "/vimboard/assets/vimboard-iphone-720p.mp4",
+          poster: "/vimboard/assets/poster-iphone.png",
+          title: "Built for iPhone · 1:45",
+          youtube: "https://youtube.com/shorts/4ZNDUU-YRqc"
         }
       };
 
