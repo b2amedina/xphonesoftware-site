@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.xphonesoftware.com/vimboard/assets/feature-graphic-hub-1024x500.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/styles.css?v=20261231a">
+  <link rel="stylesheet" href="/styles.css?v=20261231b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -417,7 +417,29 @@
           Short, focused walkthroughs showing how individual VimBoard tools work in everyday chats and drafts.
         </p>
 
-        <div class="deep-dive-grid">
+        <div class="deep-dive-grid" id="deep-dive-grid">
+          <article class="deep-dive-card" data-platform="ios" hidden style="display:none">
+            <div class="deep-dive-stage">
+              <button class="deep-dive-thumb" type="button" data-open-video="iphone" aria-label="Play Built for iPhone video">
+                <img src="/vimboard/assets/poster-iphone.png" alt="VimBoard for iPhone — optional number row, flick-up symbols, 1-tap Undo and Redo, and zero-loupe editing" loading="lazy">
+                <span class="deep-dive-play-badge"><span class="video-play-tri" aria-hidden="true"></span>1:45</span>
+              </button>
+            </div>
+            <div class="deep-dive-body">
+              <span class="beat-kicker">1:45 &middot; iPhone &amp; iPad</span>
+              <h3>Built for iPhone</h3>
+              <p>
+                Add a real <code>1&ndash;0</code> number row, keyboard height controls, flick-up
+                symbols, 1-tap Undo &amp; Redo, and zero-loupe Editing mode&mdash;all with zero
+                network code and working even with Full Access off.
+              </p>
+              <div class="deep-dive-actions">
+                <button class="cta-btn-secondary" type="button" data-open-video="iphone"><span aria-hidden="true">&#9654;</span> Watch 1:45 demo</button>
+                <a class="overview-note" href="https://youtube.com/shorts/4ZNDUU-YRqc" target="_blank" rel="noopener">YouTube &rarr;</a>
+              </div>
+            </div>
+          </article>
+
           <article class="deep-dive-card">
             <div class="deep-dive-stage">
               <button class="deep-dive-thumb" type="button" data-open-video="saved-deletes" aria-label="Play Saved Deletes and Pinned Clips video">
@@ -436,28 +458,6 @@
               <div class="deep-dive-actions">
                 <button class="cta-btn-secondary" type="button" data-open-video="saved-deletes"><span aria-hidden="true">&#9654;</span> Watch 1:28 demo</button>
                 <a class="overview-note" href="https://www.youtube.com/shorts/tObwRQ07ICU" target="_blank" rel="noopener">YouTube &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="deep-dive-card">
-            <div class="deep-dive-stage">
-              <button class="deep-dive-thumb" type="button" data-open-video="iphone" aria-label="Play Built for iPhone video">
-                <img src="/vimboard/assets/poster-iphone.png" alt="VimBoard for iPhone — optional number row, flick-up symbols, 1-tap Undo and Redo, and zero-loupe editing" loading="lazy">
-                <span class="deep-dive-play-badge"><span class="video-play-tri" aria-hidden="true"></span>1:45</span>
-              </button>
-            </div>
-            <div class="deep-dive-body">
-              <span class="beat-kicker">1:45 &middot; iPhone &amp; iPad</span>
-              <h3>Built for iPhone</h3>
-              <p>
-                Add a real <code>1&ndash;0</code> number row, keyboard height controls, flick-up
-                symbols, 1-tap Undo &amp; Redo, and zero-loupe Editing mode&mdash;all with zero
-                network code and working even with Full Access off.
-              </p>
-              <div class="deep-dive-actions">
-                <button class="cta-btn-secondary" type="button" data-open-video="iphone"><span aria-hidden="true">&#9654;</span> Watch 1:45 demo</button>
-                <a class="overview-note" href="https://youtube.com/shorts/4ZNDUU-YRqc" target="_blank" rel="noopener">YouTube &rarr;</a>
               </div>
             </div>
           </article>
@@ -595,6 +595,11 @@
           el.hidden = !isMatch;
           el.style.display = isMatch ? "" : "none";
         });
+        const deepDiveGrid = document.getElementById("deep-dive-grid");
+        if (deepDiveGrid) {
+          const visibleCards = Array.from(deepDiveGrid.querySelectorAll(".deep-dive-card")).filter((card) => !card.hidden);
+          deepDiveGrid.classList.toggle("is-single", visibleCards.length === 1);
+        }
         const cheatHref = currentOs === "ios" ? "/vimboard/ios/cheatsheet/" : "/vimboard/android/cheatsheet/";
         const vimHref = `/vimboard/vim-for-touch/?os=${currentOs}`;
         const whatIsVimHref = `/vimboard/what-is-vim/?os=${currentOs}`;
@@ -618,8 +623,11 @@
 
       const params = new URLSearchParams(window.location.search);
       const paramOs = (params.get("os") || "").toLowerCase();
+      const initialVideo = (params.get("video") || "").toLowerCase();
       if (paramOs === "ios" || paramOs === "android") {
         setOs(paramOs, false);
+      } else if (initialVideo === "iphone") {
+        setOs("ios", false);
       } else {
         const ua = navigator.userAgent || "";
         const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -831,7 +839,6 @@
         vDlg.addEventListener("close", stopVideoModal);
       }
 
-      const initialVideo = (params.get("video") || "").toLowerCase();
       if (initialVideo && deepDiveVideos[initialVideo]) {
         openVideoModal(initialVideo);
       }

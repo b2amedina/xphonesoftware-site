@@ -1640,6 +1640,31 @@ dialog.lightbox::backdrop {
   margin: 0.75rem 0 0;
 }
 
+.deep-dive-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.deep-dive-grid.is-single .deep-dive-card {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.deep-dive-grid.is-single .deep-dive-stage {
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+  padding: 1.05rem;
+}
+
+.deep-dive-grid.is-single .deep-dive-body {
+  justify-content: center;
+  padding: 1.25rem 1.35rem;
+}
+
+.deep-dive-grid.is-single .deep-dive-actions {
+  margin-top: 0;
+}
+
 .deep-dive-card {
   display: flex;
   flex-direction: column;
@@ -1928,8 +1953,14 @@ footer a:hover {
   }
 
   .deep-dive-feature,
-  .deep-dive-grid {
+  .deep-dive-grid,
+  .deep-dive-grid.is-single .deep-dive-card {
     grid-template-columns: 1fr;
+  }
+
+  .deep-dive-grid.is-single .deep-dive-stage {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
 
   .deep-dive-feature {
